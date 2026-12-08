@@ -14,11 +14,10 @@
 
 ```go
 request := &americancloudsdkgo.ListVmsRequest{}
-client.Vms.ListVms(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Vms.ListVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -81,22 +80,21 @@ Creates a new VM and returns it. To preview pricing without creating anything, u
 
 ```go
 request := &americancloudsdkgo.CreateVMDto{
-        Name: "my-new-vm",
-        Region: "us-west-0",
-        VMPackage: "standard-custom",
-        VMSpecs: &americancloudsdkgo.VMSpecsDto{
-            Vcpu: 2,
-            MemoryMb: 2048,
-            RootDiskGb: 50,
-        },
-        Image: "ubuntu-22.04",
-        SubscriptionPeriod: americancloudsdkgo.CreateVMDtoSubscriptionPeriodHourly,
-    }
-client.Vms.CreateVms(
-        context.TODO(),
-        request,
-    )
+    Name: "my-new-vm",
+    Region: "us-west-0",
+    VMPackage: "standard-custom",
+    VMSpecs: &americancloudsdkgo.VMSpecsDto{
+        Vcpu: 2,
+        MemoryMb: 2048,
+        RootDiskGb: 50,
+    },
+    Image: "ubuntu-22.04",
+    SubscriptionPeriod: americancloudsdkgo.CreateVMDtoSubscriptionPeriodHourly,
 }
+_, err := client.Vms.CreateVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -137,17 +135,16 @@ client.Vms.CreateVms(
 
 ```go
 request := &americancloudsdkgo.GetMetricsVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Hours: 24,
-        SamplePeriod: americancloudsdkgo.Float64(
-            10,
-        ),
-    }
-client.Vms.GetMetricsVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Hours: 24,
+    SamplePeriod: americancloudsdkgo.Float64(
+        10,
+    ),
 }
+_, err := client.Vms.GetMetricsVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -218,13 +215,12 @@ Resets the VM password. You can optionally provide a custom password, or let the
 
 ```go
 request := &americancloudsdkgo.ResetPasswordDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Vms.ResetPasswordVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Vms.ResetPasswordVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -273,13 +269,12 @@ client.Vms.ResetPasswordVms(
 
 ```go
 request := &americancloudsdkgo.GetVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Vms.GetVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Vms.GetVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -334,13 +329,12 @@ Deletes the virtual machine. If its network was auto-created and no other VMs re
 
 ```go
 request := &americancloudsdkgo.DeleteVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Vms.DeleteVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.Vms.DeleteVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -395,22 +389,21 @@ Returns the estimated cost for a VM with the given specs without creating it. Ac
 
 ```go
 request := &americancloudsdkgo.CreateVMDto{
-        Name: "my-new-vm",
-        Region: "us-west-0",
-        VMPackage: "standard-custom",
-        VMSpecs: &americancloudsdkgo.VMSpecsDto{
-            Vcpu: 2,
-            MemoryMb: 2048,
-            RootDiskGb: 50,
-        },
-        Image: "ubuntu-22.04",
-        SubscriptionPeriod: americancloudsdkgo.CreateVMDtoSubscriptionPeriodHourly,
-    }
-client.Vms.GetCostEstimateVms(
-        context.TODO(),
-        request,
-    )
+    Name: "my-new-vm",
+    Region: "us-west-0",
+    VMPackage: "standard-custom",
+    VMSpecs: &americancloudsdkgo.VMSpecsDto{
+        Vcpu: 2,
+        MemoryMb: 2048,
+        RootDiskGb: 50,
+    },
+    Image: "ubuntu-22.04",
+    SubscriptionPeriod: americancloudsdkgo.CreateVMDtoSubscriptionPeriodHourly,
 }
+_, err := client.Vms.GetCostEstimateVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -465,17 +458,16 @@ Start, stop, or reboot a virtual machine
 
 ```go
 request := &americancloudsdkgo.PowerVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Action: americancloudsdkgo.PowerVmsRequestActionStart,
-        Force: americancloudsdkgo.Bool(
-            false,
-        ),
-    }
-client.Vms.PowerVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Action: americancloudsdkgo.PowerVmsRequestActionStart,
+    Force: americancloudsdkgo.Bool(
+        false,
+    ),
 }
+_, err := client.Vms.PowerVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -498,7 +490,7 @@ client.Vms.PowerVms(
 <dl>
 <dd>
 
-**action:** `*americancloudsdkgo.PowerVmsRequestAction` — Power action to perform
+**action:** `americancloudsdkgo.PowerVmsRequestAction` — Power action to perform
     
 </dd>
 </dl>
@@ -546,13 +538,12 @@ Scale a virtual machine to new CPU and/or memory specifications. When the VM is 
 
 ```go
 request := &americancloudsdkgo.ScaleVMDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Vms.ScaleVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.Vms.ScaleVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -623,14 +614,13 @@ Resizes the root disk of a virtual machine. The new size must be larger than the
 
 ```go
 request := &americancloudsdkgo.ResizeVMDiskDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        SizeGb: 200,
-    }
-client.Vms.ResizeDiskVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    SizeGb: 200,
 }
+_, err := client.Vms.ResizeDiskVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -701,13 +691,12 @@ Creates a console endpoint URL for accessing the VM console. Returns the console
 
 ```go
 request := &americancloudsdkgo.CreateConsoleVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Vms.CreateConsoleVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Vms.CreateConsoleVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -762,14 +751,13 @@ Updates the hostname of a virtual machine. The VM must be stopped and started fo
 
 ```go
 request := &americancloudsdkgo.UpdateHostnameVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Hostname: "my-web-server",
-    }
-client.Vms.UpdateHostnameVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Hostname: "my-web-server",
 }
+_, err := client.Vms.UpdateHostnameVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -832,16 +820,15 @@ Reinstalls a virtual machine from its current template or a new template. This w
 
 ```go
 request := &americancloudsdkgo.ReinstallVmsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Image: americancloudsdkgo.String(
-            "ubuntu-22.04",
-        ),
-    }
-client.Vms.ReinstallVms(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Image: americancloudsdkgo.String(
+        "ubuntu-22.04",
+    ),
 }
+_, err := client.Vms.ReinstallVms(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -891,11 +878,10 @@ client.Vms.ReinstallVms(
 
 ```go
 request := &americancloudsdkgo.ListVMPackagesRequest{}
-client.VMPackages.ListVMPackages(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.VMPackages.ListVMPackages(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -944,13 +930,12 @@ client.VMPackages.ListVMPackages(
 
 ```go
 request := &americancloudsdkgo.GetVMPackagesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VMPackages.GetVMPackages(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.VMPackages.GetVMPackages(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -991,13 +976,12 @@ client.VMPackages.GetVMPackages(
 
 ```go
 request := &americancloudsdkgo.GetByLabelVMPackagesRequest{
-        Label: "standard-2-4",
-    }
-client.VMPackages.GetByLabelVMPackages(
-        context.TODO(),
-        request,
-    )
+    Label: "standard-2-4",
 }
+_, err := client.VMPackages.GetByLabelVMPackages(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1039,11 +1023,10 @@ client.VMPackages.GetByLabelVMPackages(
 
 ```go
 request := &americancloudsdkgo.ListRegionsRequest{}
-client.Regions.ListRegions(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Regions.ListRegions(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1092,13 +1075,12 @@ client.Regions.ListRegions(
 
 ```go
 request := &americancloudsdkgo.GetRegionsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Regions.GetRegions(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Regions.GetRegions(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1139,13 +1121,12 @@ client.Regions.GetRegions(
 
 ```go
 request := &americancloudsdkgo.GetByLabelRegionsRequest{
-        Label: "sjc0",
-    }
-client.Regions.GetByLabelRegions(
-        context.TODO(),
-        request,
-    )
+    Label: "sjc0",
 }
+_, err := client.Regions.GetByLabelRegions(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1187,11 +1168,10 @@ client.Regions.GetByLabelRegions(
 
 ```go
 request := &americancloudsdkgo.ListImagesRequest{}
-client.Images.ListImages(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Images.ListImages(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1256,13 +1236,12 @@ client.Images.ListImages(
 
 ```go
 request := &americancloudsdkgo.GetImagesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Images.GetImages(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Images.GetImages(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1303,13 +1282,12 @@ client.Images.GetImages(
 
 ```go
 request := &americancloudsdkgo.GetByLabelImagesRequest{
-        Label: "ubuntu-22.04",
-    }
-client.Images.GetByLabelImages(
-        context.TODO(),
-        request,
-    )
+    Label: "ubuntu-22.04",
 }
+_, err := client.Images.GetByLabelImages(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1351,11 +1329,10 @@ client.Images.GetByLabelImages(
 
 ```go
 request := &americancloudsdkgo.ListIsolatedNetworksRequest{}
-client.IsolatedNetworks.ListIsolatedNetworks(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.IsolatedNetworks.ListIsolatedNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1404,14 +1381,13 @@ client.IsolatedNetworks.ListIsolatedNetworks(
 
 ```go
 request := &americancloudsdkgo.CreateIsolatedNetworkDto{
-        Name: "production-network",
-        Region: "sjc0",
-    }
-client.IsolatedNetworks.CreateIsolatedNetworks(
-        context.TODO(),
-        request,
-    )
+    Name: "production-network",
+    Region: "sjc0",
 }
+_, err := client.IsolatedNetworks.CreateIsolatedNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1484,13 +1460,12 @@ client.IsolatedNetworks.CreateIsolatedNetworks(
 
 ```go
 request := &americancloudsdkgo.GetIsolatedNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.IsolatedNetworks.GetIsolatedNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.IsolatedNetworks.GetIsolatedNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1531,13 +1506,12 @@ client.IsolatedNetworks.GetIsolatedNetworks(
 
 ```go
 request := &americancloudsdkgo.UpdateIsolatedNetworkDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.IsolatedNetworks.UpdateIsolatedNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.IsolatedNetworks.UpdateIsolatedNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1594,13 +1568,12 @@ client.IsolatedNetworks.UpdateIsolatedNetworks(
 
 ```go
 request := &americancloudsdkgo.DeleteIsolatedNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.IsolatedNetworks.DeleteIsolatedNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.IsolatedNetworks.DeleteIsolatedNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1641,13 +1614,12 @@ client.IsolatedNetworks.DeleteIsolatedNetworks(
 
 ```go
 request := &americancloudsdkgo.RestartIsolatedNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.IsolatedNetworks.RestartIsolatedNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.IsolatedNetworks.RestartIsolatedNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1689,11 +1661,10 @@ client.IsolatedNetworks.RestartIsolatedNetworks(
 
 ```go
 request := &americancloudsdkgo.ListVpcNetworksRequest{}
-client.VpcNetworks.ListVpcNetworks(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.VpcNetworks.ListVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1756,15 +1727,14 @@ Creates a new VPC. To preview pricing without creating anything, use POST /netwo
 
 ```go
 request := &americancloudsdkgo.CreateVpcNetworkDto{
-        Name: "production-vpc",
-        Region: "sjc0",
-        Cidr: "10.0.0.0/16",
-    }
-client.VpcNetworks.CreateVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    Name: "production-vpc",
+    Region: "sjc0",
+    Cidr: "10.0.0.0/16",
 }
+_, err := client.VpcNetworks.CreateVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1805,13 +1775,12 @@ client.VpcNetworks.CreateVpcNetworks(
 
 ```go
 request := &americancloudsdkgo.GetVpcNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.GetVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.VpcNetworks.GetVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1852,13 +1821,12 @@ client.VpcNetworks.GetVpcNetworks(
 
 ```go
 request := &americancloudsdkgo.UpdateVpcNetworkDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.UpdateVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.VpcNetworks.UpdateVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1915,13 +1883,12 @@ client.VpcNetworks.UpdateVpcNetworks(
 
 ```go
 request := &americancloudsdkgo.DeleteVpcNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.DeleteVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.VpcNetworks.DeleteVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -1976,15 +1943,14 @@ Returns the estimated cost for a VPC with the given configuration without creati
 
 ```go
 request := &americancloudsdkgo.CreateVpcNetworkDto{
-        Name: "production-vpc",
-        Region: "sjc0",
-        Cidr: "10.0.0.0/16",
-    }
-client.VpcNetworks.GetCostEstimateVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    Name: "production-vpc",
+    Region: "sjc0",
+    Cidr: "10.0.0.0/16",
 }
+_, err := client.VpcNetworks.GetCostEstimateVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2025,16 +1991,15 @@ client.VpcNetworks.GetCostEstimateVpcNetworks(
 
 ```go
 request := &americancloudsdkgo.CreateVpcTierDto{
-        Name: "web-tier",
-        VpcID: "123e4567-e89b-12d3-a456-426614174000",
-        Gateway: "10.0.0.1",
-        Netmask: "255.255.255.0",
-    }
-client.VpcNetworks.CreateTierVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    Name: "web-tier",
+    VpcID: "123e4567-e89b-12d3-a456-426614174000",
+    Gateway: "10.0.0.1",
+    Netmask: "255.255.255.0",
 }
+_, err := client.VpcNetworks.CreateTierVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2129,14 +2094,13 @@ Returns a single network tier of a VPC.
 
 ```go
 request := &americancloudsdkgo.GetTierVpcNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        TierID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.GetTierVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    TierID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.VpcNetworks.GetTierVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2199,14 +2163,13 @@ Updates the name and/or description of a network tier.
 
 ```go
 request := &americancloudsdkgo.UpdateVpcTierDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        TierID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.UpdateTierVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    TierID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.VpcNetworks.UpdateTierVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2285,14 +2248,13 @@ Deletes a single network tier from a VPC, leaving the rest of the VPC intact.
 
 ```go
 request := &americancloudsdkgo.DeleteTierVpcNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        TierID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.DeleteTierVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    TierID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.VpcNetworks.DeleteTierVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2355,14 +2317,13 @@ Restarts a single network tier of a VPC.
 
 ```go
 request := &americancloudsdkgo.RestartTierVpcNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        TierID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.RestartTierVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    TierID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.VpcNetworks.RestartTierVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2411,13 +2372,12 @@ client.VpcNetworks.RestartTierVpcNetworks(
 
 ```go
 request := &americancloudsdkgo.RestartVpcNetworksRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.VpcNetworks.RestartVpcNetworks(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.VpcNetworks.RestartVpcNetworks(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2459,11 +2419,10 @@ client.VpcNetworks.RestartVpcNetworks(
 
 ```go
 request := &americancloudsdkgo.ListPublicIpsRequest{}
-client.PublicIps.ListPublicIps(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.PublicIps.ListPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2526,13 +2485,12 @@ Reserves a public IP address and associates it with the specified virtual machin
 
 ```go
 request := &americancloudsdkgo.ReservePublicIPDto{
-        Region: "us-west-0",
-    }
-client.PublicIps.ReservePublicIps(
-        context.TODO(),
-        request,
-    )
+    Region: "us-west-0",
 }
+_, err := client.PublicIps.ReservePublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2589,13 +2547,12 @@ client.PublicIps.ReservePublicIps(
 
 ```go
 request := &americancloudsdkgo.ListByIsolatedNetworkPublicIpsRequest{
-        IsolatedNetworkID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.ListByIsolatedNetworkPublicIps(
-        context.TODO(),
-        request,
-    )
+    IsolatedNetworkID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.PublicIps.ListByIsolatedNetworkPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2652,13 +2609,12 @@ client.PublicIps.ListByIsolatedNetworkPublicIps(
 
 ```go
 request := &americancloudsdkgo.ListByVpcPublicIpsRequest{
-        VpcID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.ListByVpcPublicIps(
-        context.TODO(),
-        request,
-    )
+    VpcID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.PublicIps.ListByVpcPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2715,13 +2671,12 @@ client.PublicIps.ListByVpcPublicIps(
 
 ```go
 request := &americancloudsdkgo.GetPublicIpsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.GetPublicIps(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.PublicIps.GetPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2762,13 +2717,12 @@ client.PublicIps.GetPublicIps(
 
 ```go
 request := &americancloudsdkgo.ReleasePublicIpsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.ReleasePublicIps(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.PublicIps.ReleasePublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2822,10 +2776,9 @@ Returns the estimated cost of reserving a public IP address without reserving on
 <dd>
 
 ```go
-client.PublicIps.GetCostEstimatePublicIps(
-        context.TODO(),
-    )
-}
+_, err := client.PublicIps.GetCostEstimatePublicIps(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -2865,14 +2818,13 @@ Changes the source NAT IP for the specified public IP address
 
 ```go
 request := &americancloudsdkgo.ChangeSourceNatIPDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        NetworkID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.ChangeSourceNatIPPublicIps(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    NetworkID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.PublicIps.ChangeSourceNatIPPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -2935,14 +2887,13 @@ Enables static NAT for the specified public IP by associating it with a virtual 
 
 ```go
 request := &americancloudsdkgo.EnableStaticNatDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        VirtualMachineID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.EnableStaticNatPublicIps(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    VirtualMachineID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.PublicIps.EnableStaticNatPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3005,13 +2956,12 @@ Disables static NAT for the specified public IP address
 
 ```go
 request := &americancloudsdkgo.DisableStaticNatPublicIpsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PublicIps.DisableStaticNatPublicIps(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.PublicIps.DisableStaticNatPublicIps(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3053,13 +3003,12 @@ client.PublicIps.DisableStaticNatPublicIps(
 
 ```go
 request := &americancloudsdkgo.ListFirewallRulesRequest{
-        IpId: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.FirewallRules.ListFirewallRules(
-        context.TODO(),
-        request,
-    )
+    IpId: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.FirewallRules.ListFirewallRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3116,15 +3065,14 @@ client.FirewallRules.ListFirewallRules(
 
 ```go
 request := &americancloudsdkgo.CreateFirewallRuleDto{
-        IpId: "123e4567-e89b-12d3-a456-426614174000",
-        Protocol: americancloudsdkgo.CreateFirewallRuleDtoProtocolTCP,
-        SourceCidrList: "10.0.0.0/24",
-    }
-client.FirewallRules.CreateFirewallRules(
-        context.TODO(),
-        request,
-    )
+    IpId: "123e4567-e89b-12d3-a456-426614174000",
+    Protocol: americancloudsdkgo.CreateFirewallRuleDtoProtocolTCP,
+    SourceCidrList: "10.0.0.0/24",
 }
+_, err := client.FirewallRules.CreateFirewallRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3147,7 +3095,7 @@ client.FirewallRules.CreateFirewallRules(
 <dl>
 <dd>
 
-**protocol:** `*americancloudsdkgo.CreateFirewallRuleDtoProtocol` — Protocol the rule applies to.
+**protocol:** `americancloudsdkgo.CreateFirewallRuleDtoProtocol` — Protocol the rule applies to.
     
 </dd>
 </dl>
@@ -3205,13 +3153,12 @@ client.FirewallRules.CreateFirewallRules(
 
 ```go
 request := &americancloudsdkgo.DeleteFirewallRulesRequest{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.FirewallRules.DeleteFirewallRules(
-        context.TODO(),
-        request,
-    )
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.FirewallRules.DeleteFirewallRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3253,13 +3200,12 @@ client.FirewallRules.DeleteFirewallRules(
 
 ```go
 request := &americancloudsdkgo.ListPortForwardingRequest{
-        IpId: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PortForwarding.ListPortForwarding(
-        context.TODO(),
-        request,
-    )
+    IpId: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.PortForwarding.ListPortForwarding(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3316,17 +3262,16 @@ client.PortForwarding.ListPortForwarding(
 
 ```go
 request := &americancloudsdkgo.CreatePortForwardingRuleDto{
-        IpId: "123e4567-e89b-12d3-a456-426614174000",
-        PrivatePort: "80",
-        PublicPort: "8080",
-        Protocol: americancloudsdkgo.CreatePortForwardingRuleDtoProtocolTCP,
-        VmId: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PortForwarding.CreatePortForwarding(
-        context.TODO(),
-        request,
-    )
+    IpId: "123e4567-e89b-12d3-a456-426614174000",
+    PrivatePort: "80",
+    PublicPort: "8080",
+    Protocol: americancloudsdkgo.CreatePortForwardingRuleDtoProtocolTCP,
+    VmId: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.PortForwarding.CreatePortForwarding(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3365,7 +3310,7 @@ client.PortForwarding.CreatePortForwarding(
 <dl>
 <dd>
 
-**protocol:** `*americancloudsdkgo.CreatePortForwardingRuleDtoProtocol` — Protocol the forwarding rule applies to.
+**protocol:** `americancloudsdkgo.CreatePortForwardingRuleDtoProtocol` — Protocol the forwarding rule applies to.
     
 </dd>
 </dl>
@@ -3415,13 +3360,12 @@ client.PortForwarding.CreatePortForwarding(
 
 ```go
 request := &americancloudsdkgo.DeletePortForwardingRequest{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.PortForwarding.DeletePortForwarding(
-        context.TODO(),
-        request,
-    )
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.PortForwarding.DeletePortForwarding(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3463,13 +3407,12 @@ client.PortForwarding.DeletePortForwarding(
 
 ```go
 request := &americancloudsdkgo.ListLoadBalancerRulesRequest{
-        IpId: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.LoadBalancerRules.ListLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    IpId: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.LoadBalancerRules.ListLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3526,17 +3469,16 @@ client.LoadBalancerRules.ListLoadBalancerRules(
 
 ```go
 request := &americancloudsdkgo.CreateLoadBalancerRuleDto{
-        IpId: "123e4567-e89b-12d3-a456-426614174000",
-        Name: "web-lb",
-        Algorithm: americancloudsdkgo.CreateLoadBalancerRuleDtoAlgorithmRoundrobin,
-        PublicPort: "80",
-        PrivatePort: "8080",
-    }
-client.LoadBalancerRules.CreateLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    IpId: "123e4567-e89b-12d3-a456-426614174000",
+    Name: "web-lb",
+    Algorithm: americancloudsdkgo.CreateLoadBalancerRuleDtoAlgorithmRoundrobin,
+    PublicPort: "80",
+    PrivatePort: "8080",
 }
+_, err := client.LoadBalancerRules.CreateLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3567,7 +3509,7 @@ client.LoadBalancerRules.CreateLoadBalancerRules(
 <dl>
 <dd>
 
-**algorithm:** `*americancloudsdkgo.CreateLoadBalancerRuleDtoAlgorithm` — Algorithm used to distribute traffic across the backend VMs.
+**algorithm:** `americancloudsdkgo.CreateLoadBalancerRuleDtoAlgorithm` — Algorithm used to distribute traffic across the backend VMs.
     
 </dd>
 </dl>
@@ -3633,13 +3575,12 @@ client.LoadBalancerRules.CreateLoadBalancerRules(
 
 ```go
 request := &americancloudsdkgo.UpdateLoadBalancerRuleDto{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.LoadBalancerRules.UpdateLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.LoadBalancerRules.UpdateLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3720,13 +3661,12 @@ client.LoadBalancerRules.UpdateLoadBalancerRules(
 
 ```go
 request := &americancloudsdkgo.DeleteLoadBalancerRulesRequest{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.LoadBalancerRules.DeleteLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.LoadBalancerRules.DeleteLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3781,13 +3721,12 @@ Returns assigned VMs by default. Set applied=false to list VMs available for ass
 
 ```go
 request := &americancloudsdkgo.ListInstancesLoadBalancerRulesRequest{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.LoadBalancerRules.ListInstancesLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.LoadBalancerRules.ListInstancesLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3852,18 +3791,17 @@ client.LoadBalancerRules.ListInstancesLoadBalancerRules(
 
 ```go
 request := &americancloudsdkgo.AssignVmsLoadBalancerRulesRequest{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-        Body: &americancloudsdkgo.AssignVmsToLoadBalancerRuleDto{
-            VmIds: []string{
-                "123e4567-e89b-12d3-a456-426614174000",
-            },
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+    Body: &americancloudsdkgo.AssignVmsToLoadBalancerRuleDto{
+        VmIds: []string{
+            "123e4567-e89b-12d3-a456-426614174000",
         },
-    }
-client.LoadBalancerRules.AssignVmsLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    },
 }
+err := client.LoadBalancerRules.AssignVmsLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3912,18 +3850,17 @@ client.LoadBalancerRules.AssignVmsLoadBalancerRules(
 
 ```go
 request := &americancloudsdkgo.RemoveVmsLoadBalancerRulesRequest{
-        RuleID: "123e4567-e89b-12d3-a456-426614174000",
-        Body: &americancloudsdkgo.AssignVmsToLoadBalancerRuleDto{
-            VmIds: []string{
-                "123e4567-e89b-12d3-a456-426614174000",
-            },
+    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+    Body: &americancloudsdkgo.AssignVmsToLoadBalancerRuleDto{
+        VmIds: []string{
+            "123e4567-e89b-12d3-a456-426614174000",
         },
-    }
-client.LoadBalancerRules.RemoveVmsLoadBalancerRules(
-        context.TODO(),
-        request,
-    )
+    },
 }
+err := client.LoadBalancerRules.RemoveVmsLoadBalancerRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -3973,11 +3910,10 @@ client.LoadBalancerRules.RemoveVmsLoadBalancerRules(
 
 ```go
 request := &americancloudsdkgo.ListEgressRulesRequest{}
-client.EgressRules.ListEgressRules(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.EgressRules.ListEgressRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4026,13 +3962,12 @@ client.EgressRules.ListEgressRules(
 
 ```go
 request := &americancloudsdkgo.CreateEgressRuleDto{
-        Protocol: "TCP",
-    }
-client.EgressRules.CreateEgressRules(
-        context.TODO(),
-        request,
-    )
+    Protocol: "TCP",
 }
+_, err := client.EgressRules.CreateEgressRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4113,13 +4048,12 @@ client.EgressRules.CreateEgressRules(
 
 ```go
 request := &americancloudsdkgo.ListByNetworkEgressRulesRequest{
-        NetworkID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.EgressRules.ListByNetworkEgressRules(
-        context.TODO(),
-        request,
-    )
+    NetworkID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.EgressRules.ListByNetworkEgressRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4176,13 +4110,12 @@ client.EgressRules.ListByNetworkEgressRules(
 
 ```go
 request := &americancloudsdkgo.GetEgressRulesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.EgressRules.GetEgressRules(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.EgressRules.GetEgressRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4223,13 +4156,12 @@ client.EgressRules.GetEgressRules(
 
 ```go
 request := &americancloudsdkgo.UpdateEgressRuleDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.EgressRules.UpdateEgressRules(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.EgressRules.UpdateEgressRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4302,13 +4234,12 @@ client.EgressRules.UpdateEgressRules(
 
 ```go
 request := &americancloudsdkgo.DeleteEgressRulesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.EgressRules.DeleteEgressRules(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.EgressRules.DeleteEgressRules(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4350,11 +4281,10 @@ client.EgressRules.DeleteEgressRules(
 
 ```go
 request := &americancloudsdkgo.ListListsNetworkACLsRequest{}
-client.NetworkACLs.ListListsNetworkACLs(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.NetworkACLs.ListListsNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4403,14 +4333,13 @@ client.NetworkACLs.ListListsNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.CreateNetworkACLListDto{
-        Name: "web-tier-acl",
-        VpcID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.CreateListNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    Name: "web-tier-acl",
+    VpcID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.NetworkACLs.CreateListNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4467,13 +4396,12 @@ client.NetworkACLs.CreateListNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.ListListsByVpcNetworkACLsRequest{
-        VpcID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.ListListsByVpcNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    VpcID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.NetworkACLs.ListListsByVpcNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4530,13 +4458,12 @@ client.NetworkACLs.ListListsByVpcNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.GetListNetworkACLsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.GetListNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.NetworkACLs.GetListNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4577,13 +4504,12 @@ client.NetworkACLs.GetListNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.DeleteListNetworkACLsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.DeleteListNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.NetworkACLs.DeleteListNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4624,13 +4550,12 @@ client.NetworkACLs.DeleteListNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.ListRulesNetworkACLsRequest{
-        ListID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.ListRulesNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ListID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.NetworkACLs.ListRulesNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4687,17 +4612,16 @@ client.NetworkACLs.ListRulesNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.CreateNetworkACLRuleDto{
-        ListID: "123e4567-e89b-12d3-a456-426614174000",
-        CidrList: "0.0.0.0/0",
-        Protocol: "TCP",
-        Action: "Allow",
-        TrafficType: "Ingress",
-    }
-client.NetworkACLs.CreateRuleNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ListID: "123e4567-e89b-12d3-a456-426614174000",
+    CidrList: "0.0.0.0/0",
+    Protocol: "TCP",
+    Action: "Allow",
+    TrafficType: "Ingress",
 }
+_, err := client.NetworkACLs.CreateRuleNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4810,13 +4734,12 @@ client.NetworkACLs.CreateRuleNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.GetRuleNetworkACLsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.GetRuleNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.NetworkACLs.GetRuleNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4857,13 +4780,12 @@ client.NetworkACLs.GetRuleNetworkACLs(
 
 ```go
 request := &americancloudsdkgo.DeleteRuleNetworkACLsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.DeleteRuleNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.NetworkACLs.DeleteRuleNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4918,14 +4840,13 @@ Replaces the ACL List for a network with the specified ACL List
 
 ```go
 request := &americancloudsdkgo.ReplaceNetworkACLListDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        NetworkID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.NetworkACLs.ReplaceListNetworkACLs(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    NetworkID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.NetworkACLs.ReplaceListNetworkACLs(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -4989,11 +4910,10 @@ Returns all database clusters for the authenticated account.
 
 ```go
 request := &americancloudsdkgo.ListDatabasesRequest{}
-client.Databases.ListDatabases(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Databases.ListDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5064,16 +4984,15 @@ Creates a new managed database cluster for the authenticated account.
 
 ```go
 request := &americancloudsdkgo.CreateDatabaseClusterDto{
-        DbClusterName: "production-db",
-        RegionID: "123e4567-e89b-12d3-a456-426614174000",
-        Tier: "standard",
-        AvailabilityType: americancloudsdkgo.CreateDatabaseClusterDtoAvailabilityTypeSingleNode,
-    }
-client.Databases.CreateDatabases(
-        context.TODO(),
-        request,
-    )
+    DbClusterName: "production-db",
+    RegionID: "123e4567-e89b-12d3-a456-426614174000",
+    Tier: "standard",
+    AvailabilityType: americancloudsdkgo.CreateDatabaseClusterDtoAvailabilityTypeSingleNode,
 }
+_, err := client.Databases.CreateDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5144,7 +5063,7 @@ client.Databases.CreateDatabases(
 <dl>
 <dd>
 
-**availabilityType:** `*americancloudsdkgo.CreateDatabaseClusterDtoAvailabilityType` — Availability mode for the cluster.
+**availabilityType:** `americancloudsdkgo.CreateDatabaseClusterDtoAvailabilityType` — Availability mode for the cluster.
     
 </dd>
 </dl>
@@ -5208,13 +5127,12 @@ Returns the estimated monthly cost for deploying a database. If user_cluster_id 
 
 ```go
 request := &americancloudsdkgo.GetCostEstimateDatabasesRequest{
-        OfferingID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.GetCostEstimateDatabases(
-        context.TODO(),
-        request,
-    )
+    OfferingID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.GetCostEstimateDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5295,13 +5213,12 @@ client.Databases.GetCostEstimateDatabases(
 
 ```go
 request := &americancloudsdkgo.GetDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.GetDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.GetDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5356,13 +5273,12 @@ Permanently deletes a database cluster. This operation cannot be undone.
 
 ```go
 request := &americancloudsdkgo.DeleteDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.DeleteDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.DeleteDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5403,13 +5319,12 @@ client.Databases.DeleteDatabases(
 
 ```go
 request := &americancloudsdkgo.GetStatusDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.GetStatusDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.GetStatusDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5464,14 +5379,13 @@ Returns connection details for the database cluster. Requires the database manag
 
 ```go
 request := &americancloudsdkgo.GetConnectionDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        IncludePassword: "includePassword",
-    }
-client.Databases.GetConnectionDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    IncludePassword: "includePassword",
 }
+_, err := client.Databases.GetConnectionDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5520,13 +5434,12 @@ client.Databases.GetConnectionDatabases(
 
 ```go
 request := &americancloudsdkgo.GetOperationsDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.GetOperationsDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.GetOperationsDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5567,13 +5480,12 @@ client.Databases.GetOperationsDatabases(
 
 ```go
 request := &americancloudsdkgo.StartDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.StartDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.StartDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5614,13 +5526,12 @@ client.Databases.StartDatabases(
 
 ```go
 request := &americancloudsdkgo.StopDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.StopDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.StopDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5675,14 +5586,13 @@ Changes the database cluster to a different offering or storage size.
 
 ```go
 request := &americancloudsdkgo.ResizeDatabaseClusterDto{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        OfferingID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Databases.ResizeDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    OfferingID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Databases.ResizeDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5739,14 +5649,13 @@ client.Databases.ResizeDatabases(
 
 ```go
 request := &americancloudsdkgo.ModifyLoadBalancerRequestDto{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        Type: americancloudsdkgo.ModifyLoadBalancerDatabasesRequestTypePublic,
-    }
-client.Databases.ModifyLoadBalancerDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    Type: americancloudsdkgo.ModifyLoadBalancerDatabasesRequestTypePublic,
 }
+err := client.Databases.ModifyLoadBalancerDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5811,14 +5720,13 @@ client.Databases.ModifyLoadBalancerDatabases(
 
 ```go
 request := &americancloudsdkgo.DeleteLoadBalancerDatabasesRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        Type: americancloudsdkgo.DeleteLoadBalancerDatabasesRequestTypePublic,
-    }
-client.Databases.DeleteLoadBalancerDatabases(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    Type: americancloudsdkgo.DeleteLoadBalancerDatabasesRequestTypePublic,
 }
+err := client.Databases.DeleteLoadBalancerDatabases(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5868,14 +5776,13 @@ client.Databases.DeleteLoadBalancerDatabases(
 
 ```go
 request := &americancloudsdkgo.SetActiveBackupRepoRequestDto{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        RepoName: "primary-backup-repo",
-    }
-client.DatabaseBackups.SetActiveRepoDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    RepoName: "primary-backup-repo",
 }
+_, err := client.DatabaseBackups.SetActiveRepoDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5924,13 +5831,12 @@ client.DatabaseBackups.SetActiveRepoDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.ListDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseBackups.ListDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseBackups.ListDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -5971,18 +5877,17 @@ client.DatabaseBackups.ListDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.TriggerBackupRequestDto{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        BackupMethod: americancloudsdkgo.TriggerBackupRequestDtoBackupMethodXtrabackup,
-        BackupPolicyName: "default-backup-policy",
-        BackupName: "manual-2026-05-29",
-        RetentionPeriod: "30d",
-        DeletionPolicy: americancloudsdkgo.TriggerBackupRequestDtoDeletionPolicyDelete,
-    }
-client.DatabaseBackups.TriggerDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    BackupMethod: americancloudsdkgo.TriggerBackupRequestDtoBackupMethodXtrabackup,
+    BackupPolicyName: "default-backup-policy",
+    BackupName: "manual-2026-05-29",
+    RetentionPeriod: "30d",
+    DeletionPolicy: americancloudsdkgo.TriggerBackupRequestDtoDeletionPolicyDelete,
 }
+_, err := client.DatabaseBackups.TriggerDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6005,7 +5910,7 @@ client.DatabaseBackups.TriggerDatabaseBackups(
 <dl>
 <dd>
 
-**backupMethod:** `*americancloudsdkgo.TriggerBackupRequestDtoBackupMethod` — Backup method to use for this run.
+**backupMethod:** `americancloudsdkgo.TriggerBackupRequestDtoBackupMethod` — Backup method to use for this run.
     
 </dd>
 </dl>
@@ -6037,7 +5942,7 @@ client.DatabaseBackups.TriggerDatabaseBackups(
 <dl>
 <dd>
 
-**deletionPolicy:** `*americancloudsdkgo.TriggerBackupRequestDtoDeletionPolicy` — Action to take on the backup artifact when the policy is removed.
+**deletionPolicy:** `americancloudsdkgo.TriggerBackupRequestDtoDeletionPolicy` — Action to take on the backup artifact when the policy is removed.
     
 </dd>
 </dl>
@@ -6063,13 +5968,12 @@ client.DatabaseBackups.TriggerDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.GetConfigDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseBackups.GetConfigDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseBackups.GetConfigDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6124,14 +6028,13 @@ Enable or disable encryption of this cluster’s backups. When enabling, provide
 
 ```go
 request := &americancloudsdkgo.UpdateBackupConfigRequestDto{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        EncryptionEnabled: true,
-    }
-client.DatabaseBackups.UpdateConfigDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    EncryptionEnabled: true,
 }
+_, err := client.DatabaseBackups.UpdateConfigDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6188,13 +6091,12 @@ client.DatabaseBackups.UpdateConfigDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.GetScheduleDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseBackups.GetScheduleDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseBackups.GetScheduleDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6251,25 +6153,24 @@ client.DatabaseBackups.GetScheduleDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.CreateScheduleDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        Body: &americancloudsdkgo.ModifyBackupScheduleRequestDto{
-            ScheduleName: "production-backups",
-            BackupPolicyName: "default-backup-policy",
-            Schedules: []*americancloudsdkgo.BackupScheduleItemDto{
-                &americancloudsdkgo.BackupScheduleItemDto{
-                    Name: "nightly-full",
-                    BackupMethod: americancloudsdkgo.BackupScheduleItemDtoBackupMethodXtrabackup,
-                    CronExpression: "0 3 * * *",
-                },
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    Body: &americancloudsdkgo.ModifyBackupScheduleRequestDto{
+        ScheduleName: "production-backups",
+        BackupPolicyName: "default-backup-policy",
+        Schedules: []*americancloudsdkgo.BackupScheduleItemDto{
+            &americancloudsdkgo.BackupScheduleItemDto{
+                Name: "nightly-full",
+                BackupMethod: americancloudsdkgo.BackupScheduleItemDtoBackupMethodXtrabackup,
+                CronExpression: "0 3 * * *",
             },
-            PitrEnabled: false,
         },
-    }
-client.DatabaseBackups.CreateScheduleDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+        PitrEnabled: false,
+    },
 }
+_, err := client.DatabaseBackups.CreateScheduleDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6318,25 +6219,24 @@ client.DatabaseBackups.CreateScheduleDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.UpdateScheduleDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        Body: &americancloudsdkgo.ModifyBackupScheduleRequestDto{
-            ScheduleName: "production-backups",
-            BackupPolicyName: "default-backup-policy",
-            Schedules: []*americancloudsdkgo.BackupScheduleItemDto{
-                &americancloudsdkgo.BackupScheduleItemDto{
-                    Name: "nightly-full",
-                    BackupMethod: americancloudsdkgo.BackupScheduleItemDtoBackupMethodXtrabackup,
-                    CronExpression: "0 3 * * *",
-                },
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    Body: &americancloudsdkgo.ModifyBackupScheduleRequestDto{
+        ScheduleName: "production-backups",
+        BackupPolicyName: "default-backup-policy",
+        Schedules: []*americancloudsdkgo.BackupScheduleItemDto{
+            &americancloudsdkgo.BackupScheduleItemDto{
+                Name: "nightly-full",
+                BackupMethod: americancloudsdkgo.BackupScheduleItemDtoBackupMethodXtrabackup,
+                CronExpression: "0 3 * * *",
             },
-            PitrEnabled: false,
         },
-    }
-client.DatabaseBackups.UpdateScheduleDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+        PitrEnabled: false,
+    },
 }
+_, err := client.DatabaseBackups.UpdateScheduleDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6385,14 +6285,13 @@ client.DatabaseBackups.UpdateScheduleDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.DeleteScheduleDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        ScheduleName: "schedule_name",
-    }
-client.DatabaseBackups.DeleteScheduleDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    ScheduleName: "schedule_name",
 }
+_, err := client.DatabaseBackups.DeleteScheduleDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6441,13 +6340,12 @@ client.DatabaseBackups.DeleteScheduleDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.GetPolicyDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseBackups.GetPolicyDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseBackups.GetPolicyDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6496,14 +6394,13 @@ client.DatabaseBackups.GetPolicyDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.GetDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        BackupName: "nightly-2026-05-28",
-    }
-client.DatabaseBackups.GetDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    BackupName: "nightly-2026-05-28",
 }
+_, err := client.DatabaseBackups.GetDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6552,14 +6449,13 @@ client.DatabaseBackups.GetDatabaseBackups(
 
 ```go
 request := &americancloudsdkgo.DeleteDatabaseBackupsRequest{
-        ClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        BackupName: "nightly-2026-05-28",
-    }
-client.DatabaseBackups.DeleteDatabaseBackups(
-        context.TODO(),
-        request,
-    )
+    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    BackupName: "nightly-2026-05-28",
 }
+_, err := client.DatabaseBackups.DeleteDatabaseBackups(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6623,11 +6519,10 @@ Returns all active database offerings. Optionally filter by database type.
 
 ```go
 request := &americancloudsdkgo.ListDatabaseOfferingsRequest{}
-client.DatabaseOfferings.ListDatabaseOfferings(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.DatabaseOfferings.ListDatabaseOfferings(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6684,13 +6579,12 @@ client.DatabaseOfferings.ListDatabaseOfferings(
 
 ```go
 request := &americancloudsdkgo.GetDatabaseOfferingsRequest{
-        OfferingID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseOfferings.GetDatabaseOfferings(
-        context.TODO(),
-        request,
-    )
+    OfferingID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseOfferings.GetDatabaseOfferings(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6745,10 +6639,9 @@ Returns all regions with their available infrastructure tiers.
 <dd>
 
 ```go
-client.DatabaseRegions.ListDatabaseRegions(
-        context.TODO(),
-    )
-}
+_, err := client.DatabaseRegions.ListDatabaseRegions(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -6789,11 +6682,10 @@ Returns all infrastructure clusters for the authenticated account with their ass
 
 ```go
 request := &americancloudsdkgo.ListDatabaseInfrastructureRequest{}
-client.DatabaseInfrastructure.ListDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.DatabaseInfrastructure.ListDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6842,13 +6734,12 @@ client.DatabaseInfrastructure.ListDatabaseInfrastructure(
 
 ```go
 request := &americancloudsdkgo.GetDatabaseInfrastructureRequest{
-        UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseInfrastructure.GetDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
+    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.DatabaseInfrastructure.GetDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6889,13 +6780,12 @@ client.DatabaseInfrastructure.GetDatabaseInfrastructure(
 
 ```go
 request := &americancloudsdkgo.ListBackupReposDatabaseInfrastructureRequest{
-        UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseInfrastructure.ListBackupReposDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
+    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseInfrastructure.ListBackupReposDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -6936,18 +6826,17 @@ client.DatabaseInfrastructure.ListBackupReposDatabaseInfrastructure(
 
 ```go
 request := &americancloudsdkgo.SetupBackupRepoRequestDto{
-        UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        RepoName: "primary-backup-repo",
-        Bucket: "my-storage-bucket",
-        Endpoint: "s3.example.com",
-        AccessKeyID: "AKIAIOSFODNN7EXAMPLE",
-        AccessKeySecret: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
-    }
-client.DatabaseInfrastructure.CreateBackupRepoDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
+    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    RepoName: "primary-backup-repo",
+    Bucket: "my-storage-bucket",
+    Endpoint: "s3.example.com",
+    AccessKeyID: "AKIAIOSFODNN7EXAMPLE",
+    AccessKeySecret: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
 }
+_, err := client.DatabaseInfrastructure.CreateBackupRepoDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7036,18 +6925,17 @@ client.DatabaseInfrastructure.CreateBackupRepoDatabaseInfrastructure(
 
 ```go
 request := &americancloudsdkgo.UpdateBackupRepoRequestDto{
-        UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        RepoName: "primary-backup-repo",
-        Bucket: "my-storage-bucket",
-        Endpoint: "s3.example.com",
-        AccessKeyID: "AKIAIOSFODNN7EXAMPLE",
-        AccessKeySecret: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
-    }
-client.DatabaseInfrastructure.UpdateBackupRepoDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
+    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    RepoName: "primary-backup-repo",
+    Bucket: "my-storage-bucket",
+    Endpoint: "s3.example.com",
+    AccessKeyID: "AKIAIOSFODNN7EXAMPLE",
+    AccessKeySecret: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
 }
+_, err := client.DatabaseInfrastructure.UpdateBackupRepoDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7136,14 +7024,13 @@ client.DatabaseInfrastructure.UpdateBackupRepoDatabaseInfrastructure(
 
 ```go
 request := &americancloudsdkgo.GetBackupRepoDatabaseInfrastructureRequest{
-        UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        RepoName: "primary-backup-repo",
-    }
-client.DatabaseInfrastructure.GetBackupRepoDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
+    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    RepoName: "primary-backup-repo",
 }
+_, err := client.DatabaseInfrastructure.GetBackupRepoDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7200,14 +7087,13 @@ client.DatabaseInfrastructure.GetBackupRepoDatabaseInfrastructure(
 
 ```go
 request := &americancloudsdkgo.DeleteBackupRepoDatabaseInfrastructureRequest{
-        UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
-        RepoName: "primary-backup-repo",
-    }
-client.DatabaseInfrastructure.DeleteBackupRepoDatabaseInfrastructure(
-        context.TODO(),
-        request,
-    )
+    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+    RepoName: "primary-backup-repo",
 }
+_, err := client.DatabaseInfrastructure.DeleteBackupRepoDatabaseInfrastructure(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7279,13 +7165,12 @@ Returns detailed status for a database operation including progress of child com
 
 ```go
 request := &americancloudsdkgo.GetStatusDatabaseOperationsRequest{
-        CorrelationID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DatabaseOperations.GetStatusDatabaseOperations(
-        context.TODO(),
-        request,
-    )
+    CorrelationID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DatabaseOperations.GetStatusDatabaseOperations(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7327,11 +7212,10 @@ client.DatabaseOperations.GetStatusDatabaseOperations(
 
 ```go
 request := &americancloudsdkgo.ListDNSZonesRequest{}
-client.DNSZones.ListDNSZones(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.DNSZones.ListDNSZones(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7380,13 +7264,12 @@ client.DNSZones.ListDNSZones(
 
 ```go
 request := &americancloudsdkgo.CreateZoneDto{
-        Name: "example.com",
-    }
-client.DNSZones.CreateDNSZones(
-        context.TODO(),
-        request,
-    )
+    Name: "example.com",
 }
+_, err := client.DNSZones.CreateDNSZones(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7427,13 +7310,12 @@ client.DNSZones.CreateDNSZones(
 
 ```go
 request := &americancloudsdkgo.DeleteDNSZonesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DNSZones.DeleteDNSZones(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.DNSZones.DeleteDNSZones(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7475,13 +7357,12 @@ client.DNSZones.DeleteDNSZones(
 
 ```go
 request := &americancloudsdkgo.ListDNSRecordsRequest{
-        ZoneID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.DNSRecords.ListDNSRecords(
-        context.TODO(),
-        request,
-    )
+    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.DNSRecords.ListDNSRecords(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7538,16 +7419,15 @@ client.DNSRecords.ListDNSRecords(
 
 ```go
 request := &americancloudsdkgo.CreateRecordDto{
-        ZoneID: "123e4567-e89b-12d3-a456-426614174000",
-        Name: "www",
-        Type: americancloudsdkgo.CreateRecordDtoTypeA,
-        Content: "93.184.216.34",
-    }
-client.DNSRecords.CreateDNSRecords(
-        context.TODO(),
-        request,
-    )
+    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+    Name: "www",
+    Type: americancloudsdkgo.CreateRecordDtoTypeA,
+    Content: "93.184.216.34",
 }
+_, err := client.DNSRecords.CreateDNSRecords(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7578,7 +7458,7 @@ client.DNSRecords.CreateDNSRecords(
 <dl>
 <dd>
 
-**type_:** `*americancloudsdkgo.CreateRecordDtoType` — Record type
+**type_:** `americancloudsdkgo.CreateRecordDtoType` — Record type
     
 </dd>
 </dl>
@@ -7644,18 +7524,17 @@ client.DNSRecords.CreateDNSRecords(
 
 ```go
 request := &americancloudsdkgo.UpdateRecordDto{
-        ZoneID: "123e4567-e89b-12d3-a456-426614174000",
-        CurrentName: "www",
-        CurrentType: "A",
-        Name: "www",
-        Type: americancloudsdkgo.UpdateRecordDtoTypeA,
-        Content: "93.184.216.34",
-    }
-client.DNSRecords.UpdateDNSRecords(
-        context.TODO(),
-        request,
-    )
+    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+    CurrentName: "www",
+    CurrentType: "A",
+    Name: "www",
+    Type: americancloudsdkgo.UpdateRecordDtoTypeA,
+    Content: "93.184.216.34",
 }
+_, err := client.DNSRecords.UpdateDNSRecords(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7702,7 +7581,7 @@ client.DNSRecords.UpdateDNSRecords(
 <dl>
 <dd>
 
-**type_:** `*americancloudsdkgo.UpdateRecordDtoType` — Record type
+**type_:** `americancloudsdkgo.UpdateRecordDtoType` — Record type
     
 </dd>
 </dl>
@@ -7768,15 +7647,14 @@ client.DNSRecords.UpdateDNSRecords(
 
 ```go
 request := &americancloudsdkgo.DeleteRecordBody{
-        ZoneID: "123e4567-e89b-12d3-a456-426614174000",
-        Name: "www",
-        Type: "A",
-    }
-client.DNSRecords.DeleteDNSRecords(
-        context.TODO(),
-        request,
-    )
+    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+    Name: "www",
+    Type: "A",
 }
+err := client.DNSRecords.DeleteDNSRecords(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7856,15 +7734,14 @@ Returns all available versions. If current_version is provided, returns only ver
 
 ```go
 request := &americancloudsdkgo.ListVersionsKubernetesRequest{
-        CurrentVersion: americancloudsdkgo.String(
-            "1.28.4",
-        ),
-    }
-client.Kubernetes.ListVersionsKubernetes(
-        context.TODO(),
-        request,
-    )
+    CurrentVersion: americancloudsdkgo.String(
+        "1.28.4",
+    ),
 }
+_, err := client.Kubernetes.ListVersionsKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7921,11 +7798,10 @@ client.Kubernetes.ListVersionsKubernetes(
 
 ```go
 request := &americancloudsdkgo.ListPackagesKubernetesRequest{}
-client.Kubernetes.ListPackagesKubernetes(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Kubernetes.ListPackagesKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -7974,11 +7850,10 @@ client.Kubernetes.ListPackagesKubernetes(
 
 ```go
 request := &americancloudsdkgo.ListClustersKubernetesRequest{}
-client.Kubernetes.ListClustersKubernetes(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Kubernetes.ListClustersKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8041,16 +7916,15 @@ Returns cluster details. Set details=true to include node instances and attached
 
 ```go
 request := &americancloudsdkgo.GetClusterKubernetesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Details: americancloudsdkgo.Bool(
-            false,
-        ),
-    }
-client.Kubernetes.GetClusterKubernetes(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Details: americancloudsdkgo.Bool(
+        false,
+    ),
 }
+_, err := client.Kubernetes.GetClusterKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8099,13 +7973,12 @@ client.Kubernetes.GetClusterKubernetes(
 
 ```go
 request := &americancloudsdkgo.DeleteClusterKubernetesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Kubernetes.DeleteClusterKubernetes(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.Kubernetes.DeleteClusterKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8160,20 +8033,19 @@ Creates a new Kubernetes cluster for the authenticated account. To preview prici
 
 ```go
 request := &americancloudsdkgo.CreateKubernetesClusterRequest{
-        Name: "my-cluster",
-        Package: americancloudsdkgo.String(
-            "basic",
-        ),
-        Region: "us-west-0",
-        Version: "1.28.4",
-        ControlNodes: 1,
-        WorkerNodes: 3,
-    }
-client.Kubernetes.CreateClusterKubernetes(
-        context.TODO(),
-        request,
-    )
+    Name: "my-cluster",
+    Package: americancloudsdkgo.String(
+        "basic",
+    ),
+    Region: "us-west-0",
+    Version: "1.28.4",
+    ControlNodes: 1,
+    WorkerNodes: 3,
 }
+_, err := client.Kubernetes.CreateClusterKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8228,20 +8100,19 @@ Returns the estimated cost for a cluster with the given configuration without cr
 
 ```go
 request := &americancloudsdkgo.CreateKubernetesClusterRequest{
-        Name: "my-cluster",
-        Package: americancloudsdkgo.String(
-            "basic",
-        ),
-        Region: "us-west-0",
-        Version: "1.28.4",
-        ControlNodes: 1,
-        WorkerNodes: 3,
-    }
-client.Kubernetes.GetCostEstimateKubernetes(
-        context.TODO(),
-        request,
-    )
+    Name: "my-cluster",
+    Package: americancloudsdkgo.String(
+        "basic",
+    ),
+    Region: "us-west-0",
+    Version: "1.28.4",
+    ControlNodes: 1,
+    WorkerNodes: 3,
 }
+_, err := client.Kubernetes.GetCostEstimateKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8296,14 +8167,13 @@ Start or stop a Kubernetes cluster
 
 ```go
 request := &americancloudsdkgo.ClusterPowerKubernetesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Action: americancloudsdkgo.ClusterPowerKubernetesRequestActionStart,
-    }
-client.Kubernetes.ClusterPowerKubernetes(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Action: americancloudsdkgo.ClusterPowerKubernetesRequestActionStart,
 }
+err := client.Kubernetes.ClusterPowerKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8326,7 +8196,7 @@ client.Kubernetes.ClusterPowerKubernetes(
 <dl>
 <dd>
 
-**action:** `*americancloudsdkgo.ClusterPowerKubernetesRequestAction` — Power action to perform
+**action:** `americancloudsdkgo.ClusterPowerKubernetesRequestAction` — Power action to perform
     
 </dd>
 </dl>
@@ -8366,13 +8236,12 @@ Returns the kubeconfig file content for connecting to the cluster. The kubeconfi
 
 ```go
 request := &americancloudsdkgo.GetClusterConfigKubernetesRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Kubernetes.GetClusterConfigKubernetes(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Kubernetes.GetClusterConfigKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8427,13 +8296,12 @@ Scale worker nodes, or enable/disable autoscaling with min/max bounds. At least 
 
 ```go
 request := &americancloudsdkgo.ScaleKubernetesClusterRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Kubernetes.ScaleClusterKubernetes(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+err := client.Kubernetes.ScaleClusterKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8520,14 +8388,13 @@ Upgrade to a newer Kubernetes version. Use GET /versions to list available versi
 
 ```go
 request := &americancloudsdkgo.UpgradeKubernetesClusterRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        Version: "1.29.0",
-    }
-client.Kubernetes.UpgradeClusterKubernetes(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Version: "1.29.0",
 }
+err := client.Kubernetes.UpgradeClusterKubernetes(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8591,15 +8458,14 @@ Returns all non-deleted object storage units (UIDs) for the authenticated accoun
 
 ```go
 request := &americancloudsdkgo.ListUnitsObjectStorageRequest{
-        Usage: americancloudsdkgo.Bool(
-            false,
-        ),
-    }
-client.ObjectStorage.ListUnitsObjectStorage(
-        context.TODO(),
-        request,
-    )
+    Usage: americancloudsdkgo.Bool(
+        false,
+    ),
 }
+_, err := client.ObjectStorage.ListUnitsObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8670,13 +8536,12 @@ Creates a new object storage unit for the authenticated account and returns it. 
 
 ```go
 request := &americancloudsdkgo.CreateStorageUnitRequestDto{
-        Name: "prod-assets",
-    }
-client.ObjectStorage.CreateUnitObjectStorage(
-        context.TODO(),
-        request,
-    )
+    Name: "prod-assets",
 }
+_, err := client.ObjectStorage.CreateUnitObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8731,13 +8596,12 @@ Returns all buckets and their statistics for the specified storage unit
 
 ```go
 request := &americancloudsdkgo.ListBucketsObjectStorageRequest{
-        StorageUnitID: "tenant$user",
-    }
-client.ObjectStorage.ListBucketsObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
 }
+_, err := client.ObjectStorage.ListBucketsObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8808,14 +8672,13 @@ Creates a new bucket for the specified storage unit
 
 ```go
 request := &americancloudsdkgo.CreateBucketRequestDto{
-        StorageUnitID: "tenant$user",
-        Name: "my-storage-bucket",
-    }
-client.ObjectStorage.CreateBucketObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
+    Name: "my-storage-bucket",
 }
+_, err := client.ObjectStorage.CreateBucketObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8878,13 +8741,12 @@ Returns the oldest access key and secret key pair of the specified storage unit.
 
 ```go
 request := &americancloudsdkgo.GetKeysObjectStorageRequest{
-        StorageUnitID: "tenant$user",
-    }
-client.ObjectStorage.GetKeysObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
 }
+_, err := client.ObjectStorage.GetKeysObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -8939,13 +8801,12 @@ Returns every access key of the storage unit, oldest first. All of the keys work
 
 ```go
 request := &americancloudsdkgo.ListAccessKeysObjectStorageRequest{
-        StorageUnitID: "tenant$user",
-    }
-client.ObjectStorage.ListAccessKeysObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
 }
+_, err := client.ObjectStorage.ListAccessKeysObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9016,14 +8877,13 @@ Creates a new access key and secret key with the given label for the storage uni
 
 ```go
 request := &americancloudsdkgo.CreateAccessKeyRequestDto{
-        StorageUnitID: "tenant$user",
-        Label: "ci-deploy",
-    }
-client.ObjectStorage.CreateAccessKeyObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
+    Label: "ci-deploy",
 }
+_, err := client.ObjectStorage.CreateAccessKeyObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9086,14 +8946,13 @@ Deletes the access key. Requests signed with the key fail after this call. The o
 
 ```go
 request := &americancloudsdkgo.DeleteAccessKeyObjectStorageRequest{
-        StorageUnitID: "tenant$user",
-        AccessKey: "AKIAIOSFODNN7EXAMPLE",
-    }
-client.ObjectStorage.DeleteAccessKeyObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
+    AccessKey: "AKIAIOSFODNN7EXAMPLE",
 }
+err := client.ObjectStorage.DeleteAccessKeyObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9155,10 +9014,9 @@ Returns the estimated cost of an object storage unit without creating one.
 <dd>
 
 ```go
-client.ObjectStorage.GetCostEstimateObjectStorage(
-        context.TODO(),
-    )
-}
+_, err := client.ObjectStorage.GetCostEstimateObjectStorage(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -9198,13 +9056,12 @@ Sets the user quota limit for the specified storage unit
 
 ```go
 request := &americancloudsdkgo.SetUserQuotaRequestDto{
-        StorageUnitID: "tenant$user",
-    }
-client.ObjectStorage.SetUserQuotaObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
 }
+_, err := client.ObjectStorage.SetUserQuotaObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9275,13 +9132,12 @@ Deletes an object storage unit
 
 ```go
 request := &americancloudsdkgo.DeleteUnitObjectStorageRequest{
-        StorageUnitID: "tenant$user",
-    }
-client.ObjectStorage.DeleteUnitObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
 }
+_, err := client.ObjectStorage.DeleteUnitObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9336,17 +9192,16 @@ Deletes a bucket from the specified storage unit
 
 ```go
 request := &americancloudsdkgo.DeleteBucketObjectStorageRequest{
-        StorageUnitID: "tenant$user",
-        BucketName: "my-bucket",
-        PurgeObjects: americancloudsdkgo.Bool(
-            true,
-        ),
-    }
-client.ObjectStorage.DeleteBucketObjectStorage(
-        context.TODO(),
-        request,
-    )
+    StorageUnitID: "tenant$user",
+    BucketName: "my-bucket",
+    PurgeObjects: americancloudsdkgo.Bool(
+        true,
+    ),
 }
+_, err := client.ObjectStorage.DeleteBucketObjectStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9404,11 +9259,10 @@ client.ObjectStorage.DeleteBucketObjectStorage(
 
 ```go
 request := &americancloudsdkgo.ListSSHKeysRequest{}
-client.SSHKeys.ListSSHKeys(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.SSHKeys.ListSSHKeys(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9471,13 +9325,12 @@ If publicKey is provided, registers your existing public key. If omitted, genera
 
 ```go
 request := &americancloudsdkgo.CreateSSHKeyDto{
-        Name: "my-ssh-key",
-    }
-client.SSHKeys.CreateSSHKeys(
-        context.TODO(),
-        request,
-    )
+    Name: "my-ssh-key",
 }
+_, err := client.SSHKeys.CreateSSHKeys(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9526,13 +9379,12 @@ client.SSHKeys.CreateSSHKeys(
 
 ```go
 request := &americancloudsdkgo.DeleteSSHKeysRequest{
-        Name: "my-ssh-key",
-    }
-client.SSHKeys.DeleteSSHKeys(
-        context.TODO(),
-        request,
-    )
+    Name: "my-ssh-key",
 }
+err := client.SSHKeys.DeleteSSHKeys(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9588,11 +9440,10 @@ Returns block storage volumes for the authenticated account. Optionally filter b
 
 ```go
 request := &americancloudsdkgo.ListBlockStorageRequest{}
-client.BlockStorage.ListBlockStorage(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.BlockStorage.ListBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9663,15 +9514,14 @@ Creates a new block storage volume. To preview pricing without creating anything
 
 ```go
 request := &americancloudsdkgo.CreateVolumeDto{
-        Name: "my-block-storage",
-        SizeGb: 100,
-        Region: "us-west-0",
-    }
-client.BlockStorage.CreateBlockStorage(
-        context.TODO(),
-        request,
-    )
+    Name: "my-block-storage",
+    SizeGb: 100,
+    Region: "us-west-0",
 }
+_, err := client.BlockStorage.CreateBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9726,13 +9576,12 @@ Returns details of a specific block storage volume
 
 ```go
 request := &americancloudsdkgo.GetBlockStorageRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.BlockStorage.GetBlockStorage(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.BlockStorage.GetBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9787,13 +9636,12 @@ Deletes a block storage volume. This operation cannot be undone. Delete any snap
 
 ```go
 request := &americancloudsdkgo.DeleteBlockStorageRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.BlockStorage.DeleteBlockStorage(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.BlockStorage.DeleteBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9848,15 +9696,14 @@ Returns the estimated cost for a volume with the given specs without creating it
 
 ```go
 request := &americancloudsdkgo.CreateVolumeDto{
-        Name: "my-block-storage",
-        SizeGb: 100,
-        Region: "us-west-0",
-    }
-client.BlockStorage.GetCostEstimateBlockStorage(
-        context.TODO(),
-        request,
-    )
+    Name: "my-block-storage",
+    SizeGb: 100,
+    Region: "us-west-0",
 }
+_, err := client.BlockStorage.GetCostEstimateBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9911,14 +9758,13 @@ Attaches a volume to a specified virtual machine
 
 ```go
 request := &americancloudsdkgo.AttachVolumeDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        VmId: "f8d7e91c-f24d-4c21-b75e-4c7c5389c305",
-    }
-client.BlockStorage.AttachBlockStorage(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    VmId: "f8d7e91c-f24d-4c21-b75e-4c7c5389c305",
 }
+_, err := client.BlockStorage.AttachBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -9981,13 +9827,12 @@ Detaches a volume from its currently attached virtual machine
 
 ```go
 request := &americancloudsdkgo.DetachBlockStorageRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.BlockStorage.DetachBlockStorage(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.BlockStorage.DetachBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10042,14 +9887,13 @@ Increases the size of a block storage volume. The new size must be larger than t
 
 ```go
 request := &americancloudsdkgo.ResizeVolumeDto{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-        SizeGb: 200,
-    }
-client.BlockStorage.ResizeBlockStorage(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    SizeGb: 200,
 }
+_, err := client.BlockStorage.ResizeBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10112,13 +9956,12 @@ Returns all snapshots for the specified volume.
 
 ```go
 request := &americancloudsdkgo.ListSnapshotsBlockStorageRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.BlockStorage.ListSnapshotsBlockStorage(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.BlockStorage.ListSnapshotsBlockStorage(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10190,11 +10033,10 @@ Returns all snapshots for the authenticated account
 
 ```go
 request := &americancloudsdkgo.ListSnapshotsRequest{}
-client.Snapshots.ListSnapshots(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Snapshots.ListSnapshots(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10257,15 +10099,14 @@ Creates a new snapshot from a block storage volume. To preview pricing without c
 
 ```go
 request := &americancloudsdkgo.CreateSnapshotDto{
-        VolumeID: "vol-123456",
-        Name: "my-data-snapshot",
-        Type: americancloudsdkgo.CreateSnapshotDtoTypeDataDisk,
-    }
-client.Snapshots.CreateSnapshots(
-        context.TODO(),
-        request,
-    )
+    VolumeID: "vol-123456",
+    Name: "my-data-snapshot",
+    Type: americancloudsdkgo.CreateSnapshotDtoTypeDataDisk,
 }
+_, err := client.Snapshots.CreateSnapshots(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10320,13 +10161,12 @@ Returns details of a specific snapshot
 
 ```go
 request := &americancloudsdkgo.GetSnapshotsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Snapshots.GetSnapshots(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Snapshots.GetSnapshots(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10381,13 +10221,12 @@ Deletes a snapshot. This operation cannot be undone.
 
 ```go
 request := &americancloudsdkgo.DeleteSnapshotsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Snapshots.DeleteSnapshots(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Snapshots.DeleteSnapshots(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10442,15 +10281,14 @@ Returns the estimated cost for a snapshot of the given volume without creating i
 
 ```go
 request := &americancloudsdkgo.CreateSnapshotDto{
-        VolumeID: "vol-123456",
-        Name: "my-data-snapshot",
-        Type: americancloudsdkgo.CreateSnapshotDtoTypeDataDisk,
-    }
-client.Snapshots.GetCostEstimateSnapshots(
-        context.TODO(),
-        request,
-    )
+    VolumeID: "vol-123456",
+    Name: "my-data-snapshot",
+    Type: americancloudsdkgo.CreateSnapshotDtoTypeDataDisk,
 }
+_, err := client.Snapshots.GetCostEstimateSnapshots(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10505,13 +10343,12 @@ Reverts the volume associated with this snapshot to its point-in-time state.
 
 ```go
 request := &americancloudsdkgo.RevertSnapshotsRequest{
-        ID: "123e4567-e89b-12d3-a456-426614174000",
-    }
-client.Snapshots.RevertSnapshots(
-        context.TODO(),
-        request,
-    )
+    ID: "123e4567-e89b-12d3-a456-426614174000",
 }
+_, err := client.Snapshots.RevertSnapshots(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10566,10 +10403,9 @@ Returns the kind of credential, the account, and the permissions that the creden
 <dd>
 
 ```go
-client.Whoami.GetWhoami(
-        context.TODO(),
-    )
-}
+_, err := client.Whoami.GetWhoami(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -10609,10 +10445,9 @@ Returns the active WordPress instance for the account. Returns 404 if the accoun
 <dd>
 
 ```go
-client.Wordpress.GetWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.GetWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -10652,13 +10487,12 @@ Creates a new WordPress hosting instance for the authenticated account. To previ
 
 ```go
 request := &americancloudsdkgo.CreateWordPressDto{
-        PackageLabel: "wordpress-10",
-    }
-client.Wordpress.CreateWordpress(
-        context.TODO(),
-        request,
-    )
+    PackageLabel: "wordpress-10",
 }
+_, err := client.Wordpress.CreateWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10712,10 +10546,9 @@ Cancels and removes the WordPress instance for the authenticated account
 <dd>
 
 ```go
-client.Wordpress.CancelWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.CancelWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -10755,13 +10588,12 @@ Returns the estimated cost for a WordPress instance on the given package without
 
 ```go
 request := &americancloudsdkgo.CreateWordPressDto{
-        PackageLabel: "wordpress-10",
-    }
-client.Wordpress.GetCostEstimateWordpress(
-        context.TODO(),
-        request,
-    )
+    PackageLabel: "wordpress-10",
 }
+_, err := client.Wordpress.GetCostEstimateWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10816,13 +10648,12 @@ Updates the password for the WordPress hosting account
 
 ```go
 request := &americancloudsdkgo.UpdatePasswordDto{
-        NewPassword: "newPassword",
-    }
-client.Wordpress.UpdatePasswordWordpress(
-        context.TODO(),
-        request,
-    )
+    NewPassword: "newPassword",
 }
+_, err := client.Wordpress.UpdatePasswordWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -10876,10 +10707,9 @@ Creates a login session URL for managing your WordPress hosting
 <dd>
 
 ```go
-client.Wordpress.CreateSessionWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.CreateSessionWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -10918,10 +10748,9 @@ Returns disk and resource quota information for the WordPress instance
 <dd>
 
 ```go
-client.Wordpress.GetQuotaWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.GetQuotaWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -10960,10 +10789,9 @@ Returns the maximum number of WordPress sites allowed for the current package
 <dd>
 
 ```go
-client.Wordpress.GetMaxInstancesWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.GetMaxInstancesWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -11002,10 +10830,9 @@ Returns a list of all WordPress websites/sites for the account
 <dd>
 
 ```go
-client.Wordpress.ListWebsitesWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.ListWebsitesWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -11044,10 +10871,9 @@ Returns bandwidth usage statistics for the WordPress instance
 <dd>
 
 ```go
-client.Wordpress.GetBandwidthWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.GetBandwidthWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -11086,10 +10912,9 @@ Returns the nameserver addresses for the WordPress hosting server
 <dd>
 
 ```go
-client.Wordpress.GetNameserversWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.GetNameserversWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -11129,13 +10954,12 @@ Returns the prorated charge for moving to a different package, without changing 
 
 ```go
 request := &americancloudsdkgo.ChangePackageDto{
-        PackageLabel: "wordpress-25",
-    }
-client.Wordpress.GetChangePackageEstimateWordpress(
-        context.TODO(),
-        request,
-    )
+    PackageLabel: "wordpress-25",
 }
+_, err := client.Wordpress.GetChangePackageEstimateWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -11190,13 +11014,12 @@ Upgrades the WordPress instance to a higher tier package/plan
 
 ```go
 request := &americancloudsdkgo.ChangePackageDto{
-        PackageLabel: "wordpress-25",
-    }
-client.Wordpress.ChangePackageWordpress(
-        context.TODO(),
-        request,
-    )
+    PackageLabel: "wordpress-25",
 }
+_, err := client.Wordpress.ChangePackageWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -11251,11 +11074,10 @@ Returns all available WordPress hosting packages/plans
 
 ```go
 request := &americancloudsdkgo.ListPackagesWordpressRequest{}
-client.Wordpress.ListPackagesWordpress(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Wordpress.ListPackagesWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -11317,10 +11139,9 @@ Returns the current package for the account's WordPress instance
 <dd>
 
 ```go
-client.Wordpress.GetCurrentPackageWordpress(
-        context.TODO(),
-    )
-}
+_, err := client.Wordpress.GetCurrentPackageWordpress(
+    context.TODO(),
+)
 ```
 </dd>
 </dl>
@@ -11360,11 +11181,10 @@ Returns packages available for upgrade (higher tier than current)
 
 ```go
 request := &americancloudsdkgo.ListUpgradePackagesWordpressRequest{}
-client.Wordpress.ListUpgradePackagesWordpress(
-        context.TODO(),
-        request,
-    )
-}
+_, err := client.Wordpress.ListUpgradePackagesWordpress(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>

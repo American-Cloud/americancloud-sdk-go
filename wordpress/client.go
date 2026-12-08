@@ -39,6 +39,12 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns the active WordPress instance for the account. Returns 404 if the account has no WordPress instance.
+//
+// Example:
+//
+//	_, err := client.Wordpress.GetWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) GetWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -54,6 +60,16 @@ func (c *Client) GetWordpress(
 }
 
 // Creates a new WordPress hosting instance for the authenticated account. To preview pricing without creating anything, use POST /wordpress/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateWordPressDto{
+//	    PackageLabel: "wordpress-10",
+//	}
+//	_, err := client.Wordpress.CreateWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateWordPressDto,
@@ -71,6 +87,12 @@ func (c *Client) CreateWordpress(
 }
 
 // Cancels and removes the WordPress instance for the authenticated account
+//
+// Example:
+//
+//	_, err := client.Wordpress.CancelWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) CancelWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -86,6 +108,16 @@ func (c *Client) CancelWordpress(
 }
 
 // Returns the estimated cost for a WordPress instance on the given package without creating it. Accepts the same body as create.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateWordPressDto{
+//	    PackageLabel: "wordpress-10",
+//	}
+//	_, err := client.Wordpress.GetCostEstimateWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateWordPressDto,
@@ -103,6 +135,16 @@ func (c *Client) GetCostEstimateWordpress(
 }
 
 // Updates the password for the WordPress hosting account
+//
+// Example:
+//
+//	request := &americancloudsdkgo.UpdatePasswordDto{
+//	    NewPassword: "newPassword",
+//	}
+//	_, err := client.Wordpress.UpdatePasswordWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdatePasswordWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdatePasswordDto,
@@ -120,6 +162,12 @@ func (c *Client) UpdatePasswordWordpress(
 }
 
 // Creates a login session URL for managing your WordPress hosting
+//
+// Example:
+//
+//	_, err := client.Wordpress.CreateSessionWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) CreateSessionWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -135,6 +183,12 @@ func (c *Client) CreateSessionWordpress(
 }
 
 // Returns disk and resource quota information for the WordPress instance
+//
+// Example:
+//
+//	_, err := client.Wordpress.GetQuotaWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) GetQuotaWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -150,6 +204,12 @@ func (c *Client) GetQuotaWordpress(
 }
 
 // Returns the maximum number of WordPress sites allowed for the current package
+//
+// Example:
+//
+//	_, err := client.Wordpress.GetMaxInstancesWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) GetMaxInstancesWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -165,6 +225,12 @@ func (c *Client) GetMaxInstancesWordpress(
 }
 
 // Returns a list of all WordPress websites/sites for the account
+//
+// Example:
+//
+//	_, err := client.Wordpress.ListWebsitesWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) ListWebsitesWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -180,6 +246,12 @@ func (c *Client) ListWebsitesWordpress(
 }
 
 // Returns bandwidth usage statistics for the WordPress instance
+//
+// Example:
+//
+//	_, err := client.Wordpress.GetBandwidthWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) GetBandwidthWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -195,6 +267,12 @@ func (c *Client) GetBandwidthWordpress(
 }
 
 // Returns the nameserver addresses for the WordPress hosting server
+//
+// Example:
+//
+//	_, err := client.Wordpress.GetNameserversWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) GetNameserversWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -210,6 +288,16 @@ func (c *Client) GetNameserversWordpress(
 }
 
 // Returns the prorated charge for moving to a different package, without changing anything. The charge covers the remainder of the current billing period and reflects any account discount.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ChangePackageDto{
+//	    PackageLabel: "wordpress-25",
+//	}
+//	_, err := client.Wordpress.GetChangePackageEstimateWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetChangePackageEstimateWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.ChangePackageDto,
@@ -227,6 +315,16 @@ func (c *Client) GetChangePackageEstimateWordpress(
 }
 
 // Upgrades the WordPress instance to a higher tier package/plan
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ChangePackageDto{
+//	    PackageLabel: "wordpress-25",
+//	}
+//	_, err := client.Wordpress.ChangePackageWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ChangePackageWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.ChangePackageDto,
@@ -244,6 +342,14 @@ func (c *Client) ChangePackageWordpress(
 }
 
 // Returns all available WordPress hosting packages/plans
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListPackagesWordpressRequest{}
+//	_, err := client.Wordpress.ListPackagesWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListPackagesWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.ListPackagesWordpressRequest,
@@ -261,6 +367,12 @@ func (c *Client) ListPackagesWordpress(
 }
 
 // Returns the current package for the account's WordPress instance
+//
+// Example:
+//
+//	_, err := client.Wordpress.GetCurrentPackageWordpress(
+//	    context.TODO(),
+//	)
 func (c *Client) GetCurrentPackageWordpress(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -276,6 +388,14 @@ func (c *Client) GetCurrentPackageWordpress(
 }
 
 // Returns packages available for upgrade (higher tier than current)
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListUpgradePackagesWordpressRequest{}
+//	_, err := client.Wordpress.ListUpgradePackagesWordpress(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListUpgradePackagesWordpress(
 	ctx context.Context,
 	request *americancloudsdkgo.ListUpgradePackagesWordpressRequest,

@@ -39,6 +39,16 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns detailed status for a database operation including progress of child commands.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetStatusDatabaseOperationsRequest{
+//	    CorrelationID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseOperations.GetStatusDatabaseOperations(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetStatusDatabaseOperations(
 	ctx context.Context,
 	request *americancloudsdkgo.GetStatusDatabaseOperationsRequest,

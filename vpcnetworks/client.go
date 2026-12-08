@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListVpcNetworksRequest{}
+//	_, err := client.VpcNetworks.ListVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.ListVpcNetworksRequest,
@@ -55,6 +62,18 @@ func (c *Client) ListVpcNetworks(
 }
 
 // Creates a new VPC. To preview pricing without creating anything, use POST /networks/vpc/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVpcNetworkDto{
+//	    Name: "production-vpc",
+//	    Region: "sjc0",
+//	    Cidr: "10.0.0.0/16",
+//	}
+//	_, err := client.VpcNetworks.CreateVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVpcNetworkDto,
@@ -71,6 +90,15 @@ func (c *Client) CreateVpcNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetVpcNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.VpcNetworks.GetVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.GetVpcNetworksRequest,
@@ -87,6 +115,15 @@ func (c *Client) GetVpcNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateVpcNetworkDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.VpcNetworks.UpdateVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateVpcNetworkDto,
@@ -103,6 +140,15 @@ func (c *Client) UpdateVpcNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteVpcNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.VpcNetworks.DeleteVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteVpcNetworksRequest,
@@ -120,6 +166,18 @@ func (c *Client) DeleteVpcNetworks(
 }
 
 // Returns the estimated cost for a VPC with the given configuration without creating it. Accepts the same body as create.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVpcNetworkDto{
+//	    Name: "production-vpc",
+//	    Region: "sjc0",
+//	    Cidr: "10.0.0.0/16",
+//	}
+//	_, err := client.VpcNetworks.GetCostEstimateVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVpcNetworkDto,
@@ -136,6 +194,18 @@ func (c *Client) GetCostEstimateVpcNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVpcTierDto{
+//	    Name: "web-tier",
+//	    VpcID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Gateway: "10.0.0.1",
+//	    Netmask: "255.255.255.0",
+//	}
+//	_, err := client.VpcNetworks.CreateTierVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateTierVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVpcTierDto,
@@ -153,6 +223,17 @@ func (c *Client) CreateTierVpcNetworks(
 }
 
 // Returns a single network tier of a VPC.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetTierVpcNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    TierID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.VpcNetworks.GetTierVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetTierVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.GetTierVpcNetworksRequest,
@@ -170,6 +251,17 @@ func (c *Client) GetTierVpcNetworks(
 }
 
 // Updates the name and/or description of a network tier.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateVpcTierDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    TierID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.VpcNetworks.UpdateTierVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateTierVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateVpcTierDto,
@@ -187,6 +279,17 @@ func (c *Client) UpdateTierVpcNetworks(
 }
 
 // Deletes a single network tier from a VPC, leaving the rest of the VPC intact.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteTierVpcNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    TierID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.VpcNetworks.DeleteTierVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteTierVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteTierVpcNetworksRequest,
@@ -204,6 +307,17 @@ func (c *Client) DeleteTierVpcNetworks(
 }
 
 // Restarts a single network tier of a VPC.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.RestartTierVpcNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    TierID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.VpcNetworks.RestartTierVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RestartTierVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.RestartTierVpcNetworksRequest,
@@ -220,6 +334,15 @@ func (c *Client) RestartTierVpcNetworks(
 	return nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.RestartVpcNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.VpcNetworks.RestartVpcNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RestartVpcNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.RestartVpcNetworksRequest,

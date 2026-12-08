@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListIsolatedNetworksRequest{}
+//	_, err := client.IsolatedNetworks.ListIsolatedNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListIsolatedNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.ListIsolatedNetworksRequest,
@@ -54,6 +61,16 @@ func (c *Client) ListIsolatedNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateIsolatedNetworkDto{
+//	    Name: "production-network",
+//	    Region: "sjc0",
+//	}
+//	_, err := client.IsolatedNetworks.CreateIsolatedNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateIsolatedNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateIsolatedNetworkDto,
@@ -70,6 +87,15 @@ func (c *Client) CreateIsolatedNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetIsolatedNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.IsolatedNetworks.GetIsolatedNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetIsolatedNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.GetIsolatedNetworksRequest,
@@ -86,6 +112,15 @@ func (c *Client) GetIsolatedNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateIsolatedNetworkDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.IsolatedNetworks.UpdateIsolatedNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateIsolatedNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateIsolatedNetworkDto,
@@ -102,6 +137,15 @@ func (c *Client) UpdateIsolatedNetworks(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteIsolatedNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.IsolatedNetworks.DeleteIsolatedNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteIsolatedNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteIsolatedNetworksRequest,
@@ -118,6 +162,15 @@ func (c *Client) DeleteIsolatedNetworks(
 	return nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.RestartIsolatedNetworksRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.IsolatedNetworks.RestartIsolatedNetworks(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RestartIsolatedNetworks(
 	ctx context.Context,
 	request *americancloudsdkgo.RestartIsolatedNetworksRequest,

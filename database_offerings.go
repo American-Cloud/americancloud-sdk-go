@@ -22,10 +22,12 @@ type GetDatabaseOfferingsRequest struct {
 }
 
 func (g *GetDatabaseOfferingsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetOfferingID sets the OfferingID field and marks it as non-optional;
@@ -54,10 +56,12 @@ type ListDatabaseOfferingsRequest struct {
 }
 
 func (l *ListDatabaseOfferingsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -98,10 +102,12 @@ func (d *DatabaseOfferingResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (d *DatabaseOfferingResponseDto) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 func (d *DatabaseOfferingResponseDto) UnmarshalJSON(data []byte) error {
@@ -213,10 +219,12 @@ func (l *ListDatabaseOfferingsResponse) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListDatabaseOfferingsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;

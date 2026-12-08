@@ -38,6 +38,16 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.SetActiveBackupRepoRequestDto{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    RepoName: "primary-backup-repo",
+//	}
+//	_, err := client.DatabaseBackups.SetActiveRepoDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) SetActiveRepoDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.SetActiveBackupRepoRequestDto,
@@ -54,6 +64,15 @@ func (c *Client) SetActiveRepoDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseBackups.ListDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.ListDatabaseBackupsRequest,
@@ -70,6 +89,20 @@ func (c *Client) ListDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.TriggerBackupRequestDto{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    BackupMethod: americancloudsdkgo.TriggerBackupRequestDtoBackupMethodXtrabackup,
+//	    BackupPolicyName: "default-backup-policy",
+//	    BackupName: "manual-2026-05-29",
+//	    RetentionPeriod: "30d",
+//	    DeletionPolicy: americancloudsdkgo.TriggerBackupRequestDtoDeletionPolicyDelete,
+//	}
+//	_, err := client.DatabaseBackups.TriggerDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) TriggerDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.TriggerBackupRequestDto,
@@ -86,6 +119,15 @@ func (c *Client) TriggerDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetConfigDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseBackups.GetConfigDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetConfigDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.GetConfigDatabaseBackupsRequest,
@@ -103,6 +145,17 @@ func (c *Client) GetConfigDatabaseBackups(
 }
 
 // Enable or disable encryption of this cluster’s backups. When enabling, provide a passphrase; keep it safe, as it is required to restore the resulting backups.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateBackupConfigRequestDto{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    EncryptionEnabled: true,
+//	}
+//	_, err := client.DatabaseBackups.UpdateConfigDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateConfigDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateBackupConfigRequestDto,
@@ -119,6 +172,15 @@ func (c *Client) UpdateConfigDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetScheduleDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseBackups.GetScheduleDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetScheduleDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.GetScheduleDatabaseBackupsRequest,
@@ -135,6 +197,27 @@ func (c *Client) GetScheduleDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateScheduleDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Body: &americancloudsdkgo.ModifyBackupScheduleRequestDto{
+//	        ScheduleName: "production-backups",
+//	        BackupPolicyName: "default-backup-policy",
+//	        Schedules: []*americancloudsdkgo.BackupScheduleItemDto{
+//	            &americancloudsdkgo.BackupScheduleItemDto{
+//	                Name: "nightly-full",
+//	                BackupMethod: americancloudsdkgo.BackupScheduleItemDtoBackupMethodXtrabackup,
+//	                CronExpression: "0 3 * * *",
+//	            },
+//	        },
+//	        PitrEnabled: false,
+//	    },
+//	}
+//	_, err := client.DatabaseBackups.CreateScheduleDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateScheduleDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateScheduleDatabaseBackupsRequest,
@@ -151,6 +234,27 @@ func (c *Client) CreateScheduleDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateScheduleDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Body: &americancloudsdkgo.ModifyBackupScheduleRequestDto{
+//	        ScheduleName: "production-backups",
+//	        BackupPolicyName: "default-backup-policy",
+//	        Schedules: []*americancloudsdkgo.BackupScheduleItemDto{
+//	            &americancloudsdkgo.BackupScheduleItemDto{
+//	                Name: "nightly-full",
+//	                BackupMethod: americancloudsdkgo.BackupScheduleItemDtoBackupMethodXtrabackup,
+//	                CronExpression: "0 3 * * *",
+//	            },
+//	        },
+//	        PitrEnabled: false,
+//	    },
+//	}
+//	_, err := client.DatabaseBackups.UpdateScheduleDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateScheduleDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateScheduleDatabaseBackupsRequest,
@@ -167,6 +271,16 @@ func (c *Client) UpdateScheduleDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteScheduleDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    ScheduleName: "schedule_name",
+//	}
+//	_, err := client.DatabaseBackups.DeleteScheduleDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteScheduleDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteScheduleDatabaseBackupsRequest,
@@ -183,6 +297,15 @@ func (c *Client) DeleteScheduleDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetPolicyDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseBackups.GetPolicyDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetPolicyDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.GetPolicyDatabaseBackupsRequest,
@@ -199,6 +322,16 @@ func (c *Client) GetPolicyDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    BackupName: "nightly-2026-05-28",
+//	}
+//	_, err := client.DatabaseBackups.GetDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.GetDatabaseBackupsRequest,
@@ -215,6 +348,16 @@ func (c *Client) GetDatabaseBackups(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteDatabaseBackupsRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    BackupName: "nightly-2026-05-28",
+//	}
+//	_, err := client.DatabaseBackups.DeleteDatabaseBackups(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteDatabaseBackups(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteDatabaseBackupsRequest,

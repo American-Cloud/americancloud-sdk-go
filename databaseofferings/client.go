@@ -39,6 +39,14 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all active database offerings. Optionally filter by database type.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListDatabaseOfferingsRequest{}
+//	_, err := client.DatabaseOfferings.ListDatabaseOfferings(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListDatabaseOfferings(
 	ctx context.Context,
 	request *americancloudsdkgo.ListDatabaseOfferingsRequest,
@@ -55,6 +63,15 @@ func (c *Client) ListDatabaseOfferings(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetDatabaseOfferingsRequest{
+//	    OfferingID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseOfferings.GetDatabaseOfferings(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetDatabaseOfferings(
 	ctx context.Context,
 	request *americancloudsdkgo.GetDatabaseOfferingsRequest,

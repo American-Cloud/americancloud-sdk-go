@@ -24,10 +24,12 @@ type AssignVmsLoadBalancerRulesRequest struct {
 }
 
 func (a *AssignVmsLoadBalancerRulesRequest) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetRuleID sets the RuleID field and marks it as non-optional;
@@ -84,10 +86,12 @@ type CreateLoadBalancerRuleDto struct {
 }
 
 func (c *CreateLoadBalancerRuleDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetIpId sets the IpId field and marks it as non-optional;
@@ -180,10 +184,12 @@ type DeleteLoadBalancerRulesRequest struct {
 }
 
 func (d *DeleteLoadBalancerRulesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetRuleID sets the RuleID field and marks it as non-optional;
@@ -215,10 +221,12 @@ type ListInstancesLoadBalancerRulesRequest struct {
 }
 
 func (l *ListInstancesLoadBalancerRulesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetRuleID sets the RuleID field and marks it as non-optional;
@@ -268,10 +276,12 @@ type ListLoadBalancerRulesRequest struct {
 }
 
 func (l *ListLoadBalancerRulesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetIpId sets the IpId field and marks it as non-optional;
@@ -309,10 +319,12 @@ type RemoveVmsLoadBalancerRulesRequest struct {
 }
 
 func (r *RemoveVmsLoadBalancerRulesRequest) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetRuleID sets the RuleID field and marks it as non-optional;
@@ -365,10 +377,12 @@ func (a *AssignVmsToLoadBalancerRuleDto) GetExtraProperties() map[string]interfa
 }
 
 func (a *AssignVmsToLoadBalancerRuleDto) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetVmIds sets the VmIds field and marks it as non-optional;
@@ -470,10 +484,12 @@ func (l *LoadBalancerRuleInstanceDto) GetExtraProperties() map[string]interface{
 }
 
 func (l *LoadBalancerRuleInstanceDto) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -679,10 +695,12 @@ func (l *LoadBalancerRuleResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (l *LoadBalancerRuleResponseDto) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -913,10 +931,12 @@ func (l *ListInstancesLoadBalancerRulesResponse) GetExtraProperties() map[string
 }
 
 func (l *ListInstancesLoadBalancerRulesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1014,10 +1034,12 @@ func (l *ListLoadBalancerRulesResponse) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListLoadBalancerRulesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1130,10 +1152,12 @@ type UpdateLoadBalancerRuleDto struct {
 }
 
 func (u *UpdateLoadBalancerRuleDto) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetRuleID sets the RuleID field and marks it as non-optional;

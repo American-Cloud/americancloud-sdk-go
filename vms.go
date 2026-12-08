@@ -23,10 +23,12 @@ type CreateConsoleVmsRequest struct {
 }
 
 func (c *CreateConsoleVmsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -49,10 +51,12 @@ type DeleteVmsRequest struct {
 }
 
 func (d *DeleteVmsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -81,10 +85,12 @@ type GetMetricsVmsRequest struct {
 }
 
 func (g *GetMetricsVmsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -121,10 +127,12 @@ type GetVmsRequest struct {
 }
 
 func (g *GetVmsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -150,10 +158,12 @@ type ListVmsRequest struct {
 }
 
 func (l *ListVmsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -189,10 +199,12 @@ type PowerVmsRequest struct {
 }
 
 func (p *PowerVmsRequest) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -232,10 +244,12 @@ type ReinstallVmsRequest struct {
 }
 
 func (r *ReinstallVmsRequest) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -268,10 +282,12 @@ type ResetPasswordDto struct {
 }
 
 func (r *ResetPasswordDto) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -328,10 +344,12 @@ type ResizeVMDiskDto struct {
 }
 
 func (r *ResizeVMDiskDto) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -395,10 +413,12 @@ type ScaleVMDto struct {
 }
 
 func (s *ScaleVMDto) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -573,10 +593,12 @@ func (c *CreateVMDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateVMDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -743,6 +765,13 @@ var (
 	createVMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 18)
 	createVMResponseDtoFieldPasswordMessage    = big.NewInt(1 << 19)
 )
+
+// createVMResponseDtoNullableFields maps the wire names of CreateVMResponseDto's nullable fields (required or optional) to their field bits.
+var createVMResponseDtoNullableFields = map[string]*big.Int{
+	"networkName":  createVMResponseDtoFieldNetworkName,
+	"networkId":    createVMResponseDtoFieldNetworkID,
+	"rootVolumeId": createVMResponseDtoFieldRootVolumeID,
+}
 
 type CreateVMResponseDto struct {
 	// Unique identifier for this virtual machine.
@@ -941,10 +970,12 @@ func (c *CreateVMResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateVMResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1107,6 +1138,13 @@ func (c *CreateVMResponseDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVMResponseDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1180,10 +1218,12 @@ func (i *InboundPortDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (i *InboundPortDto) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetPort sets the Port field and marks it as non-optional;
@@ -1270,6 +1310,11 @@ var (
 	marketplaceAppDtoFieldDocsURL = big.NewInt(1 << 2)
 )
 
+// marketplaceAppDtoNullableFields maps the wire names of MarketplaceAppDto's nullable fields (required or optional) to their field bits.
+var marketplaceAppDtoNullableFields = map[string]*big.Int{
+	"docsUrl": marketplaceAppDtoFieldDocsURL,
+}
+
 type MarketplaceAppDto struct {
 	// Marketplace app slug (URL-safe identifier)
 	Label string `json:"label" url:"label"`
@@ -1314,10 +1359,12 @@ func (m *MarketplaceAppDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MarketplaceAppDto) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetLabel sets the Label field and marks it as non-optional;
@@ -1353,6 +1400,13 @@ func (m *MarketplaceAppDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	m.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, marketplaceAppDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		m.require(presentFields)
+	}
 	m.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1433,10 +1487,12 @@ func (n *NetworkAccessDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (n *NetworkAccessDto) require(field *big.Int) {
-	if n.explicitFields == nil {
-		n.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if n.explicitFields != nil {
+		next.Set(n.explicitFields)
 	}
-	n.explicitFields.Or(n.explicitFields, field)
+	next.Or(next, field)
+	n.explicitFields = next
 }
 
 // SetAllowEgressAll sets the AllowEgressAll field and marks it as non-optional;
@@ -1532,10 +1588,12 @@ func (v *VMConsoleResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMConsoleResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetURL sets the URL field and marks it as non-optional;
@@ -1647,10 +1705,12 @@ func (v *VMDiskResizeResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMDiskResizeResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1783,10 +1843,12 @@ func (v *VMHostnameUpdateResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (v *VMHostnameUpdateResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1909,10 +1971,12 @@ func (v *VMMetricSampleDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMMetricSampleDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetTimestamp sets the Timestamp field and marks it as non-optional;
@@ -2026,10 +2090,12 @@ func (v *VMPasswordResetResponseDto) GetExtraProperties() map[string]interface{}
 }
 
 func (v *VMPasswordResetResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetPassword sets the Password field and marks it as non-optional;
@@ -2128,10 +2194,12 @@ func (v *VMPowerActionResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMPowerActionResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -2256,10 +2324,12 @@ func (v *VMReinstallResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMReinstallResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -2339,6 +2409,13 @@ var (
 	vMResponseDtoFieldVersionStartedAt   = big.NewInt(1 << 17)
 	vMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 18)
 )
+
+// vMResponseDtoNullableFields maps the wire names of VMResponseDto's nullable fields (required or optional) to their field bits.
+var vMResponseDtoNullableFields = map[string]*big.Int{
+	"networkName":  vMResponseDtoFieldNetworkName,
+	"networkId":    vMResponseDtoFieldNetworkID,
+	"rootVolumeId": vMResponseDtoFieldRootVolumeID,
+}
 
 type VMResponseDto struct {
 	// Unique identifier for this virtual machine.
@@ -2528,10 +2605,12 @@ func (v *VMResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -2687,6 +2766,13 @@ func (v *VMResponseDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	v.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, vMResponseDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		v.require(presentFields)
+	}
 	v.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -2771,10 +2857,12 @@ func (v *VMSpecsDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VMSpecsDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetVcpu sets the Vcpu field and marks it as non-optional;
@@ -2879,10 +2967,12 @@ func (l *ListVmsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListVmsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -2982,10 +3072,12 @@ type UpdateHostnameVmsRequest struct {
 }
 
 func (u *UpdateHostnameVmsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;

@@ -31,7 +31,14 @@ func (b *BadRequestError) Unwrap() error {
 	return b.APIError
 }
 
-// The root disk of the virtual machine has one or more snapshots. Delete the snapshots first, then delete the virtual machine. `code` is `volume_has_snapshots`.
+func (b *BadRequestError) GetBody() *APIErrorDto {
+	if b == nil {
+		return nil
+	}
+	return b.Body
+}
+
+// The virtual machine does not fit the resource limit of the account. `code` is `resource_limit_reached`. A retry of the same request gives the same answer. Contact support to raise the limit.
 type ConflictError struct {
 	*core.APIError
 	Body *APIErrorDto
@@ -53,6 +60,13 @@ func (c *ConflictError) MarshalJSON() ([]byte, error) {
 
 func (c *ConflictError) Unwrap() error {
 	return c.APIError
+}
+
+func (c *ConflictError) GetBody() *APIErrorDto {
+	if c == nil {
+		return nil
+	}
+	return c.Body
 }
 
 // The authenticated principal is not permitted to perform this action.
@@ -79,6 +93,13 @@ func (f *ForbiddenError) Unwrap() error {
 	return f.APIError
 }
 
+func (f *ForbiddenError) GetBody() *APIErrorDto {
+	if f == nil {
+		return nil
+	}
+	return f.Body
+}
+
 // Network deletion is still in progress; retry to confirm
 type GatewayTimeoutError struct {
 	*core.APIError
@@ -101,6 +122,13 @@ func (g *GatewayTimeoutError) MarshalJSON() ([]byte, error) {
 
 func (g *GatewayTimeoutError) Unwrap() error {
 	return g.APIError
+}
+
+func (g *GatewayTimeoutError) GetBody() *APIErrorDto {
+	if g == nil {
+		return nil
+	}
+	return g.Body
 }
 
 // An unexpected error occurred on the server.
@@ -127,6 +155,13 @@ func (i *InternalServerError) Unwrap() error {
 	return i.APIError
 }
 
+func (i *InternalServerError) GetBody() *APIErrorDto {
+	if i == nil {
+		return nil
+	}
+	return i.Body
+}
+
 // The requested resource does not exist or is not accessible to the caller.
 type NotFoundError struct {
 	*core.APIError
@@ -151,6 +186,13 @@ func (n *NotFoundError) Unwrap() error {
 	return n.APIError
 }
 
+func (n *NotFoundError) GetBody() *APIErrorDto {
+	if n == nil {
+		return nil
+	}
+	return n.Body
+}
+
 // Authentication credentials were missing or invalid.
 type UnauthorizedError struct {
 	*core.APIError
@@ -173,4 +215,11 @@ func (u *UnauthorizedError) MarshalJSON() ([]byte, error) {
 
 func (u *UnauthorizedError) Unwrap() error {
 	return u.APIError
+}
+
+func (u *UnauthorizedError) GetBody() *APIErrorDto {
+	if u == nil {
+		return nil
+	}
+	return u.Body
 }

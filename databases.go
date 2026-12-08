@@ -52,10 +52,12 @@ type CreateDatabaseClusterDto struct {
 }
 
 func (c *CreateDatabaseClusterDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -169,10 +171,12 @@ type DeleteDatabasesRequest struct {
 }
 
 func (d *DeleteDatabasesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -198,10 +202,12 @@ type DeleteLoadBalancerDatabasesRequest struct {
 }
 
 func (d *DeleteLoadBalancerDatabasesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -233,10 +239,12 @@ type GetConnectionDatabasesRequest struct {
 }
 
 func (g *GetConnectionDatabasesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -281,10 +289,12 @@ type GetCostEstimateDatabasesRequest struct {
 }
 
 func (g *GetCostEstimateDatabasesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetOfferingID sets the OfferingID field and marks it as non-optional;
@@ -342,10 +352,12 @@ type GetDatabasesRequest struct {
 }
 
 func (g *GetDatabasesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -368,10 +380,12 @@ type GetOperationsDatabasesRequest struct {
 }
 
 func (g *GetOperationsDatabasesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -394,10 +408,12 @@ type GetStatusDatabasesRequest struct {
 }
 
 func (g *GetStatusDatabasesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -426,10 +442,12 @@ type ListDatabasesRequest struct {
 }
 
 func (l *ListDatabasesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -475,10 +493,12 @@ type ModifyLoadBalancerRequestDto struct {
 }
 
 func (m *ModifyLoadBalancerRequestDto) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -549,10 +569,12 @@ type ResizeDatabaseClusterDto struct {
 }
 
 func (r *ResizeDatabaseClusterDto) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -610,10 +632,12 @@ type StartDatabasesRequest struct {
 }
 
 func (s *StartDatabasesRequest) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -636,10 +660,12 @@ type StopDatabasesRequest struct {
 }
 
 func (s *StopDatabasesRequest) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -666,10 +692,12 @@ func (c *ClusterActionResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ClusterActionResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *ClusterActionResponseDto) UnmarshalJSON(data []byte) error {
@@ -731,10 +759,12 @@ func (c *ClusterDetailResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ClusterDetailResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *ClusterDetailResponseDto) UnmarshalJSON(data []byte) error {
@@ -796,10 +826,12 @@ func (c *ClusterStatusResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ClusterStatusResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *ClusterStatusResponseDto) UnmarshalJSON(data []byte) error {
@@ -861,10 +893,12 @@ func (c *ConnectionInfoResponseDto) GetExtraProperties() map[string]interface{} 
 }
 
 func (c *ConnectionInfoResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *ConnectionInfoResponseDto) UnmarshalJSON(data []byte) error {
@@ -926,10 +960,12 @@ func (c *CreateClusterResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateClusterResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 func (c *CreateClusterResponseDto) UnmarshalJSON(data []byte) error {
@@ -1024,10 +1060,12 @@ func (c *CreateClusterRestoreDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateClusterRestoreDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetSourceClusterID sets the SourceClusterID field and marks it as non-optional;
@@ -1110,10 +1148,12 @@ func (d *DbsCostEstimateResponseDto) GetExtraProperties() map[string]interface{}
 }
 
 func (d *DbsCostEstimateResponseDto) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 func (d *DbsCostEstimateResponseDto) UnmarshalJSON(data []byte) error {
@@ -1198,10 +1238,12 @@ func (i *IsolatedNetworkConfigDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (i *IsolatedNetworkConfigDto) require(field *big.Int) {
-	if i.explicitFields == nil {
-		i.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if i.explicitFields != nil {
+		next.Set(i.explicitFields)
 	}
-	i.explicitFields.Or(i.explicitFields, field)
+	next.Or(next, field)
+	i.explicitFields = next
 }
 
 // SetNetworkID sets the NetworkID field and marks it as non-optional;
@@ -1277,10 +1319,12 @@ func (r *RecentOperationsResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (r *RecentOperationsResponseDto) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 func (r *RecentOperationsResponseDto) UnmarshalJSON(data []byte) error {
@@ -1375,10 +1419,12 @@ func (v *VpcNetworkConfigDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VpcNetworkConfigDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetVpcID sets the VpcID field and marks it as non-optional;
@@ -1472,6 +1518,8 @@ type CreateDatabaseClusterDtoNetworkConfig struct {
 	NetworkType string
 	Isolated    *IsolatedNetworkConfigDto
 	Vpc         *VpcNetworkConfigDto
+
+	rawJSON json.RawMessage
 }
 
 func (c *CreateDatabaseClusterDtoNetworkConfig) GetNetworkType() string {
@@ -1520,6 +1568,7 @@ func (c *CreateDatabaseClusterDtoNetworkConfig) UnmarshalJSON(data []byte) error
 		}
 		c.Vpc = value
 	}
+	c.rawJSON = json.RawMessage(data)
 	return nil
 }
 
@@ -1532,6 +1581,9 @@ func (c CreateDatabaseClusterDtoNetworkConfig) MarshalJSON() ([]byte, error) {
 	}
 	if c.Vpc != nil {
 		return internal.MarshalJSONWithExtraProperty(c.Vpc, "networkType", "vpc")
+	}
+	if len(c.rawJSON) > 0 {
+		return c.rawJSON, nil
 	}
 	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
 }
@@ -1564,6 +1616,9 @@ func (c *CreateDatabaseClusterDtoNetworkConfig) validate() error {
 	}
 	if len(fields) == 0 {
 		if c.NetworkType != "" {
+			if len(c.rawJSON) > 0 {
+				return nil
+			}
 			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.NetworkType)
 		}
 		return fmt.Errorf("type %T is empty", c)
@@ -1646,10 +1701,12 @@ func (l *ListDatabasesResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListDatabasesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;

@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListImagesRequest{}
+//	_, err := client.Images.ListImages(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListImages(
 	ctx context.Context,
 	request *americancloudsdkgo.ListImagesRequest,
@@ -54,6 +61,15 @@ func (c *Client) ListImages(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetImagesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Images.GetImages(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetImages(
 	ctx context.Context,
 	request *americancloudsdkgo.GetImagesRequest,
@@ -70,6 +86,15 @@ func (c *Client) GetImages(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetByLabelImagesRequest{
+//	    Label: "ubuntu-22.04",
+//	}
+//	_, err := client.Images.GetByLabelImages(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetByLabelImages(
 	ctx context.Context,
 	request *americancloudsdkgo.GetByLabelImagesRequest,

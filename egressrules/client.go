@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListEgressRulesRequest{}
+//	_, err := client.EgressRules.ListEgressRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListEgressRules(
 	ctx context.Context,
 	request *americancloudsdkgo.ListEgressRulesRequest,
@@ -54,6 +61,15 @@ func (c *Client) ListEgressRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateEgressRuleDto{
+//	    Protocol: "TCP",
+//	}
+//	_, err := client.EgressRules.CreateEgressRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateEgressRules(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateEgressRuleDto,
@@ -70,6 +86,15 @@ func (c *Client) CreateEgressRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListByNetworkEgressRulesRequest{
+//	    NetworkID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.EgressRules.ListByNetworkEgressRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListByNetworkEgressRules(
 	ctx context.Context,
 	request *americancloudsdkgo.ListByNetworkEgressRulesRequest,
@@ -86,6 +111,15 @@ func (c *Client) ListByNetworkEgressRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetEgressRulesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.EgressRules.GetEgressRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetEgressRules(
 	ctx context.Context,
 	request *americancloudsdkgo.GetEgressRulesRequest,
@@ -102,6 +136,15 @@ func (c *Client) GetEgressRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateEgressRuleDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.EgressRules.UpdateEgressRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateEgressRules(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateEgressRuleDto,
@@ -118,6 +161,15 @@ func (c *Client) UpdateEgressRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteEgressRulesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.EgressRules.DeleteEgressRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteEgressRules(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteEgressRulesRequest,

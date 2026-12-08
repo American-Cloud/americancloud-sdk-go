@@ -39,6 +39,12 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all regions with their available infrastructure tiers.
+//
+// Example:
+//
+//	_, err := client.DatabaseRegions.ListDatabaseRegions(
+//	    context.TODO(),
+//	)
 func (c *Client) ListDatabaseRegions(
 	ctx context.Context,
 	opts ...option.RequestOption,

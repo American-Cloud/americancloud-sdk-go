@@ -38,6 +38,15 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListPortForwardingRequest{
+//	    IpId: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.PortForwarding.ListPortForwarding(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListPortForwarding(
 	ctx context.Context,
 	request *americancloudsdkgo.ListPortForwardingRequest,
@@ -54,6 +63,19 @@ func (c *Client) ListPortForwarding(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreatePortForwardingRuleDto{
+//	    IpId: "123e4567-e89b-12d3-a456-426614174000",
+//	    PrivatePort: "80",
+//	    PublicPort: "8080",
+//	    Protocol: americancloudsdkgo.CreatePortForwardingRuleDtoProtocolTCP,
+//	    VmId: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.PortForwarding.CreatePortForwarding(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreatePortForwarding(
 	ctx context.Context,
 	request *americancloudsdkgo.CreatePortForwardingRuleDto,
@@ -70,6 +92,15 @@ func (c *Client) CreatePortForwarding(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeletePortForwardingRequest{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.PortForwarding.DeletePortForwarding(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeletePortForwarding(
 	ctx context.Context,
 	request *americancloudsdkgo.DeletePortForwardingRequest,

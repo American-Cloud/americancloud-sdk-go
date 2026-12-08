@@ -70,10 +70,12 @@ func (a *AccountUserSummaryDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AccountUserSummaryDto) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -186,10 +188,12 @@ func (w *WhoamiAccountDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WhoamiAccountDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -298,10 +302,12 @@ func (w *WhoamiAppDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WhoamiAppDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetClientID sets the ClientID field and marks it as non-optional;
@@ -447,10 +453,12 @@ func (w *WhoamiDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WhoamiDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetKind sets the Kind field and marks it as non-optional;
@@ -636,10 +644,12 @@ func (w *WhoamiTokenDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WhoamiTokenDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;

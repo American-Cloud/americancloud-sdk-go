@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListPublicIpsRequest{}
+//	_, err := client.PublicIps.ListPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.ListPublicIpsRequest,
@@ -55,6 +62,16 @@ func (c *Client) ListPublicIps(
 }
 
 // Reserves a public IP address and associates it with the specified virtual machine. The region is automatically inferred from the virtual machine. To preview pricing without reserving anything, use POST /networks/public-ip/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ReservePublicIPDto{
+//	    Region: "us-west-0",
+//	}
+//	_, err := client.PublicIps.ReservePublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ReservePublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.ReservePublicIPDto,
@@ -71,6 +88,15 @@ func (c *Client) ReservePublicIps(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListByIsolatedNetworkPublicIpsRequest{
+//	    IsolatedNetworkID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.PublicIps.ListByIsolatedNetworkPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListByIsolatedNetworkPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.ListByIsolatedNetworkPublicIpsRequest,
@@ -87,6 +113,15 @@ func (c *Client) ListByIsolatedNetworkPublicIps(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListByVpcPublicIpsRequest{
+//	    VpcID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.PublicIps.ListByVpcPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListByVpcPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.ListByVpcPublicIpsRequest,
@@ -103,6 +138,15 @@ func (c *Client) ListByVpcPublicIps(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetPublicIpsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.PublicIps.GetPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.GetPublicIpsRequest,
@@ -119,6 +163,15 @@ func (c *Client) GetPublicIps(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ReleasePublicIpsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.PublicIps.ReleasePublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ReleasePublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.ReleasePublicIpsRequest,
@@ -136,6 +189,12 @@ func (c *Client) ReleasePublicIps(
 }
 
 // Returns the estimated cost of reserving a public IP address without reserving one.
+//
+// Example:
+//
+//	_, err := client.PublicIps.GetCostEstimatePublicIps(
+//	    context.TODO(),
+//	)
 func (c *Client) GetCostEstimatePublicIps(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -151,6 +210,17 @@ func (c *Client) GetCostEstimatePublicIps(
 }
 
 // Changes the source NAT IP for the specified public IP address
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ChangeSourceNatIPDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    NetworkID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.PublicIps.ChangeSourceNatIPPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ChangeSourceNatIPPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.ChangeSourceNatIPDto,
@@ -168,6 +238,17 @@ func (c *Client) ChangeSourceNatIPPublicIps(
 }
 
 // Enables static NAT for the specified public IP by associating it with a virtual machine
+//
+// Example:
+//
+//	request := &americancloudsdkgo.EnableStaticNatDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    VirtualMachineID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.PublicIps.EnableStaticNatPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) EnableStaticNatPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.EnableStaticNatDto,
@@ -185,6 +266,16 @@ func (c *Client) EnableStaticNatPublicIps(
 }
 
 // Disables static NAT for the specified public IP address
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DisableStaticNatPublicIpsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.PublicIps.DisableStaticNatPublicIps(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DisableStaticNatPublicIps(
 	ctx context.Context,
 	request *americancloudsdkgo.DisableStaticNatPublicIpsRequest,

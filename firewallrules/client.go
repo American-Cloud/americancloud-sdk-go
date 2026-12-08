@@ -38,6 +38,15 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListFirewallRulesRequest{
+//	    IpId: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.FirewallRules.ListFirewallRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListFirewallRules(
 	ctx context.Context,
 	request *americancloudsdkgo.ListFirewallRulesRequest,
@@ -54,6 +63,17 @@ func (c *Client) ListFirewallRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateFirewallRuleDto{
+//	    IpId: "123e4567-e89b-12d3-a456-426614174000",
+//	    Protocol: americancloudsdkgo.CreateFirewallRuleDtoProtocolTCP,
+//	    SourceCidrList: "10.0.0.0/24",
+//	}
+//	_, err := client.FirewallRules.CreateFirewallRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateFirewallRules(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateFirewallRuleDto,
@@ -70,6 +90,15 @@ func (c *Client) CreateFirewallRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteFirewallRulesRequest{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.FirewallRules.DeleteFirewallRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteFirewallRules(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteFirewallRulesRequest,

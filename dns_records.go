@@ -43,10 +43,12 @@ type CreateRecordDto struct {
 }
 
 func (c *CreateRecordDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetZoneID sets the ZoneID field and marks it as non-optional;
@@ -148,10 +150,12 @@ type DeleteRecordBody struct {
 }
 
 func (d *DeleteRecordBody) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetZoneID sets the ZoneID field and marks it as non-optional;
@@ -222,10 +226,12 @@ type ListDNSRecordsRequest struct {
 }
 
 func (l *ListDNSRecordsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetZoneID sets the ZoneID field and marks it as non-optional;
@@ -339,10 +345,12 @@ func (r *RecordResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (r *RecordResponseDto) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -513,10 +521,12 @@ func (l *ListDNSRecordsResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListDNSRecordsResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -653,10 +663,12 @@ type UpdateRecordDto struct {
 }
 
 func (u *UpdateRecordDto) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetZoneID sets the ZoneID field and marks it as non-optional;

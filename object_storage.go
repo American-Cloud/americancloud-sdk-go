@@ -26,10 +26,12 @@ type CreateAccessKeyRequestDto struct {
 }
 
 func (c *CreateAccessKeyRequestDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -83,10 +85,12 @@ type CreateBucketRequestDto struct {
 }
 
 func (c *CreateBucketRequestDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -137,10 +141,12 @@ type CreateStorageUnitRequestDto struct {
 }
 
 func (c *CreateStorageUnitRequestDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -187,10 +193,12 @@ type DeleteAccessKeyObjectStorageRequest struct {
 }
 
 func (d *DeleteAccessKeyObjectStorageRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -226,10 +234,12 @@ type DeleteBucketObjectStorageRequest struct {
 }
 
 func (d *DeleteBucketObjectStorageRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -266,10 +276,12 @@ type DeleteUnitObjectStorageRequest struct {
 }
 
 func (d *DeleteUnitObjectStorageRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -292,10 +304,12 @@ type GetKeysObjectStorageRequest struct {
 }
 
 func (g *GetKeysObjectStorageRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -324,10 +338,12 @@ type ListAccessKeysObjectStorageRequest struct {
 }
 
 func (l *ListAccessKeysObjectStorageRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -370,10 +386,12 @@ type ListBucketsObjectStorageRequest struct {
 }
 
 func (l *ListBucketsObjectStorageRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -416,10 +434,12 @@ type ListUnitsObjectStorageRequest struct {
 }
 
 func (l *ListUnitsObjectStorageRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetUsage sets the Usage field and marks it as non-optional;
@@ -462,10 +482,12 @@ type SetUserQuotaRequestDto struct {
 }
 
 func (s *SetUserQuotaRequestDto) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -550,10 +572,12 @@ func (a *AccessKeyDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *AccessKeyDto) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetAccessKey sets the AccessKey field and marks it as non-optional;
@@ -692,10 +716,12 @@ func (b *BucketDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BucketDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -797,6 +823,12 @@ var (
 	objectStorageAccessKeyDtoFieldCreatedAt = big.NewInt(1 << 3)
 )
 
+// objectStorageAccessKeyDtoNullableFields maps the wire names of ObjectStorageAccessKeyDto's nullable fields (required or optional) to their field bits.
+var objectStorageAccessKeyDtoNullableFields = map[string]*big.Int{
+	"label":     objectStorageAccessKeyDtoFieldLabel,
+	"createdAt": objectStorageAccessKeyDtoFieldCreatedAt,
+}
+
 type ObjectStorageAccessKeyDto struct {
 	// S3 access key identifier.
 	AccessKey string `json:"accessKey" url:"accessKey"`
@@ -850,10 +882,12 @@ func (o *ObjectStorageAccessKeyDto) GetExtraProperties() map[string]interface{} 
 }
 
 func (o *ObjectStorageAccessKeyDto) require(field *big.Int) {
-	if o.explicitFields == nil {
-		o.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
 	}
-	o.explicitFields.Or(o.explicitFields, field)
+	next.Or(next, field)
+	o.explicitFields = next
 }
 
 // SetAccessKey sets the AccessKey field and marks it as non-optional;
@@ -902,6 +936,13 @@ func (o *ObjectStorageAccessKeyDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	o.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, objectStorageAccessKeyDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		o.require(presentFields)
+	}
 	o.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -974,10 +1015,12 @@ func (o *ObjectStorageSuccessResponseDto) GetExtraProperties() map[string]interf
 }
 
 func (o *ObjectStorageSuccessResponseDto) require(field *big.Int) {
-	if o.explicitFields == nil {
-		o.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
 	}
-	o.explicitFields.Or(o.explicitFields, field)
+	next.Or(next, field)
+	o.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -1044,6 +1087,12 @@ var (
 	objectStorageUnitDtoFieldLimitKb       = big.NewInt(1 << 4)
 )
 
+// objectStorageUnitDtoNullableFields maps the wire names of ObjectStorageUnitDto's nullable fields (required or optional) to their field bits.
+var objectStorageUnitDtoNullableFields = map[string]*big.Int{
+	"maxBuckets": objectStorageUnitDtoFieldMaxBuckets,
+	"limitKb":    objectStorageUnitDtoFieldLimitKb,
+}
+
 type ObjectStorageUnitDto struct {
 	// Unique identifier for the storage unit.
 	StorageUnitID string `json:"storageUnitId" url:"storageUnitId"`
@@ -1106,10 +1155,12 @@ func (o *ObjectStorageUnitDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (o *ObjectStorageUnitDto) require(field *big.Int) {
-	if o.explicitFields == nil {
-		o.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
 	}
-	o.explicitFields.Or(o.explicitFields, field)
+	next.Or(next, field)
+	o.explicitFields = next
 }
 
 // SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
@@ -1165,6 +1216,13 @@ func (o *ObjectStorageUnitDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	o.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, objectStorageUnitDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		o.require(presentFields)
+	}
 	o.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1236,10 +1294,12 @@ func (l *ListAccessKeysObjectStorageResponse) GetExtraProperties() map[string]in
 }
 
 func (l *ListAccessKeysObjectStorageResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1337,10 +1397,12 @@ func (l *ListBucketsObjectStorageResponse) GetExtraProperties() map[string]inter
 }
 
 func (l *ListBucketsObjectStorageResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1438,10 +1500,12 @@ func (l *ListUnitsObjectStorageResponse) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListUnitsObjectStorageResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;

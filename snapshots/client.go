@@ -39,6 +39,14 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all snapshots for the authenticated account
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListSnapshotsRequest{}
+//	_, err := client.Snapshots.ListSnapshots(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListSnapshots(
 	ctx context.Context,
 	request *americancloudsdkgo.ListSnapshotsRequest,
@@ -56,6 +64,18 @@ func (c *Client) ListSnapshots(
 }
 
 // Creates a new snapshot from a block storage volume. To preview pricing without creating anything, use POST /storage/snapshots/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateSnapshotDto{
+//	    VolumeID: "vol-123456",
+//	    Name: "my-data-snapshot",
+//	    Type: americancloudsdkgo.CreateSnapshotDtoTypeDataDisk,
+//	}
+//	_, err := client.Snapshots.CreateSnapshots(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateSnapshots(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateSnapshotDto,
@@ -73,6 +93,16 @@ func (c *Client) CreateSnapshots(
 }
 
 // Returns details of a specific snapshot
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetSnapshotsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Snapshots.GetSnapshots(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetSnapshots(
 	ctx context.Context,
 	request *americancloudsdkgo.GetSnapshotsRequest,
@@ -90,6 +120,16 @@ func (c *Client) GetSnapshots(
 }
 
 // Deletes a snapshot. This operation cannot be undone.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteSnapshotsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Snapshots.DeleteSnapshots(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteSnapshots(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteSnapshotsRequest,
@@ -107,6 +147,18 @@ func (c *Client) DeleteSnapshots(
 }
 
 // Returns the estimated cost for a snapshot of the given volume without creating it. Accepts the same body as create.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateSnapshotDto{
+//	    VolumeID: "vol-123456",
+//	    Name: "my-data-snapshot",
+//	    Type: americancloudsdkgo.CreateSnapshotDtoTypeDataDisk,
+//	}
+//	_, err := client.Snapshots.GetCostEstimateSnapshots(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateSnapshots(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateSnapshotDto,
@@ -124,6 +176,16 @@ func (c *Client) GetCostEstimateSnapshots(
 }
 
 // Reverts the volume associated with this snapshot to its point-in-time state.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.RevertSnapshotsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Snapshots.RevertSnapshots(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RevertSnapshots(
 	ctx context.Context,
 	request *americancloudsdkgo.RevertSnapshotsRequest,

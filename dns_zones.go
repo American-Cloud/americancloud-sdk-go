@@ -23,10 +23,12 @@ type CreateZoneDto struct {
 }
 
 func (c *CreateZoneDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -70,10 +72,12 @@ type DeleteDNSZonesRequest struct {
 }
 
 func (d *DeleteDNSZonesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -99,10 +103,12 @@ type ListDNSZonesRequest struct {
 }
 
 func (l *ListDNSZonesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -169,10 +175,12 @@ func (z *ZoneResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (z *ZoneResponseDto) require(field *big.Int) {
-	if z.explicitFields == nil {
-		z.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if z.explicitFields != nil {
+		next.Set(z.explicitFields)
 	}
-	z.explicitFields.Or(z.explicitFields, field)
+	next.Or(next, field)
+	z.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -285,10 +293,12 @@ func (l *ListDNSZonesResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListDNSZonesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;

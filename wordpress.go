@@ -26,10 +26,12 @@ type ListPackagesWordpressRequest struct {
 }
 
 func (l *ListPackagesWordpressRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -62,10 +64,12 @@ type ListUpgradePackagesWordpressRequest struct {
 }
 
 func (l *ListUpgradePackagesWordpressRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -132,10 +136,12 @@ func (b *BandwidthDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BandwidthDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -271,10 +277,12 @@ func (b *BandwidthUsageDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BandwidthUsageDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetUsedBytes sets the UsedBytes field and marks it as non-optional;
@@ -384,10 +392,12 @@ func (c *ChangePackageDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChangePackageDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetPackageLabel sets the PackageLabel field and marks it as non-optional;
@@ -509,10 +519,12 @@ func (c *ChangePackageEstimateDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *ChangePackageEstimateDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetProratedCharge sets the ProratedCharge field and marks it as non-optional;
@@ -609,6 +621,11 @@ var (
 	createWordPressDtoFieldDomain       = big.NewInt(1 << 1)
 )
 
+// createWordPressDtoNullableFields maps the wire names of CreateWordPressDto's nullable fields (required or optional) to their field bits.
+var createWordPressDtoNullableFields = map[string]*big.Int{
+	"domain": createWordPressDtoFieldDomain,
+}
+
 type CreateWordPressDto struct {
 	// Package label to use for the WordPress instance
 	PackageLabel string `json:"packageLabel" url:"packageLabel"`
@@ -644,10 +661,12 @@ func (c *CreateWordPressDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateWordPressDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetPackageLabel sets the PackageLabel field and marks it as non-optional;
@@ -676,6 +695,13 @@ func (c *CreateWordPressDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createWordPressDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
 	c.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -756,10 +782,12 @@ func (m *MaxInstancesDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MaxInstancesDto) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -875,10 +903,12 @@ func (n *NameserversDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (n *NameserversDto) require(field *big.Int) {
-	if n.explicitFields == nil {
-		n.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if n.explicitFields != nil {
+		next.Set(n.explicitFields)
 	}
-	n.explicitFields.Or(n.explicitFields, field)
+	next.Or(next, field)
+	n.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -994,10 +1024,12 @@ func (q *QuotaInfoDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (q *QuotaInfoDto) require(field *big.Int) {
-	if q.explicitFields == nil {
-		q.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if q.explicitFields != nil {
+		next.Set(q.explicitFields)
 	}
-	q.explicitFields.Or(q.explicitFields, field)
+	next.Or(next, field)
+	q.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -1113,10 +1145,12 @@ func (s *SessionResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SessionResponseDto) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -1342,10 +1376,12 @@ func (w *WebsiteInfoDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WebsiteInfoDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetDomain sets the Domain field and marks it as non-optional;
@@ -1538,10 +1574,12 @@ func (w *WebsitesDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WebsitesDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -1620,6 +1658,12 @@ var (
 	wordPressInstanceDtoFieldStatus             = big.NewInt(1 << 9)
 	wordPressInstanceDtoFieldFailureReason      = big.NewInt(1 << 10)
 )
+
+// wordPressInstanceDtoNullableFields maps the wire names of WordPressInstanceDto's nullable fields (required or optional) to their field bits.
+var wordPressInstanceDtoNullableFields = map[string]*big.Int{
+	"deletedAt":     wordPressInstanceDtoFieldDeletedAt,
+	"failureReason": wordPressInstanceDtoFieldFailureReason,
+}
 
 type WordPressInstanceDto struct {
 	// Unique identifier for the WordPress instance.
@@ -1737,10 +1781,12 @@ func (w *WordPressInstanceDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WordPressInstanceDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1840,6 +1886,13 @@ func (w *WordPressInstanceDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	w.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, wordPressInstanceDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		w.require(presentFields)
+	}
 	w.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1963,10 +2016,12 @@ func (w *WordPressPackageDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (w *WordPressPackageDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetLabelName sets the LabelName field and marks it as non-optional;
@@ -2119,10 +2174,12 @@ func (w *WordPressPackageMetadataDto) GetExtraProperties() map[string]interface{
 }
 
 func (w *WordPressPackageMetadataDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetDiskGb sets the DiskGb field and marks it as non-optional;
@@ -2269,10 +2326,12 @@ func (w *WordPressSuccessResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (w *WordPressSuccessResponseDto) require(field *big.Int) {
-	if w.explicitFields == nil {
-		w.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if w.explicitFields != nil {
+		next.Set(w.explicitFields)
 	}
-	w.explicitFields.Or(w.explicitFields, field)
+	next.Or(next, field)
+	w.explicitFields = next
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -2413,10 +2472,12 @@ func (l *ListPackagesWordpressResponse) GetExtraProperties() map[string]interfac
 }
 
 func (l *ListPackagesWordpressResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -2514,10 +2575,12 @@ func (l *ListUpgradePackagesWordpressResponse) GetExtraProperties() map[string]i
 }
 
 func (l *ListUpgradePackagesWordpressResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -2589,10 +2652,12 @@ type UpdatePasswordDto struct {
 }
 
 func (u *UpdatePasswordDto) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetNewPassword sets the NewPassword field and marks it as non-optional;

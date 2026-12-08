@@ -26,10 +26,12 @@ type AttachVolumeDto struct {
 }
 
 func (a *AttachVolumeDto) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -80,10 +82,12 @@ type DeleteBlockStorageRequest struct {
 }
 
 func (d *DeleteBlockStorageRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -106,10 +110,12 @@ type DetachBlockStorageRequest struct {
 }
 
 func (d *DetachBlockStorageRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -132,10 +138,12 @@ type GetBlockStorageRequest struct {
 }
 
 func (g *GetBlockStorageRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -164,10 +172,12 @@ type ListBlockStorageRequest struct {
 }
 
 func (l *ListBlockStorageRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetVmId sets the VmId field and marks it as non-optional;
@@ -210,10 +220,12 @@ type ListSnapshotsBlockStorageRequest struct {
 }
 
 func (l *ListSnapshotsBlockStorageRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -253,10 +265,12 @@ type ResizeVolumeDto struct {
 }
 
 func (r *ResizeVolumeDto) require(field *big.Int) {
-	if r.explicitFields == nil {
-		r.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if r.explicitFields != nil {
+		next.Set(r.explicitFields)
 	}
-	r.explicitFields.Or(r.explicitFields, field)
+	next.Or(next, field)
+	r.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -344,10 +358,12 @@ func (c *CreateVolumeDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CreateVolumeDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -463,10 +479,12 @@ func (v *VolumeDeletionResponseDto) GetExtraProperties() map[string]interface{} 
 }
 
 func (v *VolumeDeletionResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -572,10 +590,12 @@ func (v *VolumeOperationResponseDto) GetExtraProperties() map[string]interface{}
 }
 
 func (v *VolumeOperationResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -643,6 +663,11 @@ var (
 	volumeResponseDtoFieldRegion    = big.NewInt(1 << 5)
 	volumeResponseDtoFieldCreatedAt = big.NewInt(1 << 6)
 )
+
+// volumeResponseDtoNullableFields maps the wire names of VolumeResponseDto's nullable fields (required or optional) to their field bits.
+var volumeResponseDtoNullableFields = map[string]*big.Int{
+	"vmId": volumeResponseDtoFieldVmId,
+}
 
 type VolumeResponseDto struct {
 	// Unique identifier of the volume
@@ -724,10 +749,12 @@ func (v *VolumeResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *VolumeResponseDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -797,6 +824,13 @@ func (v *VolumeResponseDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	v.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, volumeResponseDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		v.require(presentFields)
+	}
 	v.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -868,10 +902,12 @@ func (l *ListBlockStorageResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (l *ListBlockStorageResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -969,10 +1005,12 @@ func (l *ListSnapshotsBlockStorageResponse) GetExtraProperties() map[string]inte
 }
 
 func (l *ListSnapshotsBlockStorageResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;

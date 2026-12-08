@@ -23,10 +23,12 @@ type CreateScheduleDatabaseBackupsRequest struct {
 }
 
 func (c *CreateScheduleDatabaseBackupsRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -65,10 +67,12 @@ type DeleteDatabaseBackupsRequest struct {
 }
 
 func (d *DeleteDatabaseBackupsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -101,10 +105,12 @@ type DeleteScheduleDatabaseBackupsRequest struct {
 }
 
 func (d *DeleteScheduleDatabaseBackupsRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -134,10 +140,12 @@ type GetConfigDatabaseBackupsRequest struct {
 }
 
 func (g *GetConfigDatabaseBackupsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -163,10 +171,12 @@ type GetDatabaseBackupsRequest struct {
 }
 
 func (g *GetDatabaseBackupsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -199,10 +209,12 @@ type GetPolicyDatabaseBackupsRequest struct {
 }
 
 func (g *GetPolicyDatabaseBackupsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -238,10 +250,12 @@ type GetScheduleDatabaseBackupsRequest struct {
 }
 
 func (g *GetScheduleDatabaseBackupsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -278,10 +292,12 @@ type ListDatabaseBackupsRequest struct {
 }
 
 func (l *ListDatabaseBackupsRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -307,10 +323,12 @@ type SetActiveBackupRepoRequestDto struct {
 }
 
 func (s *SetActiveBackupRepoRequestDto) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -376,10 +394,12 @@ type TriggerBackupRequestDto struct {
 }
 
 func (t *TriggerBackupRequestDto) require(field *big.Int) {
-	if t.explicitFields == nil {
-		t.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if t.explicitFields != nil {
+		next.Set(t.explicitFields)
 	}
-	t.explicitFields.Or(t.explicitFields, field)
+	next.Or(next, field)
+	t.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -462,10 +482,12 @@ func (b *BackupClusterConfigResponseDto) GetExtraProperties() map[string]interfa
 }
 
 func (b *BackupClusterConfigResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupClusterConfigResponseDto) UnmarshalJSON(data []byte) error {
@@ -527,10 +549,12 @@ func (b *BackupConfigUpdateResponseDto) GetExtraProperties() map[string]interfac
 }
 
 func (b *BackupConfigUpdateResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupConfigUpdateResponseDto) UnmarshalJSON(data []byte) error {
@@ -592,10 +616,12 @@ func (b *BackupDeleteResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BackupDeleteResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupDeleteResponseDto) UnmarshalJSON(data []byte) error {
@@ -657,10 +683,12 @@ func (b *BackupDetailsResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BackupDetailsResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupDetailsResponseDto) UnmarshalJSON(data []byte) error {
@@ -722,10 +750,12 @@ func (b *BackupListResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BackupListResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupListResponseDto) UnmarshalJSON(data []byte) error {
@@ -787,10 +817,12 @@ func (b *BackupPolicyListResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (b *BackupPolicyListResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupPolicyListResponseDto) UnmarshalJSON(data []byte) error {
@@ -905,10 +937,12 @@ func (b *BackupScheduleItemDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BackupScheduleItemDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -1031,10 +1065,12 @@ func (b *BackupScheduleListResponseDto) GetExtraProperties() map[string]interfac
 }
 
 func (b *BackupScheduleListResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupScheduleListResponseDto) UnmarshalJSON(data []byte) error {
@@ -1096,10 +1132,12 @@ func (b *BackupTriggerResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BackupTriggerResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupTriggerResponseDto) UnmarshalJSON(data []byte) error {
@@ -1204,10 +1242,12 @@ func (m *ModifyBackupScheduleRequestDto) GetExtraProperties() map[string]interfa
 }
 
 func (m *ModifyBackupScheduleRequestDto) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetScheduleName sets the ScheduleName field and marks it as non-optional;
@@ -1348,10 +1388,12 @@ type UpdateBackupConfigRequestDto struct {
 }
 
 func (u *UpdateBackupConfigRequestDto) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;
@@ -1410,10 +1452,12 @@ type UpdateScheduleDatabaseBackupsRequest struct {
 }
 
 func (u *UpdateScheduleDatabaseBackupsRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetClusterID sets the ClusterID field and marks it as non-optional;

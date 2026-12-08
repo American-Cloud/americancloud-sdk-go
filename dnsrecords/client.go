@@ -38,6 +38,15 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListDNSRecordsRequest{
+//	    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DNSRecords.ListDNSRecords(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListDNSRecords(
 	ctx context.Context,
 	request *americancloudsdkgo.ListDNSRecordsRequest,
@@ -54,6 +63,18 @@ func (c *Client) ListDNSRecords(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateRecordDto{
+//	    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Name: "www",
+//	    Type: americancloudsdkgo.CreateRecordDtoTypeA,
+//	    Content: "93.184.216.34",
+//	}
+//	_, err := client.DNSRecords.CreateDNSRecords(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateDNSRecords(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateRecordDto,
@@ -70,6 +91,20 @@ func (c *Client) CreateDNSRecords(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateRecordDto{
+//	    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+//	    CurrentName: "www",
+//	    CurrentType: "A",
+//	    Name: "www",
+//	    Type: americancloudsdkgo.UpdateRecordDtoTypeA,
+//	    Content: "93.184.216.34",
+//	}
+//	_, err := client.DNSRecords.UpdateDNSRecords(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateDNSRecords(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateRecordDto,
@@ -86,6 +121,17 @@ func (c *Client) UpdateDNSRecords(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteRecordBody{
+//	    ZoneID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Name: "www",
+//	    Type: "A",
+//	}
+//	err := client.DNSRecords.DeleteDNSRecords(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteDNSRecords(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteRecordBody,

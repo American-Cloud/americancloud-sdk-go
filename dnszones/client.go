@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListDNSZonesRequest{}
+//	_, err := client.DNSZones.ListDNSZones(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListDNSZones(
 	ctx context.Context,
 	request *americancloudsdkgo.ListDNSZonesRequest,
@@ -54,6 +61,15 @@ func (c *Client) ListDNSZones(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateZoneDto{
+//	    Name: "example.com",
+//	}
+//	_, err := client.DNSZones.CreateDNSZones(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateDNSZones(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateZoneDto,
@@ -70,6 +86,15 @@ func (c *Client) CreateDNSZones(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteDNSZonesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.DNSZones.DeleteDNSZones(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteDNSZones(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteDNSZonesRequest,

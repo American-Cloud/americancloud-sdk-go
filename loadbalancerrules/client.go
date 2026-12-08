@@ -38,6 +38,15 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListLoadBalancerRulesRequest{
+//	    IpId: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.LoadBalancerRules.ListLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.ListLoadBalancerRulesRequest,
@@ -54,6 +63,19 @@ func (c *Client) ListLoadBalancerRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateLoadBalancerRuleDto{
+//	    IpId: "123e4567-e89b-12d3-a456-426614174000",
+//	    Name: "web-lb",
+//	    Algorithm: americancloudsdkgo.CreateLoadBalancerRuleDtoAlgorithmRoundrobin,
+//	    PublicPort: "80",
+//	    PrivatePort: "8080",
+//	}
+//	_, err := client.LoadBalancerRules.CreateLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateLoadBalancerRuleDto,
@@ -70,6 +92,15 @@ func (c *Client) CreateLoadBalancerRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateLoadBalancerRuleDto{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.LoadBalancerRules.UpdateLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateLoadBalancerRuleDto,
@@ -86,6 +117,15 @@ func (c *Client) UpdateLoadBalancerRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteLoadBalancerRulesRequest{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.LoadBalancerRules.DeleteLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteLoadBalancerRulesRequest,
@@ -103,6 +143,16 @@ func (c *Client) DeleteLoadBalancerRules(
 }
 
 // Returns assigned VMs by default. Set applied=false to list VMs available for assignment.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListInstancesLoadBalancerRulesRequest{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.LoadBalancerRules.ListInstancesLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListInstancesLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.ListInstancesLoadBalancerRulesRequest,
@@ -119,6 +169,20 @@ func (c *Client) ListInstancesLoadBalancerRules(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.AssignVmsLoadBalancerRulesRequest{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Body: &americancloudsdkgo.AssignVmsToLoadBalancerRuleDto{
+//	        VmIds: []string{
+//	            "123e4567-e89b-12d3-a456-426614174000",
+//	        },
+//	    },
+//	}
+//	err := client.LoadBalancerRules.AssignVmsLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) AssignVmsLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.AssignVmsLoadBalancerRulesRequest,
@@ -135,6 +199,20 @@ func (c *Client) AssignVmsLoadBalancerRules(
 	return nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.RemoveVmsLoadBalancerRulesRequest{
+//	    RuleID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Body: &americancloudsdkgo.AssignVmsToLoadBalancerRuleDto{
+//	        VmIds: []string{
+//	            "123e4567-e89b-12d3-a456-426614174000",
+//	        },
+//	    },
+//	}
+//	err := client.LoadBalancerRules.RemoveVmsLoadBalancerRules(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RemoveVmsLoadBalancerRules(
 	ctx context.Context,
 	request *americancloudsdkgo.RemoveVmsLoadBalancerRulesRequest,

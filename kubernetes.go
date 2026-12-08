@@ -26,10 +26,12 @@ type ClusterPowerKubernetesRequest struct {
 }
 
 func (c *ClusterPowerKubernetesRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -59,10 +61,12 @@ type DeleteClusterKubernetesRequest struct {
 }
 
 func (d *DeleteClusterKubernetesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -85,10 +89,12 @@ type GetClusterConfigKubernetesRequest struct {
 }
 
 func (g *GetClusterConfigKubernetesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -114,10 +120,12 @@ type GetClusterKubernetesRequest struct {
 }
 
 func (g *GetClusterKubernetesRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -150,10 +158,12 @@ type ListClustersKubernetesRequest struct {
 }
 
 func (l *ListClustersKubernetesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -186,10 +196,12 @@ type ListPackagesKubernetesRequest struct {
 }
 
 func (l *ListPackagesKubernetesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -225,10 +237,12 @@ type ListVersionsKubernetesRequest struct {
 }
 
 func (l *ListVersionsKubernetesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetCurrentVersion sets the CurrentVersion field and marks it as non-optional;
@@ -277,10 +291,12 @@ type ScaleKubernetesClusterRequest struct {
 }
 
 func (s *ScaleKubernetesClusterRequest) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -469,10 +485,12 @@ func (c *CreateKubernetesClusterRequest) GetExtraProperties() map[string]interfa
 }
 
 func (c *CreateKubernetesClusterRequest) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -744,10 +762,12 @@ func (k *KubernetesClusterResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (k *KubernetesClusterResponse) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -925,10 +945,12 @@ func (k *KubernetesConfigResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (k *KubernetesConfigResponseDto) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetConfigdata sets the Configdata field and marks it as non-optional;
@@ -1090,10 +1112,12 @@ func (k *KubernetesNodePool) GetExtraProperties() map[string]interface{} {
 }
 
 func (k *KubernetesNodePool) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetControlNodes sets the ControlNodes field and marks it as non-optional;
@@ -1311,10 +1335,12 @@ func (k *KubernetesNodeResponse) GetExtraProperties() map[string]interface{} {
 }
 
 func (k *KubernetesNodeResponse) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1496,10 +1522,12 @@ func (k *KubernetesNodeRootVolume) GetExtraProperties() map[string]interface{} {
 }
 
 func (k *KubernetesNodeRootVolume) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -1564,6 +1592,11 @@ var (
 	kubernetesNodeTypeSpecFieldMemoryMb = big.NewInt(1 << 2)
 )
 
+// kubernetesNodeTypeSpecNullableFields maps the wire names of KubernetesNodeTypeSpec's nullable fields (required or optional) to their field bits.
+var kubernetesNodeTypeSpecNullableFields = map[string]*big.Int{
+	"package": kubernetesNodeTypeSpecFieldPackage,
+}
+
 type KubernetesNodeTypeSpec struct {
 	// Package label that sets the size of each node of this type. Null when the package is not known.
 	Package *string `json:"package,omitempty" url:"package,omitempty"`
@@ -1608,10 +1641,12 @@ func (k *KubernetesNodeTypeSpec) GetExtraProperties() map[string]interface{} {
 }
 
 func (k *KubernetesNodeTypeSpec) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetPackage sets the Package field and marks it as non-optional;
@@ -1647,6 +1682,13 @@ func (k *KubernetesNodeTypeSpec) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	k.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, kubernetesNodeTypeSpecNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		k.require(presentFields)
+	}
 	k.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1747,10 +1789,12 @@ func (k *KubernetesPackageResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (k *KubernetesPackageResponse) require(field *big.Int) {
-	if k.explicitFields == nil {
-		k.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if k.explicitFields != nil {
+		next.Set(k.explicitFields)
 	}
-	k.explicitFields.Or(k.explicitFields, field)
+	next.Or(next, field)
+	k.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1891,10 +1935,12 @@ func (l *ListClustersKubernetesResponse) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListClustersKubernetesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1992,10 +2038,12 @@ func (l *ListPackagesKubernetesResponse) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListPackagesKubernetesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -2093,10 +2141,12 @@ func (l *ListVersionsKubernetesResponse) GetExtraProperties() map[string]interfa
 }
 
 func (l *ListVersionsKubernetesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -2171,10 +2221,12 @@ type UpgradeKubernetesClusterRequest struct {
 }
 
 func (u *UpgradeKubernetesClusterRequest) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;

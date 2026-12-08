@@ -1,13 +1,13 @@
 {
-  "cliVersion": "5.44.9",
+  "cliVersion": "5.241.0",
   "generatorName": "fernapi/fern-go-sdk",
-  "generatorVersion": "1.43.0",
+  "generatorVersion": "1.72.3",
   "generatorConfig": {
     "module": {
       "path": "github.com/American-Cloud/americancloud-sdk-go"
     }
   },
-  "originGitCommit": "3f64bfad646e669a7a24d9b130dfbf87144dfdf5",
+  "originGitCommit": "6e5836e2ced09b5ea03ae4c7911dcc902a5d8330",
   "originGitCommitIsDirty": true,
   "invokedBy": "manual"
 }

@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListSSHKeysRequest{}
+//	_, err := client.SSHKeys.ListSSHKeys(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListSSHKeys(
 	ctx context.Context,
 	request *americancloudsdkgo.ListSSHKeysRequest,
@@ -55,6 +62,16 @@ func (c *Client) ListSSHKeys(
 }
 
 // If publicKey is provided, registers your existing public key. If omitted, generates a new key pair and returns the private key (shown only once).
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateSSHKeyDto{
+//	    Name: "my-ssh-key",
+//	}
+//	_, err := client.SSHKeys.CreateSSHKeys(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateSSHKeys(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateSSHKeyDto,
@@ -71,6 +88,15 @@ func (c *Client) CreateSSHKeys(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteSSHKeysRequest{
+//	    Name: "my-ssh-key",
+//	}
+//	err := client.SSHKeys.DeleteSSHKeys(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteSSHKeys(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteSSHKeysRequest,

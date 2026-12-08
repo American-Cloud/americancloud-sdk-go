@@ -38,10 +38,12 @@ type CreateFirewallRuleDto struct {
 }
 
 func (c *CreateFirewallRuleDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetIpId sets the IpId field and marks it as non-optional;
@@ -120,10 +122,12 @@ type DeleteFirewallRulesRequest struct {
 }
 
 func (d *DeleteFirewallRulesRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetRuleID sets the RuleID field and marks it as non-optional;
@@ -152,10 +156,12 @@ type ListFirewallRulesRequest struct {
 }
 
 func (l *ListFirewallRulesRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetIpId sets the IpId field and marks it as non-optional;
@@ -299,10 +305,12 @@ func (f *FirewallRuleResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (f *FirewallRuleResponseDto) require(field *big.Int) {
-	if f.explicitFields == nil {
-		f.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if f.explicitFields != nil {
+		next.Set(f.explicitFields)
 	}
-	f.explicitFields.Or(f.explicitFields, field)
+	next.Or(next, field)
+	f.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -516,10 +524,12 @@ func (l *ListFirewallRulesResponse) GetExtraProperties() map[string]interface{} 
 }
 
 func (l *ListFirewallRulesResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;

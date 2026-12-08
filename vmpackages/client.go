@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListVMPackagesRequest{}
+//	_, err := client.VMPackages.ListVMPackages(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListVMPackages(
 	ctx context.Context,
 	request *americancloudsdkgo.ListVMPackagesRequest,
@@ -54,6 +61,15 @@ func (c *Client) ListVMPackages(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetVMPackagesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.VMPackages.GetVMPackages(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetVMPackages(
 	ctx context.Context,
 	request *americancloudsdkgo.GetVMPackagesRequest,
@@ -70,6 +86,15 @@ func (c *Client) GetVMPackages(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetByLabelVMPackagesRequest{
+//	    Label: "standard-2-4",
+//	}
+//	_, err := client.VMPackages.GetByLabelVMPackages(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetByLabelVMPackages(
 	ctx context.Context,
 	request *americancloudsdkgo.GetByLabelVMPackagesRequest,

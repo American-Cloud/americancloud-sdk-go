@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListListsNetworkACLsRequest{}
+//	_, err := client.NetworkACLs.ListListsNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListListsNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.ListListsNetworkACLsRequest,
@@ -54,6 +61,16 @@ func (c *Client) ListListsNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateNetworkACLListDto{
+//	    Name: "web-tier-acl",
+//	    VpcID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.NetworkACLs.CreateListNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateListNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateNetworkACLListDto,
@@ -70,6 +87,15 @@ func (c *Client) CreateListNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListListsByVpcNetworkACLsRequest{
+//	    VpcID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.NetworkACLs.ListListsByVpcNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListListsByVpcNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.ListListsByVpcNetworkACLsRequest,
@@ -86,6 +112,15 @@ func (c *Client) ListListsByVpcNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetListNetworkACLsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.NetworkACLs.GetListNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetListNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.GetListNetworkACLsRequest,
@@ -102,6 +137,15 @@ func (c *Client) GetListNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteListNetworkACLsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.NetworkACLs.DeleteListNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteListNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteListNetworkACLsRequest,
@@ -118,6 +162,15 @@ func (c *Client) DeleteListNetworkACLs(
 	return nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListRulesNetworkACLsRequest{
+//	    ListID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.NetworkACLs.ListRulesNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListRulesNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.ListRulesNetworkACLsRequest,
@@ -134,6 +187,19 @@ func (c *Client) ListRulesNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.CreateNetworkACLRuleDto{
+//	    ListID: "123e4567-e89b-12d3-a456-426614174000",
+//	    CidrList: "0.0.0.0/0",
+//	    Protocol: "TCP",
+//	    Action: "Allow",
+//	    TrafficType: "Ingress",
+//	}
+//	_, err := client.NetworkACLs.CreateRuleNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateRuleNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateNetworkACLRuleDto,
@@ -150,6 +216,15 @@ func (c *Client) CreateRuleNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetRuleNetworkACLsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.NetworkACLs.GetRuleNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetRuleNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.GetRuleNetworkACLsRequest,
@@ -166,6 +241,15 @@ func (c *Client) GetRuleNetworkACLs(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteRuleNetworkACLsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.NetworkACLs.DeleteRuleNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteRuleNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteRuleNetworkACLsRequest,
@@ -183,6 +267,17 @@ func (c *Client) DeleteRuleNetworkACLs(
 }
 
 // Replaces the ACL List for a network with the specified ACL List
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ReplaceNetworkACLListDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    NetworkID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.NetworkACLs.ReplaceListNetworkACLs(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ReplaceListNetworkACLs(
 	ctx context.Context,
 	request *americancloudsdkgo.ReplaceNetworkACLListDto,

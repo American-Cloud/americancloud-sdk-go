@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListVmsRequest{}
+//	_, err := client.Vms.ListVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListVms(
 	ctx context.Context,
 	request *americancloudsdkgo.ListVmsRequest,
@@ -55,6 +62,25 @@ func (c *Client) ListVms(
 }
 
 // Creates a new VM and returns it. To preview pricing without creating anything, use `POST /compute/vms/cost-estimate` instead.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVMDto{
+//	    Name: "my-new-vm",
+//	    Region: "us-west-0",
+//	    VMPackage: "standard-custom",
+//	    VMSpecs: &americancloudsdkgo.VMSpecsDto{
+//	        Vcpu: 2,
+//	        MemoryMb: 2048,
+//	        RootDiskGb: 50,
+//	    },
+//	    Image: "ubuntu-22.04",
+//	    SubscriptionPeriod: americancloudsdkgo.CreateVMDtoSubscriptionPeriodHourly,
+//	}
+//	_, err := client.Vms.CreateVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateVms(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVMDto,
@@ -71,6 +97,19 @@ func (c *Client) CreateVms(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetMetricsVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Hours: 24,
+//	    SamplePeriod: americancloudsdkgo.Float64(
+//	        10,
+//	    ),
+//	}
+//	_, err := client.Vms.GetMetricsVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetMetricsVms(
 	ctx context.Context,
 	request *americancloudsdkgo.GetMetricsVmsRequest,
@@ -88,6 +127,16 @@ func (c *Client) GetMetricsVms(
 }
 
 // Resets the VM password. You can optionally provide a custom password, or let the system generate one. The VM must be stopped for this operation. IMPORTANT: The password is only returned once - save it immediately.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ResetPasswordDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Vms.ResetPasswordVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ResetPasswordVms(
 	ctx context.Context,
 	request *americancloudsdkgo.ResetPasswordDto,
@@ -104,6 +153,15 @@ func (c *Client) ResetPasswordVms(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Vms.GetVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetVms(
 	ctx context.Context,
 	request *americancloudsdkgo.GetVmsRequest,
@@ -121,6 +179,16 @@ func (c *Client) GetVms(
 }
 
 // Deletes the virtual machine. If its network was auto-created and no other VMs remain on it, that network is also deleted and its public IPs released; networks you created explicitly are left untouched. Delete any snapshots of the root disk before you delete the virtual machine.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.Vms.DeleteVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteVms(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteVmsRequest,
@@ -138,6 +206,25 @@ func (c *Client) DeleteVms(
 }
 
 // Returns the estimated cost for a VM with the given specs without creating it. Accepts the same body as create.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVMDto{
+//	    Name: "my-new-vm",
+//	    Region: "us-west-0",
+//	    VMPackage: "standard-custom",
+//	    VMSpecs: &americancloudsdkgo.VMSpecsDto{
+//	        Vcpu: 2,
+//	        MemoryMb: 2048,
+//	        RootDiskGb: 50,
+//	    },
+//	    Image: "ubuntu-22.04",
+//	    SubscriptionPeriod: americancloudsdkgo.CreateVMDtoSubscriptionPeriodHourly,
+//	}
+//	_, err := client.Vms.GetCostEstimateVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateVms(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVMDto,
@@ -155,6 +242,20 @@ func (c *Client) GetCostEstimateVms(
 }
 
 // Start, stop, or reboot a virtual machine
+//
+// Example:
+//
+//	request := &americancloudsdkgo.PowerVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Action: americancloudsdkgo.PowerVmsRequestActionStart,
+//	    Force: americancloudsdkgo.Bool(
+//	        false,
+//	    ),
+//	}
+//	_, err := client.Vms.PowerVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) PowerVms(
 	ctx context.Context,
 	request *americancloudsdkgo.PowerVmsRequest,
@@ -172,6 +273,16 @@ func (c *Client) PowerVms(
 }
 
 // Scale a virtual machine to new CPU and/or memory specifications. When the VM is stopped, both scale-up and scale-down are allowed. When running, only scale-up is permitted.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ScaleVMDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.Vms.ScaleVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ScaleVms(
 	ctx context.Context,
 	request *americancloudsdkgo.ScaleVMDto,
@@ -189,6 +300,17 @@ func (c *Client) ScaleVms(
 }
 
 // Resizes the root disk of a virtual machine. The new size must be larger than the current root disk size.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ResizeVMDiskDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    SizeGb: 200,
+//	}
+//	_, err := client.Vms.ResizeDiskVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ResizeDiskVms(
 	ctx context.Context,
 	request *americancloudsdkgo.ResizeVMDiskDto,
@@ -206,6 +328,16 @@ func (c *Client) ResizeDiskVms(
 }
 
 // Creates a console endpoint URL for accessing the VM console. Returns the console URL and optional websocket URL.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateConsoleVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Vms.CreateConsoleVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateConsoleVms(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateConsoleVmsRequest,
@@ -223,6 +355,17 @@ func (c *Client) CreateConsoleVms(
 }
 
 // Updates the hostname of a virtual machine. The VM must be stopped and started for the change to take effect.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateHostnameVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Hostname: "my-web-server",
+//	}
+//	_, err := client.Vms.UpdateHostnameVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateHostnameVms(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateHostnameVmsRequest,
@@ -240,6 +383,19 @@ func (c *Client) UpdateHostnameVms(
 }
 
 // Reinstalls a virtual machine from its current template or a new template. This will erase all data on the root disk.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ReinstallVmsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Image: americancloudsdkgo.String(
+//	        "ubuntu-22.04",
+//	    ),
+//	}
+//	_, err := client.Vms.ReinstallVms(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ReinstallVms(
 	ctx context.Context,
 	request *americancloudsdkgo.ReinstallVmsRequest,

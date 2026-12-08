@@ -39,6 +39,18 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all non-deleted object storage units (UIDs) for the authenticated account
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListUnitsObjectStorageRequest{
+//	    Usage: americancloudsdkgo.Bool(
+//	        false,
+//	    ),
+//	}
+//	_, err := client.ObjectStorage.ListUnitsObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListUnitsObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.ListUnitsObjectStorageRequest,
@@ -56,6 +68,16 @@ func (c *Client) ListUnitsObjectStorage(
 }
 
 // Creates a new object storage unit for the authenticated account and returns it. The returned storageUnitId identifies the unit in all other object storage requests. To preview pricing without creating anything, use POST /object-storage/units/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateStorageUnitRequestDto{
+//	    Name: "prod-assets",
+//	}
+//	_, err := client.ObjectStorage.CreateUnitObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateUnitObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateStorageUnitRequestDto,
@@ -73,6 +95,16 @@ func (c *Client) CreateUnitObjectStorage(
 }
 
 // Returns all buckets and their statistics for the specified storage unit
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListBucketsObjectStorageRequest{
+//	    StorageUnitID: "tenant$user",
+//	}
+//	_, err := client.ObjectStorage.ListBucketsObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListBucketsObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.ListBucketsObjectStorageRequest,
@@ -90,6 +122,17 @@ func (c *Client) ListBucketsObjectStorage(
 }
 
 // Creates a new bucket for the specified storage unit
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateBucketRequestDto{
+//	    StorageUnitID: "tenant$user",
+//	    Name: "my-storage-bucket",
+//	}
+//	_, err := client.ObjectStorage.CreateBucketObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateBucketObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateBucketRequestDto,
@@ -107,6 +150,16 @@ func (c *Client) CreateBucketObjectStorage(
 }
 
 // Returns the oldest access key and secret key pair of the specified storage unit. To see every access key, list the access keys of the storage unit. Requires the object storage manage permission.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetKeysObjectStorageRequest{
+//	    StorageUnitID: "tenant$user",
+//	}
+//	_, err := client.ObjectStorage.GetKeysObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetKeysObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.GetKeysObjectStorageRequest,
@@ -124,6 +177,16 @@ func (c *Client) GetKeysObjectStorage(
 }
 
 // Returns every access key of the storage unit, oldest first. All of the keys work at the same time, so you can move each client to a new key before you delete the old one.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListAccessKeysObjectStorageRequest{
+//	    StorageUnitID: "tenant$user",
+//	}
+//	_, err := client.ObjectStorage.ListAccessKeysObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListAccessKeysObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.ListAccessKeysObjectStorageRequest,
@@ -141,6 +204,17 @@ func (c *Client) ListAccessKeysObjectStorage(
 }
 
 // Creates a new access key and secret key with the given label for the storage unit, and returns them. The existing keys continue to work. A storage unit can hold up to 10 access keys.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateAccessKeyRequestDto{
+//	    StorageUnitID: "tenant$user",
+//	    Label: "ci-deploy",
+//	}
+//	_, err := client.ObjectStorage.CreateAccessKeyObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateAccessKeyObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateAccessKeyRequestDto,
@@ -158,6 +232,17 @@ func (c *Client) CreateAccessKeyObjectStorage(
 }
 
 // Deletes the access key. Requests signed with the key fail after this call. The other keys of the storage unit continue to work. A storage unit always keeps at least one access key.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteAccessKeyObjectStorageRequest{
+//	    StorageUnitID: "tenant$user",
+//	    AccessKey: "AKIAIOSFODNN7EXAMPLE",
+//	}
+//	err := client.ObjectStorage.DeleteAccessKeyObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteAccessKeyObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteAccessKeyObjectStorageRequest,
@@ -175,6 +260,12 @@ func (c *Client) DeleteAccessKeyObjectStorage(
 }
 
 // Returns the estimated cost of an object storage unit without creating one.
+//
+// Example:
+//
+//	_, err := client.ObjectStorage.GetCostEstimateObjectStorage(
+//	    context.TODO(),
+//	)
 func (c *Client) GetCostEstimateObjectStorage(
 	ctx context.Context,
 	opts ...option.RequestOption,
@@ -190,6 +281,16 @@ func (c *Client) GetCostEstimateObjectStorage(
 }
 
 // Sets the user quota limit for the specified storage unit
+//
+// Example:
+//
+//	request := &americancloudsdkgo.SetUserQuotaRequestDto{
+//	    StorageUnitID: "tenant$user",
+//	}
+//	_, err := client.ObjectStorage.SetUserQuotaObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) SetUserQuotaObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.SetUserQuotaRequestDto,
@@ -207,6 +308,16 @@ func (c *Client) SetUserQuotaObjectStorage(
 }
 
 // Deletes an object storage unit
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteUnitObjectStorageRequest{
+//	    StorageUnitID: "tenant$user",
+//	}
+//	_, err := client.ObjectStorage.DeleteUnitObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteUnitObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteUnitObjectStorageRequest,
@@ -224,6 +335,20 @@ func (c *Client) DeleteUnitObjectStorage(
 }
 
 // Deletes a bucket from the specified storage unit
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteBucketObjectStorageRequest{
+//	    StorageUnitID: "tenant$user",
+//	    BucketName: "my-bucket",
+//	    PurgeObjects: americancloudsdkgo.Bool(
+//	        true,
+//	    ),
+//	}
+//	_, err := client.ObjectStorage.DeleteBucketObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteBucketObjectStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteBucketObjectStorageRequest,

@@ -40,10 +40,12 @@ type SetupBackupRepoRequestDto struct {
 }
 
 func (s *SetupBackupRepoRequestDto) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -135,10 +137,12 @@ type DeleteBackupRepoDatabaseInfrastructureRequest struct {
 }
 
 func (d *DeleteBackupRepoDatabaseInfrastructureRequest) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -181,10 +185,12 @@ type GetBackupRepoDatabaseInfrastructureRequest struct {
 }
 
 func (g *GetBackupRepoDatabaseInfrastructureRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -221,10 +227,12 @@ type GetDatabaseInfrastructureRequest struct {
 }
 
 func (g *GetDatabaseInfrastructureRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -247,10 +255,12 @@ type ListBackupReposDatabaseInfrastructureRequest struct {
 }
 
 func (l *ListBackupReposDatabaseInfrastructureRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;
@@ -276,10 +286,12 @@ type ListDatabaseInfrastructureRequest struct {
 }
 
 func (l *ListDatabaseInfrastructureRequest) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetPage sets the Page field and marks it as non-optional;
@@ -313,10 +325,12 @@ func (b *BackupRepoListResponseDto) GetExtraProperties() map[string]interface{} 
 }
 
 func (b *BackupRepoListResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupRepoListResponseDto) UnmarshalJSON(data []byte) error {
@@ -378,10 +392,12 @@ func (b *BackupRepoStatusResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (b *BackupRepoStatusResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupRepoStatusResponseDto) UnmarshalJSON(data []byte) error {
@@ -487,10 +503,12 @@ func (l *ListDatabaseInfrastructureResponse) GetExtraProperties() map[string]int
 }
 
 func (l *ListDatabaseInfrastructureResponse) require(field *big.Int) {
-	if l.explicitFields == nil {
-		l.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if l.explicitFields != nil {
+		next.Set(l.explicitFields)
 	}
-	l.explicitFields.Or(l.explicitFields, field)
+	next.Or(next, field)
+	l.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -580,10 +598,12 @@ type UpdateBackupRepoRequestDto struct {
 }
 
 func (u *UpdateBackupRepoRequestDto) require(field *big.Int) {
-	if u.explicitFields == nil {
-		u.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if u.explicitFields != nil {
+		next.Set(u.explicitFields)
 	}
-	u.explicitFields.Or(u.explicitFields, field)
+	next.Or(next, field)
+	u.explicitFields = next
 }
 
 // SetUserClusterID sets the UserClusterID field and marks it as non-optional;

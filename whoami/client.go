@@ -39,6 +39,12 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns the kind of credential, the account, and the permissions that the credential has now. For an API token, also its name, last four characters, expiry and last use.
+//
+// Example:
+//
+//	_, err := client.Whoami.GetWhoami(
+//	    context.TODO(),
+//	)
 func (c *Client) GetWhoami(
 	ctx context.Context,
 	opts ...option.RequestOption,

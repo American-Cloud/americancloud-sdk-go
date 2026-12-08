@@ -22,10 +22,12 @@ type GetStatusDatabaseOperationsRequest struct {
 }
 
 func (g *GetStatusDatabaseOperationsRequest) require(field *big.Int) {
-	if g.explicitFields == nil {
-		g.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if g.explicitFields != nil {
+		next.Set(g.explicitFields)
 	}
-	g.explicitFields.Or(g.explicitFields, field)
+	next.Or(next, field)
+	g.explicitFields = next
 }
 
 // SetCorrelationID sets the CorrelationID field and marks it as non-optional;
@@ -52,10 +54,12 @@ func (o *OperationStatusResponseDto) GetExtraProperties() map[string]interface{}
 }
 
 func (o *OperationStatusResponseDto) require(field *big.Int) {
-	if o.explicitFields == nil {
-		o.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
 	}
-	o.explicitFields.Or(o.explicitFields, field)
+	next.Or(next, field)
+	o.explicitFields = next
 }
 
 func (o *OperationStatusResponseDto) UnmarshalJSON(data []byte) error {

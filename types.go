@@ -90,10 +90,12 @@ func (a *APIErrorDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (a *APIErrorDto) require(field *big.Int) {
-	if a.explicitFields == nil {
-		a.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if a.explicitFields != nil {
+		next.Set(a.explicitFields)
 	}
-	a.explicitFields.Or(a.explicitFields, field)
+	next.Or(next, field)
+	a.explicitFields = next
 }
 
 // SetStatusCode sets the StatusCode field and marks it as non-optional;
@@ -260,10 +262,12 @@ func (b *BackupRepoDeleteResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (b *BackupRepoDeleteResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupRepoDeleteResponseDto) UnmarshalJSON(data []byte) error {
@@ -325,10 +329,12 @@ func (b *BackupRepoSetupResponseDto) GetExtraProperties() map[string]interface{}
 }
 
 func (b *BackupRepoSetupResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupRepoSetupResponseDto) UnmarshalJSON(data []byte) error {
@@ -390,10 +396,12 @@ func (b *BackupRepoUpdateResponseDto) GetExtraProperties() map[string]interface{
 }
 
 func (b *BackupRepoUpdateResponseDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 func (b *BackupRepoUpdateResponseDto) UnmarshalJSON(data []byte) error {
@@ -478,10 +486,12 @@ func (b *BlockingSnapshotDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (b *BlockingSnapshotDto) require(field *big.Int) {
-	if b.explicitFields == nil {
-		b.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
 	}
-	b.explicitFields.Or(b.explicitFields, field)
+	next.Or(next, field)
+	b.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -600,10 +610,12 @@ func (c *CostBreakdownDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CostBreakdownDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetBase sets the Base field and marks it as non-optional;
@@ -736,10 +748,12 @@ func (c *CostEstimateResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (c *CostEstimateResponseDto) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
 	}
-	c.explicitFields.Or(c.explicitFields, field)
+	next.Or(next, field)
+	c.explicitFields = next
 }
 
 // SetEstimates sets the Estimates field and marks it as non-optional;
@@ -862,10 +876,12 @@ func (d *DiscountAppliedDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DiscountAppliedDto) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 // SetName sets the Name field and marks it as non-optional;
@@ -971,10 +987,12 @@ func (e *EstimatesDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (e *EstimatesDto) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
 	}
-	e.explicitFields.Or(e.explicitFields, field)
+	next.Or(next, field)
+	e.explicitFields = next
 }
 
 // SetHourly sets the Hourly field and marks it as non-optional;
@@ -1073,10 +1091,12 @@ func (m *MeteredRateDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (m *MeteredRateDto) require(field *big.Int) {
-	if m.explicitFields == nil {
-		m.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
 	}
-	m.explicitFields.Or(m.explicitFields, field)
+	next.Or(next, field)
+	m.explicitFields = next
 }
 
 // SetRatePerGbMonth sets the RatePerGbMonth field and marks it as non-optional;
@@ -1165,10 +1185,12 @@ func (p *PaginatedResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (p *PaginatedResponseDto) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetTotal sets the Total field and marks it as non-optional;
@@ -1260,10 +1282,12 @@ func (p *ProratedEstimateDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (p *ProratedEstimateDto) require(field *big.Int) {
-	if p.explicitFields == nil {
-		p.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
 	}
-	p.explicitFields.Or(p.explicitFields, field)
+	next.Or(next, field)
+	p.explicitFields = next
 }
 
 // SetDaysRemaining sets the DaysRemaining field and marks it as non-optional;
@@ -1333,6 +1357,11 @@ var (
 	snapshotResponseDtoFieldCreatedAt = big.NewInt(1 << 7)
 	snapshotResponseDtoFieldVmId      = big.NewInt(1 << 8)
 )
+
+// snapshotResponseDtoNullableFields maps the wire names of SnapshotResponseDto's nullable fields (required or optional) to their field bits.
+var snapshotResponseDtoNullableFields = map[string]*big.Int{
+	"vmId": snapshotResponseDtoFieldVmId,
+}
 
 type SnapshotResponseDto struct {
 	// Unique identifier of the snapshot
@@ -1432,10 +1461,12 @@ func (s *SnapshotResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (s *SnapshotResponseDto) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
 	}
-	s.explicitFields.Or(s.explicitFields, field)
+	next.Or(next, field)
+	s.explicitFields = next
 }
 
 // SetID sets the ID field and marks it as non-optional;
@@ -1519,6 +1550,13 @@ func (s *SnapshotResponseDto) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, snapshotResponseDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
 	s.rawJSON = json.RawMessage(data)
 	return nil
 }
@@ -1614,10 +1652,12 @@ func (v *ValidationErrorItemDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (v *ValidationErrorItemDto) require(field *big.Int) {
-	if v.explicitFields == nil {
-		v.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
 	}
-	v.explicitFields.Or(v.explicitFields, field)
+	next.Or(next, field)
+	v.explicitFields = next
 }
 
 // SetField sets the Field field and marks it as non-optional;

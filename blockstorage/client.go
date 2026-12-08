@@ -39,6 +39,14 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns block storage volumes for the authenticated account. Optionally filter by virtual machine.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListBlockStorageRequest{}
+//	_, err := client.BlockStorage.ListBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.ListBlockStorageRequest,
@@ -56,6 +64,18 @@ func (c *Client) ListBlockStorage(
 }
 
 // Creates a new block storage volume. To preview pricing without creating anything, use POST /storage/block-storage/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVolumeDto{
+//	    Name: "my-block-storage",
+//	    SizeGb: 100,
+//	    Region: "us-west-0",
+//	}
+//	_, err := client.BlockStorage.CreateBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVolumeDto,
@@ -73,6 +93,16 @@ func (c *Client) CreateBlockStorage(
 }
 
 // Returns details of a specific block storage volume
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetBlockStorageRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.BlockStorage.GetBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.GetBlockStorageRequest,
@@ -90,6 +120,16 @@ func (c *Client) GetBlockStorage(
 }
 
 // Deletes a block storage volume. This operation cannot be undone. Delete any snapshots of the volume before you delete the volume.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteBlockStorageRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.BlockStorage.DeleteBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteBlockStorageRequest,
@@ -107,6 +147,18 @@ func (c *Client) DeleteBlockStorage(
 }
 
 // Returns the estimated cost for a volume with the given specs without creating it. Accepts the same body as create.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateVolumeDto{
+//	    Name: "my-block-storage",
+//	    SizeGb: 100,
+//	    Region: "us-west-0",
+//	}
+//	_, err := client.BlockStorage.GetCostEstimateBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateVolumeDto,
@@ -124,6 +176,17 @@ func (c *Client) GetCostEstimateBlockStorage(
 }
 
 // Attaches a volume to a specified virtual machine
+//
+// Example:
+//
+//	request := &americancloudsdkgo.AttachVolumeDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    VmId: "f8d7e91c-f24d-4c21-b75e-4c7c5389c305",
+//	}
+//	_, err := client.BlockStorage.AttachBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) AttachBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.AttachVolumeDto,
@@ -141,6 +204,16 @@ func (c *Client) AttachBlockStorage(
 }
 
 // Detaches a volume from its currently attached virtual machine
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DetachBlockStorageRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.BlockStorage.DetachBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DetachBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.DetachBlockStorageRequest,
@@ -158,6 +231,17 @@ func (c *Client) DetachBlockStorage(
 }
 
 // Increases the size of a block storage volume. The new size must be larger than the current size.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ResizeVolumeDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    SizeGb: 200,
+//	}
+//	_, err := client.BlockStorage.ResizeBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ResizeBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.ResizeVolumeDto,
@@ -175,6 +259,16 @@ func (c *Client) ResizeBlockStorage(
 }
 
 // Returns all snapshots for the specified volume.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListSnapshotsBlockStorageRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.BlockStorage.ListSnapshotsBlockStorage(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListSnapshotsBlockStorage(
 	ctx context.Context,
 	request *americancloudsdkgo.ListSnapshotsBlockStorageRequest,

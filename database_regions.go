@@ -26,10 +26,12 @@ func (d *DbaasRegionsResponseDto) GetExtraProperties() map[string]interface{} {
 }
 
 func (d *DbaasRegionsResponseDto) require(field *big.Int) {
-	if d.explicitFields == nil {
-		d.explicitFields = big.NewInt(0)
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
 	}
-	d.explicitFields.Or(d.explicitFields, field)
+	next.Or(next, field)
+	d.explicitFields = next
 }
 
 func (d *DbaasRegionsResponseDto) UnmarshalJSON(data []byte) error {

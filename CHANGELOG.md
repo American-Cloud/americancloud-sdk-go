@@ -8,6 +8,50 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-08
+
+Tracks API 1.9.0 through 1.10.1. No method or type is removed or renamed.
+
+### Added
+
+- `Vms.CreateVms`, `Vms.ScaleVms`, `BlockStorage.CreateBlockStorage` and
+  `PublicIps.ReservePublicIps` return `*ConflictError` for a new documented
+  case. The API answers `409` with `code` `resource_limit_reached` when the
+  request does not fit the resource limit of your account. The same request
+  gets the same answer, so do not send it again. Contact support to raise the
+  limit, or remove resources that the account no longer uses. Match on `code`,
+  not on the message.
+- `GetBody()` on each typed error (`BadRequestError`, `UnauthorizedError`,
+  `ForbiddenError`, `NotFoundError`, `ConflictError`, `InternalServerError`,
+  `GatewayTimeoutError`): the `*APIErrorDto` body. It is safe to call on a nil
+  error.
+- `Ptr`: a generic helper that returns a pointer to a value.
+- The doc comment of each client method holds an example call.
+
+### Changed
+
+**Client behaviour.**
+
+- A response that fully arrived before the context ended is returned. Before,
+  the call returned the context error.
+- The wait between two attempts of a retry stops when the context is cancelled
+  or its deadline passes.
+
+**API answers that are different in these versions.** These need no SDK code
+change.
+
+- `Vms.CreateVms` and `Kubernetes.CreateClusterKubernetes` answer `400` with
+  `code` `network_not_found` for a network that is not in your account or is
+  in a different region. Before, the answer was a `500`.
+- `PublicIps.ListByVpcPublicIps` and
+  `PublicIps.ListByIsolatedNetworkPublicIps` answer `404` for a VPC or a
+  network that does not exist in your account.
+- `EgressRules.CreateEgressRules` and `EgressRules.UpdateEgressRules` answer
+  `409` with `code` `egress_rule_overlap` when the rule conflicts with a
+  different rule of the network.
+- `Kubernetes.UpgradeClusterKubernetes` answers `400` when the cluster is not
+  running, or when the version is not a valid upgrade.
+
 ## [1.8.0] - 2026-11-10
 
 Tracks API 1.8.0.
@@ -362,7 +406,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.10.1
 [1.8.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.8.0
 [1.7.2]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.7.2
 [1.7.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.7.0

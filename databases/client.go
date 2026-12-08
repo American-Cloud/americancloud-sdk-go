@@ -39,6 +39,14 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all database clusters for the authenticated account.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListDatabasesRequest{}
+//	_, err := client.Databases.ListDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.ListDatabasesRequest,
@@ -56,6 +64,19 @@ func (c *Client) ListDatabases(
 }
 
 // Creates a new managed database cluster for the authenticated account.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateDatabaseClusterDto{
+//	    DbClusterName: "production-db",
+//	    RegionID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Tier: "standard",
+//	    AvailabilityType: americancloudsdkgo.CreateDatabaseClusterDtoAvailabilityTypeSingleNode,
+//	}
+//	_, err := client.Databases.CreateDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateDatabaseClusterDto,
@@ -73,6 +94,16 @@ func (c *Client) CreateDatabases(
 }
 
 // Returns the estimated monthly cost for deploying a database. If user_cluster_id is provided, calculates the marginal cost on an existing cluster.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetCostEstimateDatabasesRequest{
+//	    OfferingID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.GetCostEstimateDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.GetCostEstimateDatabasesRequest,
@@ -89,6 +120,15 @@ func (c *Client) GetCostEstimateDatabases(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.GetDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.GetDatabasesRequest,
@@ -106,6 +146,16 @@ func (c *Client) GetDatabases(
 }
 
 // Permanently deletes a database cluster. This operation cannot be undone.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.DeleteDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteDatabasesRequest,
@@ -122,6 +172,15 @@ func (c *Client) DeleteDatabases(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetStatusDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.GetStatusDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetStatusDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.GetStatusDatabasesRequest,
@@ -139,6 +198,17 @@ func (c *Client) GetStatusDatabases(
 }
 
 // Returns connection details for the database cluster. Requires the database manage permission.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetConnectionDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    IncludePassword: "includePassword",
+//	}
+//	_, err := client.Databases.GetConnectionDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetConnectionDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.GetConnectionDatabasesRequest,
@@ -155,6 +225,15 @@ func (c *Client) GetConnectionDatabases(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetOperationsDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.GetOperationsDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetOperationsDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.GetOperationsDatabasesRequest,
@@ -171,6 +250,15 @@ func (c *Client) GetOperationsDatabases(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.StartDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.StartDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) StartDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.StartDatabasesRequest,
@@ -187,6 +275,15 @@ func (c *Client) StartDatabases(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.StopDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.StopDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) StopDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.StopDatabasesRequest,
@@ -204,6 +301,17 @@ func (c *Client) StopDatabases(
 }
 
 // Changes the database cluster to a different offering or storage size.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ResizeDatabaseClusterDto{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    OfferingID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Databases.ResizeDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ResizeDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.ResizeDatabaseClusterDto,
@@ -220,6 +328,16 @@ func (c *Client) ResizeDatabases(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ModifyLoadBalancerRequestDto{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Type: americancloudsdkgo.ModifyLoadBalancerDatabasesRequestTypePublic,
+//	}
+//	err := client.Databases.ModifyLoadBalancerDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ModifyLoadBalancerDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.ModifyLoadBalancerRequestDto,
@@ -236,6 +354,16 @@ func (c *Client) ModifyLoadBalancerDatabases(
 	return nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteLoadBalancerDatabasesRequest{
+//	    ClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Type: americancloudsdkgo.DeleteLoadBalancerDatabasesRequestTypePublic,
+//	}
+//	err := client.Databases.DeleteLoadBalancerDatabases(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteLoadBalancerDatabases(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteLoadBalancerDatabasesRequest,

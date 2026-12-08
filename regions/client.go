@@ -38,6 +38,13 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListRegionsRequest{}
+//	_, err := client.Regions.ListRegions(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListRegions(
 	ctx context.Context,
 	request *americancloudsdkgo.ListRegionsRequest,
@@ -54,6 +61,15 @@ func (c *Client) ListRegions(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetRegionsRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Regions.GetRegions(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetRegions(
 	ctx context.Context,
 	request *americancloudsdkgo.GetRegionsRequest,
@@ -70,6 +86,15 @@ func (c *Client) GetRegions(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetByLabelRegionsRequest{
+//	    Label: "sjc0",
+//	}
+//	_, err := client.Regions.GetByLabelRegions(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetByLabelRegions(
 	ctx context.Context,
 	request *americancloudsdkgo.GetByLabelRegionsRequest,

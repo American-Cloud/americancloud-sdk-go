@@ -39,6 +39,18 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all available versions. If current_version is provided, returns only versions that are valid upgrade targets (higher version, max one minor version jump).
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListVersionsKubernetesRequest{
+//	    CurrentVersion: americancloudsdkgo.String(
+//	        "1.28.4",
+//	    ),
+//	}
+//	_, err := client.Kubernetes.ListVersionsKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListVersionsKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.ListVersionsKubernetesRequest,
@@ -55,6 +67,13 @@ func (c *Client) ListVersionsKubernetes(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListPackagesKubernetesRequest{}
+//	_, err := client.Kubernetes.ListPackagesKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListPackagesKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.ListPackagesKubernetesRequest,
@@ -71,6 +90,13 @@ func (c *Client) ListPackagesKubernetes(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListClustersKubernetesRequest{}
+//	_, err := client.Kubernetes.ListClustersKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListClustersKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.ListClustersKubernetesRequest,
@@ -88,6 +114,19 @@ func (c *Client) ListClustersKubernetes(
 }
 
 // Returns cluster details. Set details=true to include node instances and attached storage volumes.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetClusterKubernetesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Details: americancloudsdkgo.Bool(
+//	        false,
+//	    ),
+//	}
+//	_, err := client.Kubernetes.GetClusterKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetClusterKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.GetClusterKubernetesRequest,
@@ -104,6 +143,15 @@ func (c *Client) GetClusterKubernetes(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteClusterKubernetesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.Kubernetes.DeleteClusterKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteClusterKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteClusterKubernetesRequest,
@@ -121,6 +169,23 @@ func (c *Client) DeleteClusterKubernetes(
 }
 
 // Creates a new Kubernetes cluster for the authenticated account. To preview pricing without creating anything, use POST /kubernetes/cost-estimate.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateKubernetesClusterRequest{
+//	    Name: "my-cluster",
+//	    Package: americancloudsdkgo.String(
+//	        "basic",
+//	    ),
+//	    Region: "us-west-0",
+//	    Version: "1.28.4",
+//	    ControlNodes: 1,
+//	    WorkerNodes: 3,
+//	}
+//	_, err := client.Kubernetes.CreateClusterKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateClusterKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateKubernetesClusterRequest,
@@ -138,6 +203,23 @@ func (c *Client) CreateClusterKubernetes(
 }
 
 // Returns the estimated cost for a cluster with the given configuration without creating it. Accepts the same body as create.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateKubernetesClusterRequest{
+//	    Name: "my-cluster",
+//	    Package: americancloudsdkgo.String(
+//	        "basic",
+//	    ),
+//	    Region: "us-west-0",
+//	    Version: "1.28.4",
+//	    ControlNodes: 1,
+//	    WorkerNodes: 3,
+//	}
+//	_, err := client.Kubernetes.GetCostEstimateKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetCostEstimateKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.CreateKubernetesClusterRequest,
@@ -155,6 +237,17 @@ func (c *Client) GetCostEstimateKubernetes(
 }
 
 // Start or stop a Kubernetes cluster
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ClusterPowerKubernetesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Action: americancloudsdkgo.ClusterPowerKubernetesRequestActionStart,
+//	}
+//	err := client.Kubernetes.ClusterPowerKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ClusterPowerKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.ClusterPowerKubernetesRequest,
@@ -172,6 +265,16 @@ func (c *Client) ClusterPowerKubernetes(
 }
 
 // Returns the kubeconfig file content for connecting to the cluster. The kubeconfig grants full access to the cluster, so this requires Kubernetes manage access (a read-write API key).
+//
+// Example:
+//
+//	request := &americancloudsdkgo.GetClusterConfigKubernetesRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.Kubernetes.GetClusterConfigKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetClusterConfigKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.GetClusterConfigKubernetesRequest,
@@ -189,6 +292,16 @@ func (c *Client) GetClusterConfigKubernetes(
 }
 
 // Scale worker nodes, or enable/disable autoscaling with min/max bounds. At least one parameter must be provided.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ScaleKubernetesClusterRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.Kubernetes.ScaleClusterKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ScaleClusterKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.ScaleKubernetesClusterRequest,
@@ -206,6 +319,17 @@ func (c *Client) ScaleClusterKubernetes(
 }
 
 // Upgrade to a newer Kubernetes version. Use GET /versions to list available versions.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.UpgradeKubernetesClusterRequest{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Version: "1.29.0",
+//	}
+//	err := client.Kubernetes.UpgradeClusterKubernetes(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpgradeClusterKubernetes(
 	ctx context.Context,
 	request *americancloudsdkgo.UpgradeKubernetesClusterRequest,

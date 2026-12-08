@@ -39,6 +39,14 @@ func NewClient(options *core.RequestOptions) *Client {
 }
 
 // Returns all infrastructure clusters for the authenticated account with their associated database clusters.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.ListDatabaseInfrastructureRequest{}
+//	_, err := client.DatabaseInfrastructure.ListDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.ListDatabaseInfrastructureRequest,
@@ -55,6 +63,15 @@ func (c *Client) ListDatabaseInfrastructure(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetDatabaseInfrastructureRequest{
+//	    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	err := client.DatabaseInfrastructure.GetDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.GetDatabaseInfrastructureRequest,
@@ -71,6 +88,15 @@ func (c *Client) GetDatabaseInfrastructure(
 	return nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.ListBackupReposDatabaseInfrastructureRequest{
+//	    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	}
+//	_, err := client.DatabaseInfrastructure.ListBackupReposDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListBackupReposDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.ListBackupReposDatabaseInfrastructureRequest,
@@ -87,6 +113,20 @@ func (c *Client) ListBackupReposDatabaseInfrastructure(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.SetupBackupRepoRequestDto{
+//	    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    RepoName: "primary-backup-repo",
+//	    Bucket: "my-storage-bucket",
+//	    Endpoint: "s3.example.com",
+//	    AccessKeyID: "AKIAIOSFODNN7EXAMPLE",
+//	    AccessKeySecret: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+//	}
+//	_, err := client.DatabaseInfrastructure.CreateBackupRepoDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateBackupRepoDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.SetupBackupRepoRequestDto,
@@ -103,6 +143,20 @@ func (c *Client) CreateBackupRepoDatabaseInfrastructure(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.UpdateBackupRepoRequestDto{
+//	    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    RepoName: "primary-backup-repo",
+//	    Bucket: "my-storage-bucket",
+//	    Endpoint: "s3.example.com",
+//	    AccessKeyID: "AKIAIOSFODNN7EXAMPLE",
+//	    AccessKeySecret: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+//	}
+//	_, err := client.DatabaseInfrastructure.UpdateBackupRepoDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) UpdateBackupRepoDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.UpdateBackupRepoRequestDto,
@@ -119,6 +173,16 @@ func (c *Client) UpdateBackupRepoDatabaseInfrastructure(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.GetBackupRepoDatabaseInfrastructureRequest{
+//	    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    RepoName: "primary-backup-repo",
+//	}
+//	_, err := client.DatabaseInfrastructure.GetBackupRepoDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) GetBackupRepoDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.GetBackupRepoDatabaseInfrastructureRequest,
@@ -135,6 +199,16 @@ func (c *Client) GetBackupRepoDatabaseInfrastructure(
 	return response.Body, nil
 }
 
+// Example:
+//
+//	request := &americancloudsdkgo.DeleteBackupRepoDatabaseInfrastructureRequest{
+//	    UserClusterID: "123e4567-e89b-12d3-a456-426614174000",
+//	    RepoName: "primary-backup-repo",
+//	}
+//	_, err := client.DatabaseInfrastructure.DeleteBackupRepoDatabaseInfrastructure(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteBackupRepoDatabaseInfrastructure(
 	ctx context.Context,
 	request *americancloudsdkgo.DeleteBackupRepoDatabaseInfrastructureRequest,
