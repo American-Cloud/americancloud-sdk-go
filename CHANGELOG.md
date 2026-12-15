@@ -8,6 +8,34 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-15
+
+Tracks API 1.11.0. No method or type is removed or renamed.
+
+### Added
+
+- `Snapshots.CreateSnapshotVM`: creates a VM from a root disk snapshot
+  (`POST /storage/snapshots/{id}/create-vm`). The request takes `name`,
+  `vmPackage`, `vmSpecs` and `subscriptionPeriod`, and optionally `network`,
+  `tags`, `keypairs` and `userdata`. The VM is made in the region of the
+  snapshot, with the image of the snapshot's source VM. The answer is the
+  same VM object that `Vms.CreateVms` returns, with the status `creating`:
+  poll `Vms.GetVms` until the VM runs. It returns `*NotFoundError` when the
+  snapshot is not found, `*BadRequestError` for a data disk snapshot or a `rootDiskGb`
+  below the snapshot size, and `*ConflictError` when the snapshot is not
+  available, its image cannot be found, or the request does not fit the
+  resource limit of your account.
+
+### Changed
+
+- `Vms.CreateVms`, `Vms.GetCostEstimateVms` and `Vms.ScaleVms`: the API answers `400`
+  when the vCPU, the memory or the root disk is outside the range of the VM
+  package, and the message names the field and the range. `vcpu`,
+  `memoryMb` and `rootDiskGb` must be whole numbers of 1 or more. A scale
+  checks only the values that it changes. The types in the SDK do not change.
+- `Vms.DeleteVms`: the API also answers `409` while the VM is still being
+  created. Send the delete again after a few minutes.
+
 ## [1.10.1] - 2026-12-08
 
 Tracks API 1.9.0 through 1.10.1. No method or type is removed or renamed.
@@ -406,7 +434,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.10.1...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.0
 [1.10.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.10.1
 [1.8.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.8.0
 [1.7.2]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.7.2

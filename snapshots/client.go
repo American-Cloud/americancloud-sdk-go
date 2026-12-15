@@ -201,3 +201,38 @@ func (c *Client) RevertSnapshots(
 	}
 	return response.Body, nil
 }
+
+// Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.CreateSnapshotVMDto{
+//	    ID: "123e4567-e89b-12d3-a456-426614174000",
+//	    Name: "restored-vm",
+//	    VMPackage: "standard-custom",
+//	    VMSpecs: &americancloudsdkgo.VMSpecsDto{
+//	        Vcpu: 2,
+//	        MemoryMb: 2048,
+//	        RootDiskGb: 50,
+//	    },
+//	    SubscriptionPeriod: americancloudsdkgo.CreateSnapshotVMDtoSubscriptionPeriodHourly,
+//	}
+//	_, err := client.Snapshots.CreateSnapshotVM(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) CreateSnapshotVM(
+	ctx context.Context,
+	request *americancloudsdkgo.CreateSnapshotVMDto,
+	opts ...option.RequestOption,
+) (*americancloudsdkgo.CreateVMResponseDto, error) {
+	response, err := c.WithRawResponse.CreateSnapshotVM(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}

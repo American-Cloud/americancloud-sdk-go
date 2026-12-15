@@ -301,3 +301,50 @@ func (r *RawClient) RevertSnapshots(
 		Body:       response,
 	}, nil
 }
+
+func (r *RawClient) CreateSnapshotVM(
+	ctx context.Context,
+	request *americancloudsdkgo.CreateSnapshotVMDto,
+	opts ...option.RequestOption,
+) (*core.Response[*americancloudsdkgo.CreateVMResponseDto], error) {
+	options := core.NewRequestOptions(opts...)
+	baseURL := internal.ResolveBaseURL(
+		options.BaseURL,
+		r.baseURL,
+		"https://api.americancloud.com",
+	)
+	endpointURL := internal.EncodeURL(
+		baseURL+"/api/v1/storage/snapshots/%v/create-vm",
+		request.ID,
+	)
+	headers := internal.MergeHeaders(
+		r.options.ToHeader(),
+		options.ToHeader(),
+	)
+	headers.Add("Content-Type", "application/json")
+	var response *americancloudsdkgo.CreateVMResponseDto
+	raw, err := r.caller.Call(
+		ctx,
+		&internal.CallParams{
+			URL:             endpointURL,
+			Method:          http.MethodPost,
+			Headers:         headers,
+			MaxAttempts:     options.MaxAttempts,
+			DisableRetries:  options.DisableRetries,
+			BodyProperties:  options.BodyProperties,
+			QueryParameters: options.QueryParameters,
+			Client:          options.HTTPClient,
+			Request:         request,
+			Response:        &response,
+			ErrorDecoder:    internal.NewErrorDecoder(americancloudsdkgo.ErrorCodes),
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &core.Response[*americancloudsdkgo.CreateVMResponseDto]{
+		StatusCode: raw.StatusCode,
+		Header:     raw.Header,
+		Body:       response,
+	}, nil
+}

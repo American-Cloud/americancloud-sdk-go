@@ -827,6 +827,442 @@ func (c *CostEstimateResponseDto) String() string {
 }
 
 var (
+	createVMResponseDtoFieldID                 = big.NewInt(1 << 0)
+	createVMResponseDtoFieldName               = big.NewInt(1 << 1)
+	createVMResponseDtoFieldStatus             = big.NewInt(1 << 2)
+	createVMResponseDtoFieldRegion             = big.NewInt(1 << 3)
+	createVMResponseDtoFieldVMPackage          = big.NewInt(1 << 4)
+	createVMResponseDtoFieldCPU                = big.NewInt(1 << 5)
+	createVMResponseDtoFieldMemoryMb           = big.NewInt(1 << 6)
+	createVMResponseDtoFieldRootDiskGb         = big.NewInt(1 << 7)
+	createVMResponseDtoFieldTags               = big.NewInt(1 << 8)
+	createVMResponseDtoFieldSubscriptionPeriod = big.NewInt(1 << 9)
+	createVMResponseDtoFieldImage              = big.NewInt(1 << 10)
+	createVMResponseDtoFieldImageDisplayName   = big.NewInt(1 << 11)
+	createVMResponseDtoFieldIPAddress          = big.NewInt(1 << 12)
+	createVMResponseDtoFieldNetworkName        = big.NewInt(1 << 13)
+	createVMResponseDtoFieldNetworkID          = big.NewInt(1 << 14)
+	createVMResponseDtoFieldRootVolumeID       = big.NewInt(1 << 15)
+	createVMResponseDtoFieldCreatedAt          = big.NewInt(1 << 16)
+	createVMResponseDtoFieldVersionStartedAt   = big.NewInt(1 << 17)
+	createVMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 18)
+	createVMResponseDtoFieldPasswordMessage    = big.NewInt(1 << 19)
+)
+
+// createVMResponseDtoNullableFields maps the wire names of CreateVMResponseDto's nullable fields (required or optional) to their field bits.
+var createVMResponseDtoNullableFields = map[string]*big.Int{
+	"networkName":  createVMResponseDtoFieldNetworkName,
+	"networkId":    createVMResponseDtoFieldNetworkID,
+	"rootVolumeId": createVMResponseDtoFieldRootVolumeID,
+}
+
+type CreateVMResponseDto struct {
+	// Unique identifier for this virtual machine.
+	ID string `json:"id" url:"id"`
+	// Human-readable name for the VM. Shown in dashboards and CLI output.
+	Name string `json:"name" url:"name"`
+	// Current lifecycle state of the VM. Observed values include CREATING, STARTING, CREATED, STARTED, STOPPING, STOPPED, and DESTROYED. Treat this as an open set — new states may be introduced over time.
+	Status string `json:"status" url:"status"`
+	// Region the VM is provisioned in. References a region label from /v1/compute/regions.
+	Region string `json:"region" url:"region"`
+	// Package label identifying the CPU/memory/disk preset this VM uses.
+	VMPackage *string `json:"vmPackage,omitempty" url:"vmPackage,omitempty"`
+	// Number of virtual CPUs allocated to the VM.
+	CPU int `json:"cpu" url:"cpu"`
+	// Memory allocated to the VM, in megabytes.
+	MemoryMb int `json:"memoryMb" url:"memoryMb"`
+	// Root disk size, in gigabytes.
+	RootDiskGb int `json:"rootDiskGb" url:"rootDiskGb"`
+	// Tags assigned to this VM for grouping and filtering.
+	Tags []string `json:"tags,omitempty" url:"tags,omitempty"`
+	// Billing cadence applied to this VM.
+	SubscriptionPeriod string `json:"subscriptionPeriod" url:"subscriptionPeriod"`
+	// Image label the VM was provisioned from. References /v1/compute/images.
+	Image string `json:"image" url:"image"`
+	// Friendly name of the source image.
+	ImageDisplayName *string `json:"imageDisplayName,omitempty" url:"imageDisplayName,omitempty"`
+	// Primary IP address assigned to the VM on its network.
+	IPAddress string `json:"ipAddress" url:"ipAddress"`
+	// Name of the network or VPC tier this VM is attached to. Null while the VM is still provisioning.
+	NetworkName *string `json:"networkName,omitempty" url:"networkName,omitempty"`
+	// Identifier of the network or VPC tier this VM is attached to. Null while the VM is still provisioning.
+	NetworkID *string `json:"networkId,omitempty" url:"networkId,omitempty"`
+	// Identifier of the VM root volume. Null while the VM is still provisioning.
+	RootVolumeID *string `json:"rootVolumeId,omitempty" url:"rootVolumeId,omitempty"`
+	// When the VM was first provisioned.
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	// When the current billing version started (set when the VM is scaled or its disk is resized). Only present if the VM has been modified since creation.
+	VersionStartedAt *time.Time `json:"versionStartedAt,omitempty" url:"versionStartedAt,omitempty"`
+	// Source marketplace app, when the VM was deployed from one. Absent for OS-only deploys.
+	MarketplaceApp *MarketplaceAppDto `json:"marketplaceApp,omitempty" url:"marketplaceApp,omitempty"`
+	// Human-readable note explaining how the initial VM password will be delivered.
+	PasswordMessage string `json:"passwordMessage" url:"passwordMessage"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateVMResponseDto) GetID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ID
+}
+
+func (c *CreateVMResponseDto) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *CreateVMResponseDto) GetStatus() string {
+	if c == nil {
+		return ""
+	}
+	return c.Status
+}
+
+func (c *CreateVMResponseDto) GetRegion() string {
+	if c == nil {
+		return ""
+	}
+	return c.Region
+}
+
+func (c *CreateVMResponseDto) GetVMPackage() *string {
+	if c == nil {
+		return nil
+	}
+	return c.VMPackage
+}
+
+func (c *CreateVMResponseDto) GetCPU() int {
+	if c == nil {
+		return 0
+	}
+	return c.CPU
+}
+
+func (c *CreateVMResponseDto) GetMemoryMb() int {
+	if c == nil {
+		return 0
+	}
+	return c.MemoryMb
+}
+
+func (c *CreateVMResponseDto) GetRootDiskGb() int {
+	if c == nil {
+		return 0
+	}
+	return c.RootDiskGb
+}
+
+func (c *CreateVMResponseDto) GetTags() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Tags
+}
+
+func (c *CreateVMResponseDto) GetSubscriptionPeriod() string {
+	if c == nil {
+		return ""
+	}
+	return c.SubscriptionPeriod
+}
+
+func (c *CreateVMResponseDto) GetImage() string {
+	if c == nil {
+		return ""
+	}
+	return c.Image
+}
+
+func (c *CreateVMResponseDto) GetImageDisplayName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ImageDisplayName
+}
+
+func (c *CreateVMResponseDto) GetIPAddress() string {
+	if c == nil {
+		return ""
+	}
+	return c.IPAddress
+}
+
+func (c *CreateVMResponseDto) GetNetworkName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.NetworkName
+}
+
+func (c *CreateVMResponseDto) GetNetworkID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.NetworkID
+}
+
+func (c *CreateVMResponseDto) GetRootVolumeID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.RootVolumeID
+}
+
+func (c *CreateVMResponseDto) GetCreatedAt() time.Time {
+	if c == nil {
+		return time.Time{}
+	}
+	return c.CreatedAt
+}
+
+func (c *CreateVMResponseDto) GetVersionStartedAt() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.VersionStartedAt
+}
+
+func (c *CreateVMResponseDto) GetMarketplaceApp() *MarketplaceAppDto {
+	if c == nil {
+		return nil
+	}
+	return c.MarketplaceApp
+}
+
+func (c *CreateVMResponseDto) GetPasswordMessage() string {
+	if c == nil {
+		return ""
+	}
+	return c.PasswordMessage
+}
+
+func (c *CreateVMResponseDto) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateVMResponseDto) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetID(id string) {
+	c.ID = id
+	c.require(createVMResponseDtoFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetName(name string) {
+	c.Name = name
+	c.require(createVMResponseDtoFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetStatus(status string) {
+	c.Status = status
+	c.require(createVMResponseDtoFieldStatus)
+}
+
+// SetRegion sets the Region field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetRegion(region string) {
+	c.Region = region
+	c.require(createVMResponseDtoFieldRegion)
+}
+
+// SetVMPackage sets the VMPackage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetVMPackage(vmPackage *string) {
+	c.VMPackage = vmPackage
+	c.require(createVMResponseDtoFieldVMPackage)
+}
+
+// SetCPU sets the CPU field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetCPU(cpu int) {
+	c.CPU = cpu
+	c.require(createVMResponseDtoFieldCPU)
+}
+
+// SetMemoryMb sets the MemoryMb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetMemoryMb(memoryMb int) {
+	c.MemoryMb = memoryMb
+	c.require(createVMResponseDtoFieldMemoryMb)
+}
+
+// SetRootDiskGb sets the RootDiskGb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetRootDiskGb(rootDiskGb int) {
+	c.RootDiskGb = rootDiskGb
+	c.require(createVMResponseDtoFieldRootDiskGb)
+}
+
+// SetTags sets the Tags field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetTags(tags []string) {
+	c.Tags = tags
+	c.require(createVMResponseDtoFieldTags)
+}
+
+// SetSubscriptionPeriod sets the SubscriptionPeriod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetSubscriptionPeriod(subscriptionPeriod string) {
+	c.SubscriptionPeriod = subscriptionPeriod
+	c.require(createVMResponseDtoFieldSubscriptionPeriod)
+}
+
+// SetImage sets the Image field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetImage(image string) {
+	c.Image = image
+	c.require(createVMResponseDtoFieldImage)
+}
+
+// SetImageDisplayName sets the ImageDisplayName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetImageDisplayName(imageDisplayName *string) {
+	c.ImageDisplayName = imageDisplayName
+	c.require(createVMResponseDtoFieldImageDisplayName)
+}
+
+// SetIPAddress sets the IPAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetIPAddress(ipAddress string) {
+	c.IPAddress = ipAddress
+	c.require(createVMResponseDtoFieldIPAddress)
+}
+
+// SetNetworkName sets the NetworkName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetNetworkName(networkName *string) {
+	c.NetworkName = networkName
+	c.require(createVMResponseDtoFieldNetworkName)
+}
+
+// SetNetworkID sets the NetworkID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetNetworkID(networkID *string) {
+	c.NetworkID = networkID
+	c.require(createVMResponseDtoFieldNetworkID)
+}
+
+// SetRootVolumeID sets the RootVolumeID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetRootVolumeID(rootVolumeID *string) {
+	c.RootVolumeID = rootVolumeID
+	c.require(createVMResponseDtoFieldRootVolumeID)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetCreatedAt(createdAt time.Time) {
+	c.CreatedAt = createdAt
+	c.require(createVMResponseDtoFieldCreatedAt)
+}
+
+// SetVersionStartedAt sets the VersionStartedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetVersionStartedAt(versionStartedAt *time.Time) {
+	c.VersionStartedAt = versionStartedAt
+	c.require(createVMResponseDtoFieldVersionStartedAt)
+}
+
+// SetMarketplaceApp sets the MarketplaceApp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetMarketplaceApp(marketplaceApp *MarketplaceAppDto) {
+	c.MarketplaceApp = marketplaceApp
+	c.require(createVMResponseDtoFieldMarketplaceApp)
+}
+
+// SetPasswordMessage sets the PasswordMessage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetPasswordMessage(passwordMessage string) {
+	c.PasswordMessage = passwordMessage
+	c.require(createVMResponseDtoFieldPasswordMessage)
+}
+
+func (c *CreateVMResponseDto) UnmarshalJSON(data []byte) error {
+	type embed CreateVMResponseDto
+	var unmarshaler = struct {
+		embed
+		CreatedAt        *internal.DateTime `json:"createdAt"`
+		VersionStartedAt *internal.DateTime `json:"versionStartedAt,omitempty"`
+	}{
+		embed: embed(*c),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*c = CreateVMResponseDto(unmarshaler.embed)
+	c.CreatedAt = unmarshaler.CreatedAt.Time()
+	c.VersionStartedAt = unmarshaler.VersionStartedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, createVMResponseDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		c.require(presentFields)
+	}
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateVMResponseDto) MarshalJSON() ([]byte, error) {
+	type embed CreateVMResponseDto
+	var marshaler = struct {
+		embed
+		CreatedAt        *internal.DateTime `json:"createdAt"`
+		VersionStartedAt *internal.DateTime `json:"versionStartedAt,omitempty"`
+	}{
+		embed:            embed(*c),
+		CreatedAt:        internal.NewDateTime(c.CreatedAt),
+		VersionStartedAt: internal.NewOptionalDateTime(c.VersionStartedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateVMResponseDto) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
 	discountAppliedDtoFieldName          = big.NewInt(1 << 0)
 	discountAppliedDtoFieldPercent       = big.NewInt(1 << 1)
 	discountAppliedDtoFieldResourceTypes = big.NewInt(1 << 2)
@@ -1049,6 +1485,139 @@ func (e *EstimatesDto) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	marketplaceAppDtoFieldLabel   = big.NewInt(1 << 0)
+	marketplaceAppDtoFieldName    = big.NewInt(1 << 1)
+	marketplaceAppDtoFieldDocsURL = big.NewInt(1 << 2)
+)
+
+// marketplaceAppDtoNullableFields maps the wire names of MarketplaceAppDto's nullable fields (required or optional) to their field bits.
+var marketplaceAppDtoNullableFields = map[string]*big.Int{
+	"docsUrl": marketplaceAppDtoFieldDocsURL,
+}
+
+type MarketplaceAppDto struct {
+	// Marketplace app slug (URL-safe identifier)
+	Label string `json:"label" url:"label"`
+	// Marketplace app display name
+	Name string `json:"name" url:"name"`
+	// Link to the app's docs page. May be null if not configured.
+	DocsURL *string `json:"docsUrl,omitempty" url:"docsUrl,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *MarketplaceAppDto) GetLabel() string {
+	if m == nil {
+		return ""
+	}
+	return m.Label
+}
+
+func (m *MarketplaceAppDto) GetName() string {
+	if m == nil {
+		return ""
+	}
+	return m.Name
+}
+
+func (m *MarketplaceAppDto) GetDocsURL() *string {
+	if m == nil {
+		return nil
+	}
+	return m.DocsURL
+}
+
+func (m *MarketplaceAppDto) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *MarketplaceAppDto) require(field *big.Int) {
+	next := new(big.Int)
+	if m.explicitFields != nil {
+		next.Set(m.explicitFields)
+	}
+	next.Or(next, field)
+	m.explicitFields = next
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MarketplaceAppDto) SetLabel(label string) {
+	m.Label = label
+	m.require(marketplaceAppDtoFieldLabel)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MarketplaceAppDto) SetName(name string) {
+	m.Name = name
+	m.require(marketplaceAppDtoFieldName)
+}
+
+// SetDocsURL sets the DocsURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *MarketplaceAppDto) SetDocsURL(docsURL *string) {
+	m.DocsURL = docsURL
+	m.require(marketplaceAppDtoFieldDocsURL)
+}
+
+func (m *MarketplaceAppDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler MarketplaceAppDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = MarketplaceAppDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, marketplaceAppDtoNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		m.require(presentFields)
+	}
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *MarketplaceAppDto) MarshalJSON() ([]byte, error) {
+	type embed MarketplaceAppDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *MarketplaceAppDto) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
 }
 
 var (
@@ -1702,6 +2271,127 @@ func (v *ValidationErrorItemDto) MarshalJSON() ([]byte, error) {
 }
 
 func (v *ValidationErrorItemDto) String() string {
+	if v == nil {
+		return "<nil>"
+	}
+	if len(v.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(v.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(v); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", v)
+}
+
+var (
+	vMSpecsDtoFieldVcpu       = big.NewInt(1 << 0)
+	vMSpecsDtoFieldMemoryMb   = big.NewInt(1 << 1)
+	vMSpecsDtoFieldRootDiskGb = big.NewInt(1 << 2)
+)
+
+type VMSpecsDto struct {
+	// Number of virtual CPUs
+	Vcpu float64 `json:"vcpu" url:"vcpu"`
+	// Memory in MB
+	MemoryMb int `json:"memoryMb" url:"memoryMb"`
+	// Root disk size in GB
+	RootDiskGb int `json:"rootDiskGb" url:"rootDiskGb"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (v *VMSpecsDto) GetVcpu() float64 {
+	if v == nil {
+		return 0
+	}
+	return v.Vcpu
+}
+
+func (v *VMSpecsDto) GetMemoryMb() int {
+	if v == nil {
+		return 0
+	}
+	return v.MemoryMb
+}
+
+func (v *VMSpecsDto) GetRootDiskGb() int {
+	if v == nil {
+		return 0
+	}
+	return v.RootDiskGb
+}
+
+func (v *VMSpecsDto) GetExtraProperties() map[string]interface{} {
+	if v == nil {
+		return nil
+	}
+	return v.extraProperties
+}
+
+func (v *VMSpecsDto) require(field *big.Int) {
+	next := new(big.Int)
+	if v.explicitFields != nil {
+		next.Set(v.explicitFields)
+	}
+	next.Or(next, field)
+	v.explicitFields = next
+}
+
+// SetVcpu sets the Vcpu field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VMSpecsDto) SetVcpu(vcpu float64) {
+	v.Vcpu = vcpu
+	v.require(vMSpecsDtoFieldVcpu)
+}
+
+// SetMemoryMb sets the MemoryMb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VMSpecsDto) SetMemoryMb(memoryMb int) {
+	v.MemoryMb = memoryMb
+	v.require(vMSpecsDtoFieldMemoryMb)
+}
+
+// SetRootDiskGb sets the RootDiskGb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VMSpecsDto) SetRootDiskGb(rootDiskGb int) {
+	v.RootDiskGb = rootDiskGb
+	v.require(vMSpecsDtoFieldRootDiskGb)
+}
+
+func (v *VMSpecsDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler VMSpecsDto
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*v = VMSpecsDto(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *v)
+	if err != nil {
+		return err
+	}
+	v.extraProperties = extraProperties
+	v.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (v *VMSpecsDto) MarshalJSON() ([]byte, error) {
+	type embed VMSpecsDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (v *VMSpecsDto) String() string {
 	if v == nil {
 		return "<nil>"
 	}

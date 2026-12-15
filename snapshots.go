@@ -10,6 +10,135 @@ import (
 )
 
 var (
+	createSnapshotVMDtoFieldID                 = big.NewInt(1 << 0)
+	createSnapshotVMDtoFieldName               = big.NewInt(1 << 1)
+	createSnapshotVMDtoFieldVMPackage          = big.NewInt(1 << 2)
+	createSnapshotVMDtoFieldVMSpecs            = big.NewInt(1 << 3)
+	createSnapshotVMDtoFieldNetwork            = big.NewInt(1 << 4)
+	createSnapshotVMDtoFieldSubscriptionPeriod = big.NewInt(1 << 5)
+	createSnapshotVMDtoFieldTags               = big.NewInt(1 << 6)
+	createSnapshotVMDtoFieldKeypairs           = big.NewInt(1 << 7)
+	createSnapshotVMDtoFieldUserdata           = big.NewInt(1 << 8)
+)
+
+type CreateSnapshotVMDto struct {
+	// Snapshot ID
+	ID string `json:"-" url:"-"`
+	// VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+	Name string `json:"name" url:"-"`
+	// VM package label
+	VMPackage string `json:"vmPackage" url:"-"`
+	// VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+	VMSpecs *VMSpecsDto `json:"vmSpecs" url:"-"`
+	// UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+	Network *string `json:"network,omitempty" url:"-"`
+	// Subscription period
+	SubscriptionPeriod CreateSnapshotVMDtoSubscriptionPeriod `json:"subscriptionPeriod" url:"-"`
+	// List of tags to add to the VM
+	Tags []string `json:"tags,omitempty" url:"-"`
+	// Names of SSH key pairs to use (optional)
+	Keypairs []string `json:"keypairs,omitempty" url:"-"`
+	// Base64-encoded cloud-init userdata script (optional)
+	Userdata *string `json:"userdata,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateSnapshotVMDto) require(field *big.Int) {
+	next := new(big.Int)
+	if c.explicitFields != nil {
+		next.Set(c.explicitFields)
+	}
+	next.Or(next, field)
+	c.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetID(id string) {
+	c.ID = id
+	c.require(createSnapshotVMDtoFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetName(name string) {
+	c.Name = name
+	c.require(createSnapshotVMDtoFieldName)
+}
+
+// SetVMPackage sets the VMPackage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetVMPackage(vmPackage string) {
+	c.VMPackage = vmPackage
+	c.require(createSnapshotVMDtoFieldVMPackage)
+}
+
+// SetVMSpecs sets the VMSpecs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetVMSpecs(vmSpecs *VMSpecsDto) {
+	c.VMSpecs = vmSpecs
+	c.require(createSnapshotVMDtoFieldVMSpecs)
+}
+
+// SetNetwork sets the Network field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetNetwork(network *string) {
+	c.Network = network
+	c.require(createSnapshotVMDtoFieldNetwork)
+}
+
+// SetSubscriptionPeriod sets the SubscriptionPeriod field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetSubscriptionPeriod(subscriptionPeriod CreateSnapshotVMDtoSubscriptionPeriod) {
+	c.SubscriptionPeriod = subscriptionPeriod
+	c.require(createSnapshotVMDtoFieldSubscriptionPeriod)
+}
+
+// SetTags sets the Tags field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetTags(tags []string) {
+	c.Tags = tags
+	c.require(createSnapshotVMDtoFieldTags)
+}
+
+// SetKeypairs sets the Keypairs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetKeypairs(keypairs []string) {
+	c.Keypairs = keypairs
+	c.require(createSnapshotVMDtoFieldKeypairs)
+}
+
+// SetUserdata sets the Userdata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSnapshotVMDto) SetUserdata(userdata *string) {
+	c.Userdata = userdata
+	c.require(createSnapshotVMDtoFieldUserdata)
+}
+
+func (c *CreateSnapshotVMDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateSnapshotVMDto
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateSnapshotVMDto(body)
+	return nil
+}
+
+func (c *CreateSnapshotVMDto) MarshalJSON() ([]byte, error) {
+	type embed CreateSnapshotVMDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	deleteSnapshotsRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -377,6 +506,29 @@ func (s *SnapshotOperationResponseDto) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+// Subscription period
+type CreateSnapshotVMDtoSubscriptionPeriod string
+
+const (
+	CreateSnapshotVMDtoSubscriptionPeriodHourly  CreateSnapshotVMDtoSubscriptionPeriod = "hourly"
+	CreateSnapshotVMDtoSubscriptionPeriodMonthly CreateSnapshotVMDtoSubscriptionPeriod = "monthly"
+)
+
+func NewCreateSnapshotVMDtoSubscriptionPeriodFromString(s string) (CreateSnapshotVMDtoSubscriptionPeriod, error) {
+	switch s {
+	case "hourly":
+		return CreateSnapshotVMDtoSubscriptionPeriodHourly, nil
+	case "monthly":
+		return CreateSnapshotVMDtoSubscriptionPeriodMonthly, nil
+	}
+	var t CreateSnapshotVMDtoSubscriptionPeriod
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateSnapshotVMDtoSubscriptionPeriod) Ptr() *CreateSnapshotVMDtoSubscriptionPeriod {
+	return &c
 }
 
 var (

@@ -234,3 +234,37 @@ func TestSnapshotsRevertSnapshotsWithWireMock(
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSnapshotsRevertSnapshotsWithWireMock", "POST", "/api/v1/storage/snapshots/123e4567-e89b-12d3-a456-426614174000/revert", nil, 1)
 }
+
+func TestSnapshotsCreateSnapshotVMWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &americancloudsdkgo.CreateSnapshotVMDto{
+		ID:        "123e4567-e89b-12d3-a456-426614174000",
+		Name:      "restored-vm",
+		VMPackage: "standard-custom",
+		VMSpecs: &americancloudsdkgo.VMSpecsDto{
+			Vcpu:       2,
+			MemoryMb:   2048,
+			RootDiskGb: 50,
+		},
+		SubscriptionPeriod: americancloudsdkgo.CreateSnapshotVMDtoSubscriptionPeriodHourly,
+	}
+	_, invocationErr := client.Snapshots.CreateSnapshotVM(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSnapshotsCreateSnapshotVMWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSnapshotsCreateSnapshotVMWithWireMock", "POST", "/api/v1/storage/snapshots/123e4567-e89b-12d3-a456-426614174000/create-vm", nil, 1)
+}

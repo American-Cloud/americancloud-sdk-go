@@ -5789,6 +5789,42 @@
       }
     },
     {
+      "id": "46aacc64-ec41-49b5-947b-23f5dce20560",
+      "name": "Create a VM from a snapshot - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/storage/snapshots/{id}/create-vm",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "123e4567-e89b-12d3-a456-426614174000"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  },\n  \"passwordMessage\": \"The root password will be emailed to the account owner shortly.\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "46aacc64-ec41-49b5-947b-23f5dce20560",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "5ae6e932-f329-4682-9934-c1815ba1ea09",
       "name": "Get the caller identity and permissions - default",
       "request": {
@@ -6327,6 +6363,6 @@
     }
   ],
   "meta": {
-    "total": 180
+    "total": 181
   }
 }

@@ -10375,6 +10375,138 @@ _, err := client.Snapshots.RevertSnapshots(
 </dl>
 </details>
 
+<details><summary><code>client.Snapshots.CreateSnapshotVM(ID, request) -> *americancloudsdkgo.CreateVMResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &americancloudsdkgo.CreateSnapshotVMDto{
+    ID: "123e4567-e89b-12d3-a456-426614174000",
+    Name: "restored-vm",
+    VMPackage: "standard-custom",
+    VMSpecs: &americancloudsdkgo.VMSpecsDto{
+        Vcpu: 2,
+        MemoryMb: 2048,
+        RootDiskGb: 50,
+    },
+    SubscriptionPeriod: americancloudsdkgo.CreateSnapshotVMDtoSubscriptionPeriodHourly,
+}
+_, err := client.Snapshots.CreateSnapshotVM(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — Snapshot ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `string` — VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vmPackage:** `string` — VM package label
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vmSpecs:** `*americancloudsdkgo.VMSpecsDto` — VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**network:** `*string` — UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscriptionPeriod:** `americancloudsdkgo.CreateSnapshotVMDtoSubscriptionPeriod` — Subscription period
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `[]string` — List of tags to add to the VM
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**keypairs:** `[]string` — Names of SSH key pairs to use (optional)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userdata:** `*string` — Base64-encoded cloud-init userdata script (optional)
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## whoami
 <details><summary><code>client.Whoami.GetWhoami() -> *americancloudsdkgo.WhoamiDto</code></summary>
 <dl>
