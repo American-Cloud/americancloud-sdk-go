@@ -61,6 +61,8 @@ func (c *Client) ListEgressRules(
 	return response.Body, nil
 }
 
+// Adds an egress rule to an isolated network. The rule does the opposite of the default egress policy of the network, which `defaultEgressPolicy` of `GET /networks/isolated/{id}` shows. On an `allow` network, all outbound traffic is permitted and the rule blocks the traffic that it matches; on a `deny` network, all outbound traffic is blocked and the rule permits the traffic that it matches. `action` in the answer shows what the rule does, and is omitted when it is not known.
+//
 // Example:
 //
 //	request := &americancloudsdkgo.CreateEgressRuleDto{
@@ -136,6 +138,8 @@ func (c *Client) GetEgressRules(
 	return response.Body, nil
 }
 
+// Replaces the egress rule with a new rule. A value that the request does not send keeps its present value. The answer holds the new rule, which has a new `id`, and the old `id` no longer exists: use the new `id` in later calls. If the update fails, read the egress rules of the network to see the result, because the rule can have a new `id` also then.
+//
 // Example:
 //
 //	request := &americancloudsdkgo.UpdateEgressRuleDto{

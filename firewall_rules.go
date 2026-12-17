@@ -30,7 +30,7 @@ type CreateFirewallRuleDto struct {
 	EndPort *int `json:"endPort,omitempty" url:"-"`
 	// Source CIDR allowed to reach the rule target.
 	SourceCidrList string `json:"sourceCidrList" url:"-"`
-	// Direction of traffic this rule applies to.
+	// Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
 	Type *CreateFirewallRuleDtoType `json:"type,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -462,7 +462,7 @@ func (c CreateFirewallRuleDtoProtocol) Ptr() *CreateFirewallRuleDtoProtocol {
 	return &c
 }
 
-// Direction of traffic this rule applies to.
+// Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
 type CreateFirewallRuleDtoType string
 
 const (

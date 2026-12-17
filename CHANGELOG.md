@@ -8,6 +8,68 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-17
+
+Tracks API 1.11.1. No method or type is added, removed or renamed. The changes
+are in the answers of the API and in the documentation comments.
+
+### Action needed: firewall rules made with `type` `Egress`
+
+- `FirewallRules.CreateFirewallRules` with `type` `Egress`: the API now answers
+  `400`, and the SDK returns `*BadRequestError`. Before, the API accepted
+  `Egress` and made an inbound rule that opened the ports to the source CIDR.
+- If you sent `Egress`, check those rules and delete them with
+  `FirewallRules.DeleteFirewallRules`. For outbound control, use
+  `EgressRules.CreateEgressRules`.
+- `type` on the request is deprecated. Send `Ingress` or omit it.
+
+### Changed
+
+- Rule conflicts: `FirewallRules.CreateFirewallRules`,
+  `PortForwarding.CreatePortForwarding`,
+  `LoadBalancerRules.CreateLoadBalancerRules` and
+  `PublicIps.EnableStaticNatPublicIps` return `*ConflictError` when the request
+  conflicts with the rules of the public IP. The message says what conflicts.
+  Before, most of these answers were a `500`. A port range overlap has `code`
+  `port_range_overlap` in the error body. Match on the code, not on the
+  message.
+- `EgressRules.CreateEgressRules` and `EgressRules.UpdateEgressRules`: the
+  `409` answers of these two methods are now documented. The API gave them
+  before.
+- The error types do not change. Each `409` was a `*ConflictError` before
+  also.
+- `Kubernetes.CreateClusterKubernetes` and
+  `Kubernetes.GetCostEstimateKubernetes`: the API answers `400` when
+  `controlPackage` and `workerPackage` have different tiers.
+  `Kubernetes.ListPackagesKubernetes` gives the `tier` of each package.
+  Clusters that exist do not change.
+- `PortForwarding.CreatePortForwarding` on a VPC public IP: the first rule sets
+  the tier of the IP (`associatedNetworkId` of the public IP). A `tierId` that
+  is not that tier, or a VM with no interface on it, answers `400`. With no
+  `tierId`, the rule uses the tier of the IP.
+
+### Fixed
+
+- `PublicIps.EnableStaticNatPublicIps` works on a VPC public IP that has no
+  tier. The IP takes the VPC tier of the VM.
+- `PublicIps.EnableStaticNatPublicIps` and
+  `PortForwarding.CreatePortForwarding`: a refusal now says what to change.
+  This applies to a source NAT IP, to a VM that is not on the network of the
+  IP, and to a VM that already has static NAT on another IP (`*ConflictError`).
+
+### Documentation
+
+- `EgressRules.CreateEgressRules`: a rule does the opposite of the
+  `defaultEgressPolicy` of the network. `action` in the answer shows what the
+  rule does.
+- `EgressRules.UpdateEgressRules`: the update replaces the rule, and the answer
+  holds the rule with a new `id`.
+- `Vms.UpdateHostnameVms`: the new value also becomes the `name` of the VM. The
+  operating system uses the new hostname after a stop and a start.
+- `DNSRecords.CreateDNSRecords` and `DNSRecords.UpdateDNSRecords`: a request
+  with no `ttl` uses 14400 seconds. For MX, NS and TXT records, the TTL applies
+  to each value with that name and type.
+
 ## [1.11.0] - 2026-12-15
 
 Tracks API 1.11.0. No method or type is removed or renamed.
@@ -434,7 +496,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.11.1...HEAD
+[1.11.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.1
 [1.11.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.0
 [1.10.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.10.1
 [1.8.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.8.0

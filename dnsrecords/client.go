@@ -91,6 +91,8 @@ func (c *Client) CreateDNSRecords(
 	return response.Body, nil
 }
 
+// Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+//
 // Example:
 //
 //	request := &americancloudsdkgo.UpdateRecordDto{

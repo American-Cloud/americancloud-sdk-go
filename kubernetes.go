@@ -374,9 +374,9 @@ type CreateKubernetesClusterRequest struct {
 	Name string `json:"name" url:"name"`
 	// Package label to use for every node in the cluster. Use controlPackage or workerPackage to give one node type a different package. Required unless you send both controlPackage and workerPackage. Leave it out when you send both.
 	Package *string `json:"package,omitempty" url:"package,omitempty"`
-	// Package label for the control-plane nodes. Overrides package.
+	// Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.
 	ControlPackage *string `json:"controlPackage,omitempty" url:"controlPackage,omitempty"`
-	// Package label for the worker nodes. Overrides package.
+	// Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.
 	WorkerPackage *string `json:"workerPackage,omitempty" url:"workerPackage,omitempty"`
 	// Region where to deploy the cluster
 	Region string `json:"region" url:"region"`

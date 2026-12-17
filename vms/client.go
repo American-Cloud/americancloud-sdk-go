@@ -354,7 +354,7 @@ func (c *Client) CreateConsoleVms(
 	return response.Body, nil
 }
 
-// Updates the hostname of a virtual machine. The VM must be stopped and started for the change to take effect.
+// Updates the hostname of a virtual machine. The new value also becomes the `name` of the VM in `GET /compute/vms/{id}` and `GET /compute/vms`, after a short time. The operating system of the VM uses the new hostname only after the VM is stopped and started, and `message` in the answer repeats this.
 //
 // Example:
 //
