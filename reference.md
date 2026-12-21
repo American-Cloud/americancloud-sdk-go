@@ -9146,6 +9146,77 @@ _, err := client.ObjectStorage.SetUserQuotaObjectStorage(
 </dl>
 </details>
 
+<details><summary><code>client.ObjectStorage.SetUsageAlertObjectStorage(StorageUnitID, request) -> *americancloudsdkgo.ObjectStorageSuccessResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the usage level, in gigabytes, at which one email alert is sent for the storage unit. Send null to remove the alert. The alert does not limit storage. To limit storage, set a quota.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &americancloudsdkgo.SetUsageAlertRequestDto{
+    StorageUnitID: "tenant$user",
+    ThresholdGb: americancloudsdkgo.Float64(
+        200,
+    ),
+}
+_, err := client.ObjectStorage.SetUsageAlertObjectStorage(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**storageUnitID:** `string` — Storage unit ID (UID)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**thresholdGb:** `*float64` — Usage level of the storage unit, in gigabytes, at which one email alert is sent. A whole number from 1 to 1,000,000. Send null to remove the alert. The alert does not limit storage.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.ObjectStorage.DeleteUnitObjectStorage(StorageUnitID) -> *americancloudsdkgo.ObjectStorageSuccessResponseDto</code></summary>
 <dl>
 <dd>

@@ -1825,20 +1825,21 @@ var (
 	vMResponseDtoFieldStatus             = big.NewInt(1 << 2)
 	vMResponseDtoFieldRegion             = big.NewInt(1 << 3)
 	vMResponseDtoFieldVMPackage          = big.NewInt(1 << 4)
-	vMResponseDtoFieldCPU                = big.NewInt(1 << 5)
-	vMResponseDtoFieldMemoryMb           = big.NewInt(1 << 6)
-	vMResponseDtoFieldRootDiskGb         = big.NewInt(1 << 7)
-	vMResponseDtoFieldTags               = big.NewInt(1 << 8)
-	vMResponseDtoFieldSubscriptionPeriod = big.NewInt(1 << 9)
-	vMResponseDtoFieldImage              = big.NewInt(1 << 10)
-	vMResponseDtoFieldImageDisplayName   = big.NewInt(1 << 11)
-	vMResponseDtoFieldIPAddress          = big.NewInt(1 << 12)
-	vMResponseDtoFieldNetworkName        = big.NewInt(1 << 13)
-	vMResponseDtoFieldNetworkID          = big.NewInt(1 << 14)
-	vMResponseDtoFieldRootVolumeID       = big.NewInt(1 << 15)
-	vMResponseDtoFieldCreatedAt          = big.NewInt(1 << 16)
-	vMResponseDtoFieldVersionStartedAt   = big.NewInt(1 << 17)
-	vMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 18)
+	vMResponseDtoFieldLegacyPlan         = big.NewInt(1 << 5)
+	vMResponseDtoFieldCPU                = big.NewInt(1 << 6)
+	vMResponseDtoFieldMemoryMb           = big.NewInt(1 << 7)
+	vMResponseDtoFieldRootDiskGb         = big.NewInt(1 << 8)
+	vMResponseDtoFieldTags               = big.NewInt(1 << 9)
+	vMResponseDtoFieldSubscriptionPeriod = big.NewInt(1 << 10)
+	vMResponseDtoFieldImage              = big.NewInt(1 << 11)
+	vMResponseDtoFieldImageDisplayName   = big.NewInt(1 << 12)
+	vMResponseDtoFieldIPAddress          = big.NewInt(1 << 13)
+	vMResponseDtoFieldNetworkName        = big.NewInt(1 << 14)
+	vMResponseDtoFieldNetworkID          = big.NewInt(1 << 15)
+	vMResponseDtoFieldRootVolumeID       = big.NewInt(1 << 16)
+	vMResponseDtoFieldCreatedAt          = big.NewInt(1 << 17)
+	vMResponseDtoFieldVersionStartedAt   = big.NewInt(1 << 18)
+	vMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 19)
 )
 
 // vMResponseDtoNullableFields maps the wire names of VMResponseDto's nullable fields (required or optional) to their field bits.
@@ -1859,6 +1860,8 @@ type VMResponseDto struct {
 	Region string `json:"region" url:"region"`
 	// Package label identifying the CPU/memory/disk preset this VM uses.
 	VMPackage *string `json:"vmPackage,omitempty" url:"vmPackage,omitempty"`
+	// True when the VM runs on an older fixed-size plan. Such a VM cannot be resized until it moves to a current plan. Move it in the console, or contact support.
+	LegacyPlan bool `json:"legacyPlan" url:"legacyPlan"`
 	// Number of virtual CPUs allocated to the VM.
 	CPU int `json:"cpu" url:"cpu"`
 	// Memory allocated to the VM, in megabytes.
@@ -1928,6 +1931,13 @@ func (v *VMResponseDto) GetVMPackage() *string {
 		return nil
 	}
 	return v.VMPackage
+}
+
+func (v *VMResponseDto) GetLegacyPlan() bool {
+	if v == nil {
+		return false
+	}
+	return v.LegacyPlan
 }
 
 func (v *VMResponseDto) GetCPU() int {
@@ -2077,6 +2087,13 @@ func (v *VMResponseDto) SetRegion(region string) {
 func (v *VMResponseDto) SetVMPackage(vmPackage *string) {
 	v.VMPackage = vmPackage
 	v.require(vMResponseDtoFieldVMPackage)
+}
+
+// SetLegacyPlan sets the LegacyPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VMResponseDto) SetLegacyPlan(legacyPlan bool) {
+	v.LegacyPlan = legacyPlan
+	v.require(vMResponseDtoFieldLegacyPlan)
 }
 
 // SetCPU sets the CPU field and marks it as non-optional;

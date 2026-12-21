@@ -338,6 +338,35 @@ func TestObjectStorageSetUserQuotaObjectStorageWithWireMock(
 	VerifyRequestCount(t, "TestObjectStorageSetUserQuotaObjectStorageWithWireMock", "PUT", "/api/v1/object-storage/units/tenant$user/quota", nil, 1)
 }
 
+func TestObjectStorageSetUsageAlertObjectStorageWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithToken("test-token"),
+	)
+	request := &americancloudsdkgo.SetUsageAlertRequestDto{
+		StorageUnitID: "tenant$user",
+		ThresholdGb: americancloudsdkgo.Float64(
+			200,
+		),
+	}
+	_, invocationErr := client.ObjectStorage.SetUsageAlertObjectStorage(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestObjectStorageSetUsageAlertObjectStorageWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestObjectStorageSetUsageAlertObjectStorageWithWireMock", "PUT", "/api/v1/object-storage/units/tenant$user/usage-alert", nil, 1)
+}
+
 func TestObjectStorageDeleteUnitObjectStorageWithWireMock(
 	t *testing.T,
 ) {

@@ -889,6 +889,90 @@ func TestSettersMarkExplicitListUnitsObjectStorageRequest(t *testing.T) {
 
 }
 
+func TestSettersSetUsageAlertRequestDto(t *testing.T) {
+	t.Run("SetStorageUnitID", func(t *testing.T) {
+		obj := &SetUsageAlertRequestDto{}
+		var fernTestValueStorageUnitID string
+		obj.SetStorageUnitID(fernTestValueStorageUnitID)
+		assert.Equal(t, fernTestValueStorageUnitID, obj.StorageUnitID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetThresholdGb", func(t *testing.T) {
+		obj := &SetUsageAlertRequestDto{}
+		var fernTestValueThresholdGb *float64
+		obj.SetThresholdGb(fernTestValueThresholdGb)
+		assert.Equal(t, fernTestValueThresholdGb, obj.ThresholdGb)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitSetUsageAlertRequestDto(t *testing.T) {
+	t.Run("SetStorageUnitID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetUsageAlertRequestDto{}
+		var fernTestValueStorageUnitID string
+
+		// Act
+		obj.SetStorageUnitID(fernTestValueStorageUnitID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetThresholdGb_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetUsageAlertRequestDto{}
+		var fernTestValueThresholdGb *float64
+
+		// Act
+		obj.SetThresholdGb(fernTestValueThresholdGb)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersSetUserQuotaRequestDto(t *testing.T) {
 	t.Run("SetStorageUnitID", func(t *testing.T) {
 		obj := &SetUserQuotaRequestDto{}
@@ -1987,6 +2071,14 @@ func TestSettersObjectStorageUnitDto(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetUsageAlertGb", func(t *testing.T) {
+		obj := &ObjectStorageUnitDto{}
+		var fernTestValueUsageAlertGb *float64
+		obj.SetUsageAlertGb(fernTestValueUsageAlertGb)
+		assert.Equal(t, fernTestValueUsageAlertGb, obj.UsageAlertGb)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersObjectStorageUnitDto(t *testing.T) {
@@ -2135,6 +2227,39 @@ func TestGettersObjectStorageUnitDto(t *testing.T) {
 		_ = obj.GetLimitKb() // Should return zero value
 	})
 
+	t.Run("GetUsageAlertGb", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ObjectStorageUnitDto{}
+		var expected *float64
+		obj.UsageAlertGb = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUsageAlertGb(), "getter should return the property value")
+	})
+
+	t.Run("GetUsageAlertGb_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ObjectStorageUnitDto{}
+		obj.UsageAlertGb = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetUsageAlertGb(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetUsageAlertGb_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ObjectStorageUnitDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUsageAlertGb() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitObjectStorageUnitDto(t *testing.T) {
@@ -2270,6 +2395,37 @@ func TestSettersMarkExplicitObjectStorageUnitDto(t *testing.T) {
 
 		// Act
 		obj.SetLimitKb(fernTestValueLimitKb)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUsageAlertGb_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ObjectStorageUnitDto{}
+		var fernTestValueUsageAlertGb *float64
+
+		// Act
+		obj.SetUsageAlertGb(fernTestValueUsageAlertGb)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3026,6 +3182,49 @@ func TestRequiredNullableRoundTripObjectStorageAccessKeyDto(t *testing.T) {
 	t.Run("FreshValueOmits", func(t *testing.T) {
 		t.Parallel()
 		result := marshalToMap(t, &ObjectStorageAccessKeyDto{})
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
+		}
+	})
+}
+
+func TestRequiredNullableRoundTripObjectStorageUnitDto(t *testing.T) {
+	requiredNullableKeys := []string{
+		"usageAlertGb",
+	}
+	marshalToMap := func(t *testing.T, obj *ObjectStorageUnitDto) map[string]json.RawMessage {
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		var result map[string]json.RawMessage
+		require.NoError(t, json.Unmarshal(data, &result), "marshaled data should be a JSON object")
+		return result
+	}
+
+	t.Run("NullPreserved", func(t *testing.T) {
+		t.Parallel()
+		var obj ObjectStorageUnitDto
+		require.NoError(t, json.Unmarshal([]byte(`{"usageAlertGb":null}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			value, ok := result[key]
+			require.True(t, ok, "required nullable field %q received as null should be present in the output", key)
+			assert.Equal(t, "null", string(value), "required nullable field %q received as null should be null in the output", key)
+		}
+	})
+
+	t.Run("AbsentStaysAbsent", func(t *testing.T) {
+		t.Parallel()
+		var obj ObjectStorageUnitDto
+		require.NoError(t, json.Unmarshal([]byte(`{}`), &obj))
+		result := marshalToMap(t, &obj)
+		for _, key := range requiredNullableKeys {
+			assert.NotContains(t, result, key, "required nullable field %q absent from the input should be absent from the output", key)
+		}
+	})
+
+	t.Run("FreshValueOmits", func(t *testing.T) {
+		t.Parallel()
+		result := marshalToMap(t, &ObjectStorageUnitDto{})
 		for _, key := range requiredNullableKeys {
 			assert.NotContains(t, result, key, "required nullable field %q should be omitted from a freshly constructed value", key)
 		}

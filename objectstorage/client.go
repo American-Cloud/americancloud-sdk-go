@@ -307,6 +307,36 @@ func (c *Client) SetUserQuotaObjectStorage(
 	return response.Body, nil
 }
 
+// Sets the usage level, in gigabytes, at which one email alert is sent for the storage unit. Send null to remove the alert. The alert does not limit storage. To limit storage, set a quota.
+//
+// Example:
+//
+//	request := &americancloudsdkgo.SetUsageAlertRequestDto{
+//	    StorageUnitID: "tenant$user",
+//	    ThresholdGb: americancloudsdkgo.Float64(
+//	        200,
+//	    ),
+//	}
+//	_, err := client.ObjectStorage.SetUsageAlertObjectStorage(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) SetUsageAlertObjectStorage(
+	ctx context.Context,
+	request *americancloudsdkgo.SetUsageAlertRequestDto,
+	opts ...option.RequestOption,
+) (*americancloudsdkgo.ObjectStorageSuccessResponseDto, error) {
+	response, err := c.WithRawResponse.SetUsageAlertObjectStorage(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Deletes an object storage unit
 //
 // Example:

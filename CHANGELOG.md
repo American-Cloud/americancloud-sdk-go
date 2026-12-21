@@ -8,6 +8,39 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-21
+
+Tracks API 1.13.0. API 1.12.0 had no SDK release, so this version also holds its
+changes. No method or type is removed or renamed.
+
+### Added
+
+- `ObjectStorage.SetUsageAlertObjectStorage`: sets the usage level, in GB, at
+  which the storage unit sends one email alert
+  (`PUT /object-storage/units/{storageUnitId}/usage-alert`). `ThresholdGb` is
+  a whole number from 1 to 1,000,000, or `nil` to remove the alert. The alert
+  does not limit storage. To limit storage, use
+  `ObjectStorage.SetUserQuotaObjectStorage`. To remove the alert, call
+  `SetThresholdGb(nil)` on the request. A `ThresholdGb` of `nil` in a struct
+  literal leaves the field out of the request body, and the API answers `400`.
+- `UsageAlertGb` on `ObjectStorageUnitDto`
+  (`ObjectStorage.ListUnitsObjectStorage`,
+  `ObjectStorage.CreateUnitObjectStorage`): the alert level in GB, or `nil`
+  when the unit has no alert.
+- `LegacyPlan` on `VMResponseDto` and `CreateVMResponseDto`. It is `true` for
+  a VM on an older fixed-size plan.
+
+### Fixed
+
+- `Vms.ScaleVms` returns `*ConflictError` with `code`
+  `vm_resize_not_supported` for a VM on an older fixed-size plan. Before, the
+  API answered `500`. The VM does not change. When `LegacyPlan` is `true`,
+  move the VM to a current plan in the console, then resize it.
+- `S3Path` on `BucketDto` (`ObjectStorage.ListBucketsObjectStorage`) is now a
+  URL that finds the bucket: `https://<endpoint>/<tenant>:<bucket>`. Before,
+  it was `https://<endpoint>/<tenant>/<bucket>`, and that URL answered
+  `404 NoSuchBucket`. A public object opens at `S3Path` followed by `/<key>`.
+
 ## [1.11.1] - 2026-12-17
 
 Tracks API 1.11.1. No method or type is added, removed or renamed. The changes
@@ -496,7 +529,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.11.1...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.13.0
 [1.11.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.1
 [1.11.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.0
 [1.10.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.10.1

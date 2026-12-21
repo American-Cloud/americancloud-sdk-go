@@ -1238,6 +1238,14 @@ func TestSettersCreateVMResponseDto(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLegacyPlan", func(t *testing.T) {
+		obj := &CreateVMResponseDto{}
+		var fernTestValueLegacyPlan bool
+		obj.SetLegacyPlan(fernTestValueLegacyPlan)
+		assert.Equal(t, fernTestValueLegacyPlan, obj.LegacyPlan)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCPU", func(t *testing.T) {
 		obj := &CreateVMResponseDto{}
 		var fernTestValueCPU int
@@ -1484,6 +1492,29 @@ func TestGettersCreateVMResponseDto(t *testing.T) {
 			}
 		}()
 		_ = obj.GetVMPackage() // Should return zero value
+	})
+
+	t.Run("GetLegacyPlan", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateVMResponseDto{}
+		var expected bool
+		obj.LegacyPlan = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLegacyPlan(), "getter should return the property value")
+	})
+
+	t.Run("GetLegacyPlan_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateVMResponseDto
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLegacyPlan() // Should return zero value
 	})
 
 	t.Run("GetCPU", func(t *testing.T) {
@@ -2036,6 +2067,37 @@ func TestSettersMarkExplicitCreateVMResponseDto(t *testing.T) {
 
 		// Act
 		obj.SetVMPackage(fernTestValueVMPackage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLegacyPlan_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateVMResponseDto{}
+		var fernTestValueLegacyPlan bool
+
+		// Act
+		obj.SetLegacyPlan(fernTestValueLegacyPlan)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

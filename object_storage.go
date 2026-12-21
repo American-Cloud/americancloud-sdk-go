@@ -464,6 +464,65 @@ func (l *ListUnitsObjectStorageRequest) SetPageSize(pageSize *int) {
 }
 
 var (
+	setUsageAlertRequestDtoFieldStorageUnitID = big.NewInt(1 << 0)
+	setUsageAlertRequestDtoFieldThresholdGb   = big.NewInt(1 << 1)
+)
+
+type SetUsageAlertRequestDto struct {
+	// Storage unit ID (UID)
+	StorageUnitID string `json:"-" url:"-"`
+	// Usage level of the storage unit, in gigabytes, at which one email alert is sent. A whole number from 1 to 1,000,000. Send null to remove the alert. The alert does not limit storage.
+	ThresholdGb *float64 `json:"thresholdGb,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SetUsageAlertRequestDto) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetStorageUnitID sets the StorageUnitID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetUsageAlertRequestDto) SetStorageUnitID(storageUnitID string) {
+	s.StorageUnitID = storageUnitID
+	s.require(setUsageAlertRequestDtoFieldStorageUnitID)
+}
+
+// SetThresholdGb sets the ThresholdGb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetUsageAlertRequestDto) SetThresholdGb(thresholdGb *float64) {
+	s.ThresholdGb = thresholdGb
+	s.require(setUsageAlertRequestDtoFieldThresholdGb)
+}
+
+func (s *SetUsageAlertRequestDto) UnmarshalJSON(data []byte) error {
+	type unmarshaler SetUsageAlertRequestDto
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SetUsageAlertRequestDto(body)
+	return nil
+}
+
+func (s *SetUsageAlertRequestDto) MarshalJSON() ([]byte, error) {
+	type embed SetUsageAlertRequestDto
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	setUserQuotaRequestDtoFieldStorageUnitID = big.NewInt(1 << 0)
 	setUserQuotaRequestDtoFieldMaxSizeGb     = big.NewInt(1 << 1)
 	setUserQuotaRequestDtoFieldRemoveLimit   = big.NewInt(1 << 2)
@@ -656,7 +715,7 @@ type BucketDto struct {
 	NumObjects float64 `json:"numObjects" url:"numObjects"`
 	// Total size of objects in the bucket, in kilobytes.
 	SizeKb float64 `json:"sizeKb" url:"sizeKb"`
-	// S3-compatible path to the bucket.
+	// URL of the bucket on the object storage endpoint, in the form `https://<endpoint>/<tenant>:<bucket>`. A public object in the bucket opens at this URL followed by `/<key>`.
 	S3Path string `json:"s3Path" url:"s3Path"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1085,12 +1144,14 @@ var (
 	objectStorageUnitDtoFieldMaxBuckets    = big.NewInt(1 << 2)
 	objectStorageUnitDtoFieldSizeKb        = big.NewInt(1 << 3)
 	objectStorageUnitDtoFieldLimitKb       = big.NewInt(1 << 4)
+	objectStorageUnitDtoFieldUsageAlertGb  = big.NewInt(1 << 5)
 )
 
 // objectStorageUnitDtoNullableFields maps the wire names of ObjectStorageUnitDto's nullable fields (required or optional) to their field bits.
 var objectStorageUnitDtoNullableFields = map[string]*big.Int{
-	"maxBuckets": objectStorageUnitDtoFieldMaxBuckets,
-	"limitKb":    objectStorageUnitDtoFieldLimitKb,
+	"maxBuckets":   objectStorageUnitDtoFieldMaxBuckets,
+	"limitKb":      objectStorageUnitDtoFieldLimitKb,
+	"usageAlertGb": objectStorageUnitDtoFieldUsageAlertGb,
 }
 
 type ObjectStorageUnitDto struct {
@@ -1104,6 +1165,8 @@ type ObjectStorageUnitDto struct {
 	SizeKb *float64 `json:"sizeKb,omitempty" url:"sizeKb,omitempty"`
 	// Total storage allowed on the storage unit, in kilobytes. Null means no limit (unlimited).
 	LimitKb *float64 `json:"limitKb,omitempty" url:"limitKb,omitempty"`
+	// Usage level of the storage unit, in gigabytes, at which one email alert is sent. Null means no alert is set. The alert does not limit storage.
+	UsageAlertGb *float64 `json:"usageAlertGb,omitempty" url:"usageAlertGb,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1145,6 +1208,13 @@ func (o *ObjectStorageUnitDto) GetLimitKb() *float64 {
 		return nil
 	}
 	return o.LimitKb
+}
+
+func (o *ObjectStorageUnitDto) GetUsageAlertGb() *float64 {
+	if o == nil {
+		return nil
+	}
+	return o.UsageAlertGb
 }
 
 func (o *ObjectStorageUnitDto) GetExtraProperties() map[string]interface{} {
@@ -1196,6 +1266,13 @@ func (o *ObjectStorageUnitDto) SetSizeKb(sizeKb *float64) {
 func (o *ObjectStorageUnitDto) SetLimitKb(limitKb *float64) {
 	o.LimitKb = limitKb
 	o.require(objectStorageUnitDtoFieldLimitKb)
+}
+
+// SetUsageAlertGb sets the UsageAlertGb field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *ObjectStorageUnitDto) SetUsageAlertGb(usageAlertGb *float64) {
+	o.UsageAlertGb = usageAlertGb
+	o.require(objectStorageUnitDtoFieldUsageAlertGb)
 }
 
 func (o *ObjectStorageUnitDto) UnmarshalJSON(data []byte) error {

@@ -832,21 +832,22 @@ var (
 	createVMResponseDtoFieldStatus             = big.NewInt(1 << 2)
 	createVMResponseDtoFieldRegion             = big.NewInt(1 << 3)
 	createVMResponseDtoFieldVMPackage          = big.NewInt(1 << 4)
-	createVMResponseDtoFieldCPU                = big.NewInt(1 << 5)
-	createVMResponseDtoFieldMemoryMb           = big.NewInt(1 << 6)
-	createVMResponseDtoFieldRootDiskGb         = big.NewInt(1 << 7)
-	createVMResponseDtoFieldTags               = big.NewInt(1 << 8)
-	createVMResponseDtoFieldSubscriptionPeriod = big.NewInt(1 << 9)
-	createVMResponseDtoFieldImage              = big.NewInt(1 << 10)
-	createVMResponseDtoFieldImageDisplayName   = big.NewInt(1 << 11)
-	createVMResponseDtoFieldIPAddress          = big.NewInt(1 << 12)
-	createVMResponseDtoFieldNetworkName        = big.NewInt(1 << 13)
-	createVMResponseDtoFieldNetworkID          = big.NewInt(1 << 14)
-	createVMResponseDtoFieldRootVolumeID       = big.NewInt(1 << 15)
-	createVMResponseDtoFieldCreatedAt          = big.NewInt(1 << 16)
-	createVMResponseDtoFieldVersionStartedAt   = big.NewInt(1 << 17)
-	createVMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 18)
-	createVMResponseDtoFieldPasswordMessage    = big.NewInt(1 << 19)
+	createVMResponseDtoFieldLegacyPlan         = big.NewInt(1 << 5)
+	createVMResponseDtoFieldCPU                = big.NewInt(1 << 6)
+	createVMResponseDtoFieldMemoryMb           = big.NewInt(1 << 7)
+	createVMResponseDtoFieldRootDiskGb         = big.NewInt(1 << 8)
+	createVMResponseDtoFieldTags               = big.NewInt(1 << 9)
+	createVMResponseDtoFieldSubscriptionPeriod = big.NewInt(1 << 10)
+	createVMResponseDtoFieldImage              = big.NewInt(1 << 11)
+	createVMResponseDtoFieldImageDisplayName   = big.NewInt(1 << 12)
+	createVMResponseDtoFieldIPAddress          = big.NewInt(1 << 13)
+	createVMResponseDtoFieldNetworkName        = big.NewInt(1 << 14)
+	createVMResponseDtoFieldNetworkID          = big.NewInt(1 << 15)
+	createVMResponseDtoFieldRootVolumeID       = big.NewInt(1 << 16)
+	createVMResponseDtoFieldCreatedAt          = big.NewInt(1 << 17)
+	createVMResponseDtoFieldVersionStartedAt   = big.NewInt(1 << 18)
+	createVMResponseDtoFieldMarketplaceApp     = big.NewInt(1 << 19)
+	createVMResponseDtoFieldPasswordMessage    = big.NewInt(1 << 20)
 )
 
 // createVMResponseDtoNullableFields maps the wire names of CreateVMResponseDto's nullable fields (required or optional) to their field bits.
@@ -867,6 +868,8 @@ type CreateVMResponseDto struct {
 	Region string `json:"region" url:"region"`
 	// Package label identifying the CPU/memory/disk preset this VM uses.
 	VMPackage *string `json:"vmPackage,omitempty" url:"vmPackage,omitempty"`
+	// True when the VM runs on an older fixed-size plan. Such a VM cannot be resized until it moves to a current plan. Move it in the console, or contact support.
+	LegacyPlan bool `json:"legacyPlan" url:"legacyPlan"`
 	// Number of virtual CPUs allocated to the VM.
 	CPU int `json:"cpu" url:"cpu"`
 	// Memory allocated to the VM, in megabytes.
@@ -938,6 +941,13 @@ func (c *CreateVMResponseDto) GetVMPackage() *string {
 		return nil
 	}
 	return c.VMPackage
+}
+
+func (c *CreateVMResponseDto) GetLegacyPlan() bool {
+	if c == nil {
+		return false
+	}
+	return c.LegacyPlan
 }
 
 func (c *CreateVMResponseDto) GetCPU() int {
@@ -1094,6 +1104,13 @@ func (c *CreateVMResponseDto) SetRegion(region string) {
 func (c *CreateVMResponseDto) SetVMPackage(vmPackage *string) {
 	c.VMPackage = vmPackage
 	c.require(createVMResponseDtoFieldVMPackage)
+}
+
+// SetLegacyPlan sets the LegacyPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateVMResponseDto) SetLegacyPlan(legacyPlan bool) {
+	c.LegacyPlan = legacyPlan
+	c.require(createVMResponseDtoFieldLegacyPlan)
 }
 
 // SetCPU sets the CPU field and marks it as non-optional;

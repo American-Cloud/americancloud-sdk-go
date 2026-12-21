@@ -14,7 +14,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"total\": 42,\n  \"data\": [\n    {\n      \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"name\": \"my-vm\",\n      \"status\": \"STARTED\",\n      \"region\": \"sjc0\",\n      \"vmPackage\": \"standard-2-4\",\n      \"cpu\": 4,\n      \"memoryMb\": 8192,\n      \"rootDiskGb\": 50,\n      \"tags\": [\n        \"production\",\n        \"web-tier\"\n      ],\n      \"subscriptionPeriod\": \"monthly\",\n      \"image\": \"ubuntu-22.04\",\n      \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n      \"ipAddress\": \"192.168.1.10\",\n      \"networkName\": \"production-network\",\n      \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"createdAt\": \"2026-05-29T12:34:56Z\",\n      \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n      \"marketplaceApp\": {\n        \"label\": \"coolify\",\n        \"name\": \"Coolify\",\n        \"docsUrl\": \"https://coolify.io/docs\"\n      }\n    }\n  ]\n}",
+        "body": "{\n  \"total\": 42,\n  \"data\": [\n    {\n      \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"name\": \"my-vm\",\n      \"status\": \"STARTED\",\n      \"region\": \"sjc0\",\n      \"vmPackage\": \"standard-2-4\",\n      \"legacyPlan\": false,\n      \"cpu\": 4,\n      \"memoryMb\": 8192,\n      \"rootDiskGb\": 50,\n      \"tags\": [\n        \"production\",\n        \"web-tier\"\n      ],\n      \"subscriptionPeriod\": \"monthly\",\n      \"image\": \"ubuntu-22.04\",\n      \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n      \"ipAddress\": \"192.168.1.10\",\n      \"networkName\": \"production-network\",\n      \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n      \"createdAt\": \"2026-05-29T12:34:56Z\",\n      \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n      \"marketplaceApp\": {\n        \"label\": \"coolify\",\n        \"name\": \"Coolify\",\n        \"docsUrl\": \"https://coolify.io/docs\"\n      }\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -46,7 +46,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  },\n  \"passwordMessage\": \"The root password will be emailed to the account owner shortly.\"\n}",
+        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"legacyPlan\": false,\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  },\n  \"passwordMessage\": \"The root password will be emailed to the account owner shortly.\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -162,7 +162,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  }\n}",
+        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"legacyPlan\": false,\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4762,7 +4762,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"total\": 42,\n  \"data\": [\n    {\n      \"storageUnitId\": \"storage-unit-prod-01\",\n      \"createdAt\": \"2026-05-29T12:34:56Z\",\n      \"maxBuckets\": 100,\n      \"sizeKb\": 512000,\n      \"limitKb\": 10485760\n    }\n  ]\n}",
+        "body": "{\n  \"total\": 42,\n  \"data\": [\n    {\n      \"storageUnitId\": \"storage-unit-prod-01\",\n      \"createdAt\": \"2026-05-29T12:34:56Z\",\n      \"maxBuckets\": 100,\n      \"sizeKb\": 512000,\n      \"limitKb\": 10485760,\n      \"usageAlertGb\": 200\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4794,7 +4794,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"storageUnitId\": \"storage-unit-prod-01\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"maxBuckets\": 100,\n  \"sizeKb\": 512000,\n  \"limitKb\": 10485760\n}",
+        "body": "{\n  \"storageUnitId\": \"storage-unit-prod-01\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"maxBuckets\": 100,\n  \"sizeKb\": 512000,\n  \"limitKb\": 10485760,\n  \"usageAlertGb\": 200\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -4830,7 +4830,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"total\": 42,\n  \"data\": [\n    {\n      \"name\": \"my-storage-bucket\",\n      \"tenant\": \"tenant-prod-01\",\n      \"createdAt\": \"2026-05-29T12:34:56Z\",\n      \"numObjects\": 1234,\n      \"sizeKb\": 512000,\n      \"s3Path\": \"s3://my-storage-bucket\"\n    }\n  ]\n}",
+        "body": "{\n  \"total\": 42,\n  \"data\": [\n    {\n      \"name\": \"my-storage-bucket\",\n      \"tenant\": \"acme123\",\n      \"createdAt\": \"2026-05-29T12:34:56Z\",\n      \"numObjects\": 1234,\n      \"sizeKb\": 512000,\n      \"s3Path\": \"https://a2-west.americancloud.com/acme123:my-storage-bucket\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5086,6 +5086,42 @@
         }
       },
       "uuid": "bb39d729-0e92-4fb4-b40a-a8ef3a25e3f4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "720e62f6-18c5-4b6d-b094-e6bde85c0c8b",
+      "name": "Set the usage alert for a storage unit - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/object-storage/units/{storageUnitId}/usage-alert",
+        "method": "PUT",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "storageUnitId": {
+            "equalTo": "tenant$user"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"message\": \"Operation completed successfully.\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "720e62f6-18c5-4b6d-b094-e6bde85c0c8b",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -5807,7 +5843,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  },\n  \"passwordMessage\": \"The root password will be emailed to the account owner shortly.\"\n}",
+        "body": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"name\": \"my-vm\",\n  \"status\": \"STARTED\",\n  \"region\": \"sjc0\",\n  \"vmPackage\": \"standard-2-4\",\n  \"legacyPlan\": false,\n  \"cpu\": 4,\n  \"memoryMb\": 8192,\n  \"rootDiskGb\": 50,\n  \"tags\": [\n    \"production\",\n    \"web-tier\"\n  ],\n  \"subscriptionPeriod\": \"monthly\",\n  \"image\": \"ubuntu-22.04\",\n  \"imageDisplayName\": \"Ubuntu 22.04 LTS\",\n  \"ipAddress\": \"192.168.1.10\",\n  \"networkName\": \"production-network\",\n  \"networkId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"rootVolumeId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"createdAt\": \"2026-05-29T12:34:56Z\",\n  \"versionStartedAt\": \"2026-05-29T12:34:56Z\",\n  \"marketplaceApp\": {\n    \"label\": \"coolify\",\n    \"name\": \"Coolify\",\n    \"docsUrl\": \"https://coolify.io/docs\"\n  },\n  \"passwordMessage\": \"The root password will be emailed to the account owner shortly.\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -6363,6 +6399,6 @@
     }
   ],
   "meta": {
-    "total": 181
+    "total": 182
   }
 }
