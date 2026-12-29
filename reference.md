@@ -5051,7 +5051,7 @@ _, err := client.Databases.CreateDatabases(
 <dl>
 <dd>
 
-**sshKey:** `*string` — SSH key authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
+**sshKey:** `*string` — Name of an SSH key on your account. The key is authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
     
 </dd>
 </dl>
@@ -7225,6 +7225,173 @@ _, err := client.DatabaseOperations.GetStatusDatabaseOperations(
 </dl>
 </details>
 
+## ssh-keys
+<details><summary><code>client.SSHKeys.ListSSHKeys() -> *americancloudsdkgo.ListSSHKeysResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &americancloudsdkgo.ListSSHKeysRequest{}
+_, err := client.SSHKeys.ListSSHKeys(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page:** `*int` — Page number, 1-indexed. Defaults to 1 when omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**pageSize:** `*int` — Items per page. Defaults to 100 when omitted; server cap 500.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.SSHKeys.CreateSSHKeys(request) -> *americancloudsdkgo.CreateSSHKeyResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If publicKey is provided, registers your existing public key. If omitted, generates a new key pair and returns the private key (shown only once).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &americancloudsdkgo.CreateSSHKeyDto{
+    Name: "my-ssh-key",
+}
+_, err := client.SSHKeys.CreateSSHKeys(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `string` — Name of the SSH key pair
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**publicKey:** `*string` — Public key to register. If provided, the key pair is registered using your existing key. If omitted, a new key pair is generated and the private key is returned.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.SSHKeys.DeleteSSHKeys(Name) -> error</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &americancloudsdkgo.DeleteSSHKeysRequest{
+    Name: "my-ssh-key",
+}
+err := client.SSHKeys.DeleteSSHKeys(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `string` — Name of the SSH key pair to delete
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## dns-zones
 <details><summary><code>client.DNSZones.ListDNSZones() -> *americancloudsdkgo.ListDNSZonesResponse</code></summary>
 <dl>
@@ -7502,7 +7669,7 @@ _, err := client.DNSRecords.CreateDNSRecords(
 <dl>
 <dd>
 
-**ttl:** `*float64` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+**ttl:** `*float64` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
     
 </dd>
 </dl>
@@ -7550,7 +7717,7 @@ _, err := client.DNSRecords.CreateDNSRecords(
 <dl>
 <dd>
 
-Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+Updates the record that `currentName` and `currentType` identify. When that name holds more than one value, send `currentContent` to select one. When several MX or SRV values have the same target, also send `currentPriority`, `currentWeight` and `currentPort`. When the update changes the name or the type, the record joins the values that the new name and type hold. A CNAME holds one value, so the update replaces the CNAME that the new name holds. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
 </dd>
 </dl>
 </dd>
@@ -7639,7 +7806,7 @@ _, err := client.DNSRecords.UpdateDNSRecords(
 <dl>
 <dd>
 
-**ttl:** `*float64` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+**ttl:** `*float64` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
     
 </dd>
 </dl>
@@ -7667,6 +7834,38 @@ _, err := client.DNSRecords.UpdateDNSRecords(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**currentContent:** `*string` — The present value of the record to update, as the record list shows it. Necessary when the name and type hold more than one value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currentPriority:** `*int` — Priority of the MX or SRV value to update. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currentWeight:** `*int` — Weight of the SRV value to update. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**currentPort:** `*int` — Port of the SRV value to update. Use it when several values have the same target.
+    
+</dd>
+</dl>
 </dd>
 </dl>
 
@@ -7678,6 +7877,20 @@ _, err := client.DNSRecords.UpdateDNSRecords(
 <details><summary><code>client.DNSRecords.DeleteDNSRecords(ZoneID, Name, Type, request) -> error</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the values that match all the fields of the body. A request with no body deletes all the values with that name and type. A CNAME has one value, so the request always deletes it.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -7735,7 +7948,31 @@ err := client.DNSRecords.DeleteDNSRecords(
 <dl>
 <dd>
 
-**content:** `*string` — Specific record value to remove. Used for multi-value MX/NS/TXT record sets to target a single entry.
+**content:** `*string` — Specific record value to remove. Used for a name that holds more than one value to target a single entry.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `*int` — Priority of the MX or SRV value to remove. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `*int` — Weight of the SRV value to remove. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**port:** `*int` — Port of the SRV value to remove. Use it when several values have the same target.
     
 </dd>
 </dl>
@@ -9346,173 +9583,6 @@ _, err := client.ObjectStorage.DeleteBucketObjectStorage(
 <dd>
 
 **purgeObjects:** `*bool` — Whether to purge objects in the bucket (default: true)
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## ssh-keys
-<details><summary><code>client.SSHKeys.ListSSHKeys() -> *americancloudsdkgo.ListSSHKeysResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &americancloudsdkgo.ListSSHKeysRequest{}
-_, err := client.SSHKeys.ListSSHKeys(
-    context.TODO(),
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**page:** `*int` — Page number, 1-indexed. Defaults to 1 when omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**pageSize:** `*int` — Items per page. Defaults to 100 when omitted; server cap 500.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.SSHKeys.CreateSSHKeys(request) -> *americancloudsdkgo.CreateSSHKeyResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-If publicKey is provided, registers your existing public key. If omitted, generates a new key pair and returns the private key (shown only once).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &americancloudsdkgo.CreateSSHKeyDto{
-    Name: "my-ssh-key",
-}
-_, err := client.SSHKeys.CreateSSHKeys(
-    context.TODO(),
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `string` — Name of the SSH key pair
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**publicKey:** `*string` — Public key to register. If provided, the key pair is registered using your existing key. If omitted, a new key pair is generated and the private key is returned.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.SSHKeys.DeleteSSHKeys(Name) -> error</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```go
-request := &americancloudsdkgo.DeleteSSHKeysRequest{
-    Name: "my-ssh-key",
-}
-err := client.SSHKeys.DeleteSSHKeys(
-    context.TODO(),
-    request,
-)
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `string` — Name of the SSH key pair to delete
     
 </dd>
 </dl>

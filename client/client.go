@@ -56,11 +56,11 @@ type Client struct {
 	DatabaseRegions        *databaseregions.Client
 	DatabaseInfrastructure *databaseinfrastructure.Client
 	DatabaseOperations     *databaseoperations.Client
+	SSHKeys                *sshkeys.Client
 	DNSZones               *dnszones.Client
 	DNSRecords             *dnsrecords.Client
 	Kubernetes             *kubernetes.Client
 	ObjectStorage          *objectstorage.Client
-	SSHKeys                *sshkeys.Client
 	BlockStorage           *blockstorage.Client
 	Snapshots              *snapshots.Client
 	Whoami                 *whoami.Client
@@ -95,11 +95,11 @@ func NewClient(opts ...option.RequestOption) *Client {
 		DatabaseRegions:        databaseregions.NewClient(options),
 		DatabaseInfrastructure: databaseinfrastructure.NewClient(options),
 		DatabaseOperations:     databaseoperations.NewClient(options),
+		SSHKeys:                sshkeys.NewClient(options),
 		DNSZones:               dnszones.NewClient(options),
 		DNSRecords:             dnsrecords.NewClient(options),
 		Kubernetes:             kubernetes.NewClient(options),
 		ObjectStorage:          objectstorage.NewClient(options),
-		SSHKeys:                sshkeys.NewClient(options),
 		BlockStorage:           blockstorage.NewClient(options),
 		Snapshots:              snapshots.NewClient(options),
 		Whoami:                 whoami.NewClient(options),

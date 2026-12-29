@@ -28,7 +28,7 @@ type CreateDatabaseClusterDto struct {
 	UserClusterID *string `json:"userClusterId,omitempty" url:"-"`
 	// Database cluster name. Must comply with Kubernetes naming rules.
 	DbClusterName string `json:"dbClusterName" url:"-"`
-	// SSH key authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
+	// Name of an SSH key on your account. The key is authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
 	SSHKey *string `json:"sshKey,omitempty" url:"-"`
 	// Identifier of the database offering to use.
 	OfferingID *string `json:"offeringId,omitempty" url:"-"`

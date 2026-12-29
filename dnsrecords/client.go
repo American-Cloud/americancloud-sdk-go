@@ -91,7 +91,7 @@ func (c *Client) CreateDNSRecords(
 	return response.Body, nil
 }
 
-// Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+// Updates the record that `currentName` and `currentType` identify. When that name holds more than one value, send `currentContent` to select one. When several MX or SRV values have the same target, also send `currentPriority`, `currentWeight` and `currentPort`. When the update changes the name or the type, the record joins the values that the new name and type hold. A CNAME holds one value, so the update replaces the CNAME that the new name holds. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
 //
 // Example:
 //
@@ -123,6 +123,8 @@ func (c *Client) UpdateDNSRecords(
 	return response.Body, nil
 }
 
+// Deletes the values that match all the fields of the body. A request with no body deletes all the values with that name and type. A CNAME has one value, so the request always deletes it.
+//
 // Example:
 //
 //	request := &americancloudsdkgo.DeleteRecordBody{

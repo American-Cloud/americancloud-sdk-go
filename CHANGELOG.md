@@ -8,6 +8,63 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-29
+
+Tracks API 1.14.0. A DNS name can now hold several A, AAAA and SRV records. No
+method or type is removed or renamed.
+
+### Action needed: code that changes DNS records
+
+- `DNSRecords.CreateDNSRecords` adds a second A, AAAA or SRV record on a name.
+  Before, it replaced the first one. To change a record, use
+  `DNSRecords.UpdateDNSRecords`.
+- `DNSRecords.UpdateDNSRecords` needs `CurrentContent` when the name and the
+  type hold more than one value. Without it, the call returns
+  `*BadRequestError`. Before, the update added a value.
+- `DNSRecords.UpdateDNSRecords` on a single MX, NS or TXT value replaces that
+  value. Before, it added a value. To add a value, use
+  `DNSRecords.CreateDNSRecords`.
+- An update that moves a record to a different name or type adds it to the A,
+  AAAA or SRV values that the new name holds. Before, it replaced those values.
+  To replace a value, update the record on the new name, then delete the old
+  record.
+
+### Added
+
+- `CurrentContent`, `CurrentPriority`, `CurrentWeight` and `CurrentPort` on
+  `UpdateRecordDto` (`DNSRecords.UpdateDNSRecords`), and `Priority`, `Weight`
+  and `Port` on `DeleteRecordBody` (`DNSRecords.DeleteDNSRecords`). They select
+  one value of a name.
+
+### Changed
+
+- All A, AAAA and SRV values of one name share one TTL, as MX, NS and TXT do.
+- `DNSRecords.CreateDNSRecords` and `DNSRecords.UpdateDNSRecords` return
+  `*ConflictError` when the record exists already. This does not apply to
+  `CNAME`, which holds one value.
+- `Content` on `DeleteRecordBody` also selects one A, AAAA or SRV value.
+  Before, the delete removed all of them.
+- `Vms.ResetPasswordVms` returns `*ConflictError` when the VM is not stopped.
+- `Databases.CreateDatabases` for new infrastructure returns `*BadRequestError`
+  with `code` `ssh_key_not_found` when `SSHKey` is not the name of an SSH key
+  on your account. The name is one line of at most 255 characters.
+- `LoadBalancerIP` in `Databases.ModifyLoadBalancerDatabases` is an IPv4
+  address. Other text gives a `400`.
+- `DatabaseInfrastructure.CreateBackupRepoDatabaseInfrastructure` and
+  `DatabaseInfrastructure.UpdateBackupRepoDatabaseInfrastructure` return
+  `*BadRequestError` with `code` `backup_repo_value_invalid` when
+  `AccessKeyID`, `AccessKeySecret` or `PathPrefix` holds a line break or a
+  control character inside the value, or when a key holds only spaces. A space
+  or a line break at an end of a value is ignored.
+
+### Fixed
+
+- An update that changes the name or the type of one DNS value no longer
+  removes the other values of the old name.
+- An update can change the type of a record to or from `CNAME` on the same
+  name.
+- A password reset that fails gives a `500` with a correct message.
+
 ## [1.13.0] - 2026-12-21
 
 Tracks API 1.13.0. API 1.12.0 had no SDK release, so this version also holds its
@@ -529,7 +586,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-go/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.14.0
 [1.13.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.13.0
 [1.11.1]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.1
 [1.11.0]: https://github.com/American-Cloud/americancloud-sdk-go/releases/tag/v1.11.0

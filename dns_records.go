@@ -29,7 +29,7 @@ type CreateRecordDto struct {
 	Type CreateRecordDtoType `json:"type" url:"-"`
 	// Record value (IP address, hostname, text, etc.)
 	Content string `json:"content" url:"-"`
-	// Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+	// Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
 	TTL *float64 `json:"ttl,omitempty" url:"-"`
 	// Priority (required for MX and SRV records)
 	Priority *int `json:"priority,omitempty" url:"-"`
@@ -129,10 +129,13 @@ func (c *CreateRecordDto) MarshalJSON() ([]byte, error) {
 }
 
 var (
-	deleteRecordBodyFieldZoneID  = big.NewInt(1 << 0)
-	deleteRecordBodyFieldName    = big.NewInt(1 << 1)
-	deleteRecordBodyFieldType    = big.NewInt(1 << 2)
-	deleteRecordBodyFieldContent = big.NewInt(1 << 3)
+	deleteRecordBodyFieldZoneID   = big.NewInt(1 << 0)
+	deleteRecordBodyFieldName     = big.NewInt(1 << 1)
+	deleteRecordBodyFieldType     = big.NewInt(1 << 2)
+	deleteRecordBodyFieldContent  = big.NewInt(1 << 3)
+	deleteRecordBodyFieldPriority = big.NewInt(1 << 4)
+	deleteRecordBodyFieldWeight   = big.NewInt(1 << 5)
+	deleteRecordBodyFieldPort     = big.NewInt(1 << 6)
 )
 
 type DeleteRecordBody struct {
@@ -142,8 +145,14 @@ type DeleteRecordBody struct {
 	Name string `json:"-" url:"-"`
 	// Record type
 	Type string `json:"-" url:"-"`
-	// Specific record value to remove. Used for multi-value MX/NS/TXT record sets to target a single entry.
+	// Specific record value to remove. Used for a name that holds more than one value to target a single entry.
 	Content *string `json:"content,omitempty" url:"-"`
+	// Priority of the MX or SRV value to remove. Use it when several values have the same target.
+	Priority *int `json:"priority,omitempty" url:"-"`
+	// Weight of the SRV value to remove. Use it when several values have the same target.
+	Weight *int `json:"weight,omitempty" url:"-"`
+	// Port of the SRV value to remove. Use it when several values have the same target.
+	Port *int `json:"port,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -184,6 +193,27 @@ func (d *DeleteRecordBody) SetType(type_ string) {
 func (d *DeleteRecordBody) SetContent(content *string) {
 	d.Content = content
 	d.require(deleteRecordBodyFieldContent)
+}
+
+// SetPriority sets the Priority field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteRecordBody) SetPriority(priority *int) {
+	d.Priority = priority
+	d.require(deleteRecordBodyFieldPriority)
+}
+
+// SetWeight sets the Weight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteRecordBody) SetWeight(weight *int) {
+	d.Weight = weight
+	d.require(deleteRecordBodyFieldWeight)
+}
+
+// SetPort sets the Port field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteRecordBody) SetPort(port *int) {
+	d.Port = port
+	d.require(deleteRecordBodyFieldPort)
 }
 
 func (d *DeleteRecordBody) UnmarshalJSON(data []byte) error {
@@ -624,16 +654,20 @@ func (u UpdateRecordDtoType) Ptr() *UpdateRecordDtoType {
 }
 
 var (
-	updateRecordDtoFieldZoneID      = big.NewInt(1 << 0)
-	updateRecordDtoFieldCurrentName = big.NewInt(1 << 1)
-	updateRecordDtoFieldCurrentType = big.NewInt(1 << 2)
-	updateRecordDtoFieldName        = big.NewInt(1 << 3)
-	updateRecordDtoFieldType        = big.NewInt(1 << 4)
-	updateRecordDtoFieldContent     = big.NewInt(1 << 5)
-	updateRecordDtoFieldTTL         = big.NewInt(1 << 6)
-	updateRecordDtoFieldPriority    = big.NewInt(1 << 7)
-	updateRecordDtoFieldWeight      = big.NewInt(1 << 8)
-	updateRecordDtoFieldPort        = big.NewInt(1 << 9)
+	updateRecordDtoFieldZoneID          = big.NewInt(1 << 0)
+	updateRecordDtoFieldCurrentName     = big.NewInt(1 << 1)
+	updateRecordDtoFieldCurrentType     = big.NewInt(1 << 2)
+	updateRecordDtoFieldName            = big.NewInt(1 << 3)
+	updateRecordDtoFieldType            = big.NewInt(1 << 4)
+	updateRecordDtoFieldContent         = big.NewInt(1 << 5)
+	updateRecordDtoFieldTTL             = big.NewInt(1 << 6)
+	updateRecordDtoFieldPriority        = big.NewInt(1 << 7)
+	updateRecordDtoFieldWeight          = big.NewInt(1 << 8)
+	updateRecordDtoFieldPort            = big.NewInt(1 << 9)
+	updateRecordDtoFieldCurrentContent  = big.NewInt(1 << 10)
+	updateRecordDtoFieldCurrentPriority = big.NewInt(1 << 11)
+	updateRecordDtoFieldCurrentWeight   = big.NewInt(1 << 12)
+	updateRecordDtoFieldCurrentPort     = big.NewInt(1 << 13)
 )
 
 type UpdateRecordDto struct {
@@ -649,7 +683,7 @@ type UpdateRecordDto struct {
 	Type UpdateRecordDtoType `json:"type" url:"-"`
 	// Record value (IP address, hostname, text, etc.)
 	Content string `json:"content" url:"-"`
-	// Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+	// Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
 	TTL *float64 `json:"ttl,omitempty" url:"-"`
 	// Priority (required for MX and SRV records)
 	Priority *int `json:"priority,omitempty" url:"-"`
@@ -657,6 +691,14 @@ type UpdateRecordDto struct {
 	Weight *int `json:"weight,omitempty" url:"-"`
 	// Port (required for SRV records)
 	Port *int `json:"port,omitempty" url:"-"`
+	// The present value of the record to update, as the record list shows it. Necessary when the name and type hold more than one value.
+	CurrentContent *string `json:"currentContent,omitempty" url:"-"`
+	// Priority of the MX or SRV value to update. Use it when several values have the same target.
+	CurrentPriority *int `json:"currentPriority,omitempty" url:"-"`
+	// Weight of the SRV value to update. Use it when several values have the same target.
+	CurrentWeight *int `json:"currentWeight,omitempty" url:"-"`
+	// Port of the SRV value to update. Use it when several values have the same target.
+	CurrentPort *int `json:"currentPort,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -739,6 +781,34 @@ func (u *UpdateRecordDto) SetWeight(weight *int) {
 func (u *UpdateRecordDto) SetPort(port *int) {
 	u.Port = port
 	u.require(updateRecordDtoFieldPort)
+}
+
+// SetCurrentContent sets the CurrentContent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateRecordDto) SetCurrentContent(currentContent *string) {
+	u.CurrentContent = currentContent
+	u.require(updateRecordDtoFieldCurrentContent)
+}
+
+// SetCurrentPriority sets the CurrentPriority field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateRecordDto) SetCurrentPriority(currentPriority *int) {
+	u.CurrentPriority = currentPriority
+	u.require(updateRecordDtoFieldCurrentPriority)
+}
+
+// SetCurrentWeight sets the CurrentWeight field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateRecordDto) SetCurrentWeight(currentWeight *int) {
+	u.CurrentWeight = currentWeight
+	u.require(updateRecordDtoFieldCurrentWeight)
+}
+
+// SetCurrentPort sets the CurrentPort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateRecordDto) SetCurrentPort(currentPort *int) {
+	u.CurrentPort = currentPort
+	u.require(updateRecordDtoFieldCurrentPort)
 }
 
 func (u *UpdateRecordDto) UnmarshalJSON(data []byte) error {
